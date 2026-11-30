@@ -1,10 +1,10 @@
 ---
 title: Videos
 titulo_pagina: Analysis on video
-description: Videos by Jerônimo de Rossi Molina on politics and the economy (in Portuguese).
-vazio: No videos published here yet.
+description: Videos by Jerônimo de Rossi Molina on political risk, the economy and institutions (in Portuguese).
+vazio: Videos are published on the YouTube channel.
 vazio_link: See the YouTube channel
 vazio_url: https://www.youtube.com/@jderossimolina
 ---
 
-Videos bring fact, document and position, in that order. They are in Portuguese.
+Video briefings on political conjuncture, the economy and institutional dynamics, grounded in public records and primary sources (in Portuguese).

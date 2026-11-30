@@ -23,7 +23,39 @@
   <p class="hero-role dado" aria-hidden="true">{{ i18n "role" }} <span>↓</span></p>
 </section>
 
-<section class="secao faco" id="o-que-faco" data-forma="grade" aria-labelledby="faco-titulo">
+<section class="secao atuacao" id="atuacao" data-forma="grade" aria-labelledby="atuacao-titulo">
+  <div class="caixa">
+    <div class="secao-topo surgir">
+      <p class="rot">{{ i18n "atuacaoRotulo" }}</p>
+      <h2 id="atuacao-titulo">{{ i18n "atuacaoTitulo" }}</h2>
+      <p class="lede">{{ i18n "atuacaoLede" }}</p>
+    </div>
+    <ol class="pilares" role="list">
+      <li class="pilar surgir">
+        <p class="dado pilar-num" aria-hidden="true">01</p>
+        <h3>{{ i18n "pilar1Titulo" }}</h3>
+        <p>{{ i18n "pilar1Texto" }}</p>
+      </li>
+      <li class="pilar surgir">
+        <p class="dado pilar-num" aria-hidden="true">02</p>
+        <h3>{{ i18n "pilar2Titulo" }}</h3>
+        <p>{{ i18n "pilar2Texto" }}</p>
+      </li>
+      <li class="pilar surgir">
+        <p class="dado pilar-num" aria-hidden="true">03</p>
+        <h3>{{ i18n "pilar3Titulo" }}</h3>
+        <p>{{ i18n "pilar3Texto" }}</p>
+      </li>
+      <li class="pilar surgir">
+        <p class="dado pilar-num" aria-hidden="true">04</p>
+        <h3>{{ i18n "pilar4Titulo" }}</h3>
+        <p>{{ i18n "pilar4Texto" }}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="secao faco" id="o-que-faco" aria-labelledby="faco-titulo">
   <div class="caixa">
     <div class="secao-topo surgir">
       <p class="rot">{{ i18n "facoRotulo" }}</p>
@@ -35,7 +67,7 @@
         {{- range $i, $p := first 3 $rel }}
         <a class="capa-link" href="{{ $p.RelPermalink }}" aria-label="{{ i18n "relatorio" }}: {{ $p.Title }}"{{ with $emPt }} hreflang="pt-BR"{{ end }}>{{ partial "capa-relatorio.html" (dict "p" $p "n" (add $i 1)) }}</a>
         {{- else }}
-        {{ partial "vazio.html" (dict "texto" (i18n "semRelatorio") "link" (i18n "assineNewsletter") "url" site.Params.newsletter) }}
+        {{ partial "vazio.html" (dict "texto" (i18n "semRelatorioInst") "link" (i18n "conhecerMetodo") "url" (cond (eq site.Language.Lang "en") "/en/about/" "/sobre/")) }}
         {{- end }}
       </div>
       {{ partial "terminal.html" (dict "posts" (first 3 $rel)) }}
@@ -148,6 +180,22 @@
         </div>
       </div>
       {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="secao contato-inst" id="contato" aria-labelledby="contato-titulo">
+  <div class="caixa">
+    <div class="contato-caixa surgir">
+      <div class="contato-texto">
+        <p class="rot">{{ i18n "contatoRotulo" }}</p>
+        <h2 id="contato-titulo">{{ i18n "contatoTitulo" }}</h2>
+        <p class="lede">{{ i18n "contatoLede" }}</p>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-prim" href="mailto:contato@jeronimo.caxias.br">{{ i18n "falarPorEmail" }}</a>
+        <a class="btn btn-sec" href="{{ cond (eq site.Language.Lang "en") "/en/about/" "/sobre/" }}">{{ i18n "sobreTrajetoria" }}</a>
+      </div>
     </div>
   </div>
 </section>

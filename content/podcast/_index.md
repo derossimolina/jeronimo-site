@@ -1,9 +1,10 @@
 ---
 title: Podcast
-titulo_pagina: Análise para ouvir
-description: Episódios do podcast de Jerônimo de Rossi Molina.
-vazio: Nenhum episódio publicado aqui ainda.
-vazio_link: Ver a newsletter
+titulo_pagina: Análise em áudio
+description: Episódios do podcast de Jerônimo de Rossi Molina sobre conjuntura política, economia e instituições.
+vazio: Os episódios são publicados no Spotify.
+vazio_link: Ouvir no Spotify
+vazio_url: https://open.spotify.com/show/0DifYuIonPXjgYYRpenHM8
 ---
 
-Os episódios saem com notas, fontes e documentos.
+Análises em áudio sobre conjuntura, decisões públicas e cenário institucional, com referências e fontes documentais.

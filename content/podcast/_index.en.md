@@ -1,9 +1,10 @@
 ---
 title: Podcast
-titulo_pagina: Analysis to listen to
-description: Podcast episodes by Jerônimo de Rossi Molina (in Portuguese).
-vazio: No episodes published here yet.
-vazio_link: See the newsletter
+titulo_pagina: Analysis in audio
+description: Podcast episodes by Jerônimo de Rossi Molina on politics, economy and institutions (in Portuguese).
+vazio: Episodes are published on Spotify.
+vazio_link: Listen on Spotify
+vazio_url: https://open.spotify.com/show/0DifYuIonPXjgYYRpenHM8
 ---
 
-Episodes come with notes, sources and documents. They are in Portuguese.
+Audio briefings on political conjuncture, public decisions and institutional dynamics, with documentary references (in Portuguese).

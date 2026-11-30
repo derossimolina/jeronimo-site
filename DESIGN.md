@@ -40,6 +40,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 26/11/2026 | Menu: Análises, Newsletter, Podcast, Vídeos, Sobre. As capas de relatório da home mostram as análises (enquanto não houver, a newsletter) | Análises como porta principal |
 | 26/11/2026 | Sobre reescrita em terceira pessoa: acadêmico, consultor e lado declarado (pró-mercado, lente liberal-progressista); duas citações com autoria e fonte (McCloskey, 2016; Merquior, 2014, p. 80), sem retratos; contato `contato@jeronimo.caxias.br`; a filiação mantém o texto aprovado | Pedido da pessoa responsável; citações conferidas na fonte, sem imagem de licença incerta |
 | 30/11/2026 | Retirada a extração automática da newsletter do Substack para o site (`substack: []` em `data/fontes.yaml` e remoção dos posts replicados); a página `/newsletter/` e o bloco da home direcionam para o Substack | Manter o site mais limpo, funcionalista e organizado para atuação em Relações Governamentais, deixando a coluna na própria newsletter |
+| 30/11/2026 | Home institucionalizada (referências: Metapolítica, Casa Política, Poliarco, Dharma Politics): incluída seção "Atuação" com 4 pilares (risco político, relações governamentais, monitoramento regulatório e formação executiva) e bloco final "Contato institucional", usando apenas os tokens e componentes existentes do design system | Posicionar o site como casa institucional de análise de risco político e relações governamentais sem alterar o design system nem a página Sobre |
 
 ## Perguntas em aberto
 

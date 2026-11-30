@@ -3,9 +3,7 @@
 # Arquivos sem `gerado: true` no front matter são seus e nunca são alterados.
 max_itens: 60
 
-substack:                       # newsletter e, se houver áudio, podcast
-  - host: jeronimomolina.substack.com
-    marca: jeronimo
+substack: []                    # newsletter publicada diretamente no Substack (sem replicação para o site)
 
 podcast_feeds: []               # feeds RSS de podcast fora do Substack: [{url: ..., marca: jeronimo}]
 

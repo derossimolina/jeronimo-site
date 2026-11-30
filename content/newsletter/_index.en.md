@@ -1,11 +1,10 @@
 ---
 title: Newsletter
-titulo_pagina: Analyses in your inbox
-description: Political analysis with fact, source and position, published in the Jeronimo Molina newsletter (in Portuguese).
-vazio: No analyses published here yet.
-vazio_link: Subscribe to the newsletter
+titulo_pagina: Editions on Substack
+description: Weekly newsletter by Jerônimo de Rossi Molina on Substack, with facts, sources and commentary on the public agenda (in Portuguese).
+externa: true
 ---
 
-Each edition brings the fact with its document, the reading and the position. The full archive is below, in Portuguese; subscribing delivers new editions by email.
+Newsletter editions are published directly on Substack, with facts, sources and weekly commentary on the public agenda (in Portuguese).
 
-<a class="btn btn-prim" href="https://jeronimomolina.substack.com" rel="noopener noreferrer">Subscribe to the newsletter</a>
+<a class="btn btn-prim" href="https://jeronimomolina.substack.com" rel="noopener noreferrer">Read and subscribe on Substack</a>

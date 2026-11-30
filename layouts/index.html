@@ -4,9 +4,8 @@
 {{- $news := (where $pt.RegularPages "Section" "newsletter").ByDate.Reverse }}
 {{- $pod := (where $pt.RegularPages "Section" "podcast").ByDate.Reverse }}
 {{- $vid := (where $pt.RegularPages "Section" "videos").ByDate.Reverse }}
-{{- /* As capas de relatório mostram as análises; enquanto não houver nenhuma, mostram a newsletter. */}}
+{{- /* As capas de relatório mostram as análises. */}}
 {{- $rel := (where $pt.RegularPages "Section" "analises").ByDate.Reverse }}
-{{- if not $rel }}{{ $rel = $news }}{{ end }}
 {{- $emPt := "" }}{{ with i18n "emPortugues" }}{{ $emPt = . }}{{ end }}
 
 {{- /* Cena WebGL (Three.js): fundo fixo que muda de forma conforme a seção. Sem WebGL, sem JS ou com
@@ -48,7 +47,7 @@
   <div class="caixa">
     <div class="secao-topo surgir">
       <p class="rot">{{ i18n "newsletter" }}</p>
-      <h2 id="news-titulo">{{ i18n "ultimasEdicoes" }}</h2>{{ with $emPt }}<p class="dado">{{ . }}</p>{{ end }}
+      <h2 id="news-titulo">{{ if $news }}{{ i18n "ultimasEdicoes" }}{{ else }}{{ i18n "paraLer" }}{{ end }}</h2>{{ if $news }}{{ with $emPt }}<p class="dado">{{ . }}</p>{{ end }}{{ end }}
     </div>
     {{- with $news }}
     {{- $d := index . 0 }}
@@ -79,7 +78,10 @@
     {{- end }}
     <p class="ver-todas"><a class="txt" href="{{ "/newsletter/" | relLangURL }}">{{ i18n "verTodasEdicoes" }}</a></p>
     {{- else }}
-    {{ partial "vazio.html" (dict "texto" (i18n "semAnalise") "link" (i18n "assineNewsletter") "url" site.Params.newsletter) }}
+    <div class="surgir">
+      <p class="lede">{{ i18n "edicoesSubstack" }}</p>
+      <p><a class="btn btn-sec" href="{{ site.Params.newsletter }}" rel="noopener noreferrer">{{ i18n "lerSubstack" }}</a></p>
+    </div>
     {{- end }}
   </div>
 </section>

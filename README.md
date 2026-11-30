@@ -6,18 +6,18 @@ Site Hugo da marca **jeronimo molina**, no design system do repositório `design
 
 | Página | De onde vem |
 | --- | --- |
-| Início | Últimas análises, vídeos e episódios |
-| Newsletter | Substack (`jeronimomolina.substack.com`) |
-| Podcast | Itens com áudio do Substack e, se houver, feeds de podcast |
+| Início | Últimas análises, vídeos, podcast e convite para a newsletter |
+| Newsletter | Link direto para o Substack (`jeronimomolina.substack.com`), sem extração automática para o site |
+| Podcast | Feeds de podcast em `data/fontes.yaml` e player do Spotify |
 | Vídeos | Feed do canal do YouTube |
 | Análises | Escritas no Obsidian (`D:/Notas/21 Conteúdo/Análises`) e trazidas por `ferramentas/importar_analises.py` |
 | Sobre (inclui a linha editorial) | Escrita à mão em `content/` |
 
-Instagram, X, TikTok e LinkedIn não têm replicação automática (as plataformas não oferecem feed aberto); o rodapé só linka os perfis (`data/redes.yaml`).
+Instagram, X, TikTok, LinkedIn e Newsletter (Substack) não têm replicação automática no site; os textos da newsletter ficam na própria plataforma e o site reúne as análises estruturadas, vídeos, podcast e links oficiais (`data/redes.yaml`).
 
 ## Como a replicação funciona
 
-`ferramentas/sincronizar.py` lê os feeds públicos e cria arquivos em `content/newsletter`, `content/podcast` e `content/videos`, com `gerado: true` no front matter. O que não tem essa marca é seu e nunca é alterado. O script não apaga nada e, se uma fonte falhar, segue com as outras. O HTML passa por `ferramentas/limpeza.py`: lista de tags permitidas (sem script, iframe, formulário, botão de assinatura nem pixel de rastreio), só links `http(s)`, `mailto` e internos, e `{{` neutralizado para o Hugo não executar shortcode vindo de fora. O script só aceita feeds `https` e limita a resposta a 10 MB. As fontes ficam em `data/fontes.yaml`.
+`ferramentas/sincronizar.py` lê os feeds públicos configurados em `data/fontes.yaml` (vídeos do YouTube e eventuais feeds de podcast; `substack: []` desabilita a extração da newsletter) e cria arquivos em `content/podcast` e `content/videos`, com `gerado: true` no front matter. O que não tem essa marca é seu e nunca é alterado. O script não apaga nada e, se uma fonte falhar, segue com as outras. O HTML passa por `ferramentas/limpeza.py`: lista de tags permitidas (sem script, iframe, formulário, botão de assinatura nem pixel de rastreio), só links `http(s)`, `mailto` e internos, e `{{` neutralizado para o Hugo não executar shortcode vindo de fora. O script só aceita feeds `https` públicos e limita a resposta a 10 MB.
 
 O workflow `.github/workflows/publicar.yml` roda a cada 3 horas e a cada push, em três jobs: `replicar` (roda os testes, replica e grava o conteúdo novo; é o único com permissão de escrita no repositório), `gerar` (gera o site com Hugo e envia o artefato) e `publicar` (faz o deploy no GitHub Pages).
 

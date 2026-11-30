@@ -1,11 +1,10 @@
 ---
 title: Newsletter
-titulo_pagina: Análises na caixa de entrada
-description: Análise política com fato, fonte e posição, publicada na newsletter Jeronimo Molina.
-vazio: Nenhuma análise publicada aqui ainda.
-vazio_link: Assine a newsletter
+titulo_pagina: Edições no Substack
+description: Newsletter semanal de Jerônimo de Rossi Molina no Substack, com fato, fonte e leitura sobre a agenda pública.
+externa: true
 ---
 
-Cada edição traz o fato com documento, a leitura e a posição. Aqui fica o arquivo completo; a assinatura entrega as edições novas no e-mail.
+As edições da newsletter são publicadas diretamente no Substack, com fato, fonte e leitura semanal sobre a agenda pública.
 
-<a class="btn btn-prim" href="https://jeronimomolina.substack.com" rel="noopener noreferrer">Assine a newsletter</a>
+<a class="btn btn-prim" href="https://jeronimomolina.substack.com" rel="noopener noreferrer">Ler e assinar no Substack</a>

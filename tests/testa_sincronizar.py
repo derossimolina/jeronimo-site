@@ -95,5 +95,6 @@ saida = Path(tempfile.mkdtemp())
 r = subprocess.run([sys.executable, str(RAIZ / "ferramentas" / "sincronizar.py"), "--offline", str(RAIZ / "tests" / "fixtures"),
                     "--saida", str(saida)], capture_output=True, text=True)
 assert r.returncode == 0 and "0 falhas" in r.stdout, r.stdout + r.stderr
-assert any(saida.rglob("*.md")), "nada foi escrito na pasta de saída"
+assert any((saida / "videos").glob("*.md")), "nenhum vídeo foi escrito na pasta de saída"
+assert not (saida / "newsletter").exists(), "newsletter do Substack não deve ser replicada automaticamente"
 print("ok")

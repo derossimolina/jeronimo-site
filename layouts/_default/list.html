@@ -17,7 +17,7 @@
       {{ if $pag.HasNext }}<a class="txt" href="{{ $pag.Next.URL }}">{{ i18n "maisAntigas" }}</a>{{ end }}
     </nav>
     {{- end }}
-    {{- else }}
+    {{- else if not .Params.externa }}
     {{ partial "vazio.html" (dict "texto" (.Params.vazio | default (i18n "nadaAqui")) "link" (.Params.vazio_link | default (i18n "verNewsletter")) "url" (.Params.vazio_url | default site.Params.newsletter)) }}
     {{- end }}
   </div>

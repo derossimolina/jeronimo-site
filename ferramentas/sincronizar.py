@@ -221,7 +221,7 @@ def monta_post(i, marca, tipo):
 
 
 def sync_substack(cfg, xml_por_host, rel):
-    for fonte in cfg.get("substack", []):
+    for fonte in cfg.get("substack") or []:
         host = str(fonte.get("host") or "").strip()
         try:
             if not HOST_VALIDO.fullmatch(host) or not _host_publico(host):
@@ -333,7 +333,7 @@ def main():
     sync_podcasts(cfg, baixa_url, rel)
     sync_youtube(cfg, baixa_url, rel)
     print(f"Resumo: {rel['escritos']} escritos, {rel['iguais']} sem mudança, {rel['ignorados']} seus (intocados), {len(rel['falhas'])} falhas")
-    total = len(cfg.get("substack", [])) + len(cfg.get("youtube") or []) + len(cfg.get("podcast_feeds") or [])
+    total = len(cfg.get("substack") or []) + len(cfg.get("youtube") or []) + len(cfg.get("podcast_feeds") or [])
     if total and len(rel["falhas"]) == total:
         sys.exit(1)   # tudo falhou: o CI para antes de publicar uma réplica vazia por cima
 

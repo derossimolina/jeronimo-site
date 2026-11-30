@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */3 * * *"      # a cada 3 horas: replica newsletter, podcast e vídeos
+    - cron: "17 */3 * * *"      # a cada 3 horas: replica podcast e vídeos
   workflow_dispatch:
 
 # Padrão sem privilégio. Cada job pede só o que usa.
@@ -39,7 +39,7 @@ jobs:
           python3 tests/testa_sincronizar.py
           python3 tests/testa_importar.py
 
-      - name: Replicar newsletter, podcast e vídeos
+      - name: Replicar podcast e vídeos
         run: python3 ferramentas/sincronizar.py
 
       - name: Guardar o conteúdo replicado no repositório
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "site-bot"
           git config user.email "site-bot@users.noreply.github.com"
-          git add content/newsletter content/podcast content/videos
+          git add content/podcast content/videos
           if ! git diff --cached --quiet; then
             git commit -m "Conteúdo replicado das fontes"
             AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w0)

@@ -39,6 +39,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 26/11/2026 | Nova seção Análises (`/analises/`), escrita no Obsidian e importada por script, com ficha técnica acima do texto (fato com fonte e data, leitura, probabilidade e horizonte em faixa do Guia de Marca, o que observar, quem é afetado, correções); filtro por seção e tema; a Newsletter fica como coluna | Separar método (Análises) de posição semanal (Newsletter), a pedido da pessoa responsável |
 | 26/11/2026 | Menu: Análises, Newsletter, Podcast, Vídeos, Sobre. As capas de relatório da home mostram as análises (enquanto não houver, a newsletter) | Análises como porta principal |
 | 26/11/2026 | Sobre reescrita em terceira pessoa: acadêmico, consultor e lado declarado (pró-mercado, lente liberal-progressista); duas citações com autoria e fonte (McCloskey, 2016; Merquior, 2014, p. 80), sem retratos; contato `contato@jeronimo.caxias.br`; a filiação mantém o texto aprovado | Pedido da pessoa responsável; citações conferidas na fonte, sem imagem de licença incerta |
+| 30/11/2026 | Retirada a extração automática da newsletter do Substack para o site (`substack: []` em `data/fontes.yaml` e remoção dos posts replicados); a página `/newsletter/` e o bloco da home direcionam para o Substack | Manter o site mais limpo, funcionalista e organizado para atuação em Relações Governamentais, deixando a coluna na própria newsletter |
 
 ## Perguntas em aberto
 

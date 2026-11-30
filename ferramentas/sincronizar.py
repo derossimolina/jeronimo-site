@@ -17,7 +17,7 @@ Uso:
   python3 ferramentas/sincronizar.py                  # lê a rede
   python3 ferramentas/sincronizar.py --offline DIR    # lê DIR/{substack,podcast,youtube}-*.xml (testes)
 """
-import argparse, re, sys, unicodedata, urllib.parse, urllib.request
+import argparse, ipaddress, re, socket, sys, unicodedata, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -32,6 +32,10 @@ RAIZ = Path(__file__).resolve().parents[1]
 CONTEUDO = RAIZ / "content"   # --saida troca a pasta (testes não podem escrever no conteúdo real)
 LIMITE_BYTES = 10 * 1024 * 1024
 ID_YOUTUBE = re.compile(r"^[\w-]{11}$")
+CID_YOUTUBE = re.compile(r"^UC[\w-]{22}$")
+HANDLE_YOUTUBE = re.compile(r"^[\w.-]{1,100}$")
+HOST_VALIDO = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$", re.I)
+XML_DTD = re.compile(rb"<!(?:DOCTYPE|ENTITY)\b", re.I)
 NS = {
     "content": "http://purl.org/rss/1.0/modules/content/",
     "dc": "http://purl.org/dc/elements/1.1/",
@@ -44,12 +48,37 @@ UA = "Mozilla/5.0 (compatible; jeronimo-site-sync/1.0; +https://jeronimo.caxias.
 
 
 # ------------------------------------------------------------------ rede
+def _host_publico(host):
+    h = (host or "").strip().rstrip(".").lower()
+    if not h or h == "localhost" or h.endswith((".localhost", ".local", ".internal")):
+        return False
+    try:
+        return ipaddress.ip_address(h).is_global
+    except ValueError:
+        return True
+
+
+def _verifica_url_rede(url, resolver_dns=False):
+    u = url_https(url)
+    if not u:
+        raise RuntimeError(f"{url}: só https válido é aceito")
+    p = urllib.parse.urlparse(u)
+    host = p.hostname or ""
+    if not _host_publico(host):
+        raise RuntimeError(f"{url}: host interno ou reservado bloqueado")
+    if resolver_dns:
+        for _, _, _, _, sockaddr in socket.getaddrinfo(host, p.port or 443, type=socket.SOCK_STREAM):
+            ip = ipaddress.ip_address(sockaddr[0])
+            if not ip.is_global:
+                raise RuntimeError(f"{url}: endereço IP não público bloqueado ({ip})")
+    return u
+
+
 class _SoHttpsRedirect(urllib.request.HTTPRedirectHandler):
-    """Bloqueia redirecionamento que faça downgrade de https:// para outro esquema."""
+    """Bloqueia redirecionamento fora de https:// ou para endereços internos/privados."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if urllib.parse.urlparse(newurl).scheme.lower() != "https":
-            raise RuntimeError(f"redirecionamento fora de https bloqueado: {newurl}")
+        _verifica_url_rede(newurl, resolver_dns=True)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -57,23 +86,28 @@ _OPENER = urllib.request.build_opener(_SoHttpsRedirect)
 
 
 def url_https(url):
-    """Retorna a URL limpa se for https:// válida (sem espaços/controle); caso contrário, string vazia."""
+    """Retorna a URL limpa se for https:// válida (sem espaços, controle ou credenciais); caso contrário, string vazia."""
     u = (url or "").strip()
-    if not u or any(ord(c) < 32 or c.isspace() for c in u):
+    if not u or any(ord(c) < 32 or ord(c) == 127 or c.isspace() or c in "'\"<>" for c in u):
         return ""
     p = urllib.parse.urlparse(u)
-    if p.scheme.lower() != "https" or not p.netloc:
+    if p.scheme.lower() != "https" or not p.hostname or p.username or p.password:
         return ""
     return u
 
 
+def _parse_xml(xml):
+    if XML_DTD.search(xml):
+        raise RuntimeError("XML com declaração DOCTYPE/ENTITY rejeitado")
+    return ET.fromstring(xml)
+
+
 def baixa(url, tentativas=3):
-    if not url_https(url):
-        raise RuntimeError(f"{url}: só https é aceito")
+    u = _verifica_url_rede(url, resolver_dns=True)
     ultimo = None
     for _ in range(tentativas):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"})
+            req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"})
             with _OPENER.open(req, timeout=40) as r:
                 dados = r.read(LIMITE_BYTES + 1)
             if len(dados) > LIMITE_BYTES:
@@ -121,7 +155,9 @@ def eh_gerado(texto):
 
 def escreve(pasta, nome, fm, corpo, relatorio):
     pasta.mkdir(parents=True, exist_ok=True)
-    f = pasta / nome
+    f = (pasta / nome).resolve()
+    if not f.is_relative_to(pasta.resolve()):
+        raise RuntimeError(f"caminho fora da pasta de destino bloqueado: {nome}")
     atual = f.read_text(encoding="utf-8") if f.exists() else None
     if atual is not None and not eh_gerado(atual):
         relatorio["ignorados"] += 1
@@ -142,8 +178,10 @@ def txt(el, caminho):
 
 # ------------------------------------------------------------------ fontes
 def itens_rss(xml):
-    raiz = ET.fromstring(xml)
+    raiz = _parse_xml(xml)
     canal = raiz.find("channel")
+    if canal is None:
+        return
     for it in canal.findall("item"):
         enc = it.find("enclosure")
         img = it.find("itunes:image", NS)
@@ -184,8 +222,10 @@ def monta_post(i, marca, tipo):
 
 def sync_substack(cfg, xml_por_host, rel):
     for fonte in cfg.get("substack", []):
-        host = fonte["host"]
+        host = str(fonte.get("host") or "").strip()
         try:
+            if not HOST_VALIDO.fullmatch(host) or not _host_publico(host):
+                raise RuntimeError(f"host inválido: {host!r}")
             xml = xml_por_host(host)
             n = 0
             for i in itens_rss(xml):
@@ -220,11 +260,17 @@ def sync_podcasts(cfg, baixa_url, rel):
 
 def channel_id(fonte, baixa_url):
     if fonte.get("channel_id"):
-        return fonte["channel_id"]
-    pg = baixa_url(f"https://www.youtube.com/@{fonte['handle']}").decode("utf-8", "ignore")
+        cid = str(fonte["channel_id"]).strip()
+        if not CID_YOUTUBE.fullmatch(cid):
+            raise RuntimeError(f"channel_id inválido: {cid!r}")
+        return cid
+    handle = str(fonte.get("handle") or "").strip().lstrip("@")
+    if not HANDLE_YOUTUBE.fullmatch(handle):
+        raise RuntimeError(f"handle do YouTube inválido: {handle!r}")
+    pg = baixa_url(f"https://www.youtube.com/@{handle}").decode("utf-8", "ignore")
     m = re.search(r'youtube\.com/channel/(UC[\w-]{22})', pg) or re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', pg)
     if not m:
-        raise RuntimeError(f"não achei o channel_id de @{fonte['handle']}")
+        raise RuntimeError(f"não achei o channel_id de @{handle}")
     return m.group(1)
 
 
@@ -233,7 +279,7 @@ def sync_youtube(cfg, baixa_url, rel):
         nome_fonte = fonte.get("handle") or fonte.get("channel_id")
         try:
             cid = channel_id(fonte, baixa_url)
-            raiz = ET.fromstring(baixa_url(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+            raiz = _parse_xml(baixa_url(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
             n = 0
             for e in raiz.findall("atom:entry", NS):
                 if n >= cfg.get("max_itens", 60):

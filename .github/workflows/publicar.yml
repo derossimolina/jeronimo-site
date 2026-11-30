@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: true
+          persist-credentials: false
 
       - uses: actions/setup-python@v7
         with:
@@ -43,14 +43,17 @@ jobs:
         run: python3 ferramentas/sincronizar.py
 
       - name: Guardar o conteúdo replicado no repositório
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "site-bot"
           git config user.email "site-bot@users.noreply.github.com"
-          git add content
+          git add content/newsletter content/podcast content/videos
           if ! git diff --cached --quiet; then
             git commit -m "Conteúdo replicado das fontes"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            AUTH=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w0)
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" pull --rebase origin main
+            git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH" push origin HEAD:main
           fi
 
   gerar:
@@ -73,7 +76,7 @@ jobs:
           extended: true
 
       - name: Gerar o site
-        run: hugo --minify --gc
+        run: hugo --cleanDestinationDir --minify --gc
 
       - uses: actions/upload-pages-artifact@v5
         with:

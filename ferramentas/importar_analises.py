@@ -49,7 +49,9 @@ VETADOS = [
 AVISOS = [r"\bsebrae\b", r"\buninter\b", r"governo do rs", r"\bfsqca\b", r"\btese\b"]
 
 DATA_BR = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
-LINK_MD = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+LINK_MD = re.compile(r"\[([^\]]+)\]\((https?://[^\s)\x00-\x1f\x7f'\"<>]+)\)")
+URL_IMG_SEGURA = re.compile(r"^https://[^\s\x00-\x1f\x7f'\"<>]+$", re.I)
+CAMINHO_IMG_LOCAL = re.compile(r"^/analises/[a-z0-9-]+/[a-z0-9-]+\.(?:png|jpg|jpeg|webp|gif|svg|avif)$")
 WIKILINK = re.compile(r"(?<!!)\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]")
 EMBED = re.compile(r"!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]")
 IMG_MD = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
@@ -149,11 +151,15 @@ def parse_correcao(linha):
 
 
 def acha_anexo(nome, anexos, origem):
+    alvo_nome = Path(nome).name
+    if not alvo_nome or alvo_nome in (".", ".."):
+        raise NotaInvalida(f"nome de imagem inválido: {nome}")
     for base in (origem, anexos):
         if base and base.exists():
-            achados = [p for p in base.rglob(Path(nome).name) if p.is_file()]
-            if achados:
-                return achados[0]
+            base_res = base.resolve()
+            for p in sorted(base.rglob("*")):
+                if p.name == alvo_nome and p.is_file() and p.resolve().is_relative_to(base_res):
+                    return p
     raise NotaInvalida(f"imagem não encontrada no cofre: {nome}")
 
 
@@ -166,7 +172,8 @@ def converte(md, slug, publicadas, anexos, origem, copias):
         if not alt or alt.isdigit() or re.fullmatch(r"\d+x\d+", alt):
             raise NotaInvalida(f"imagem sem texto alternativo: ![[{nome}]] (use ![[{nome}|descrição]])")
         arq = acha_anexo(nome, anexos, origem)
-        destino = f"{slug}/{slugify(arq.stem)}{arq.suffix.lower()}"
+        stem = slugify(arq.stem) or "imagem"
+        destino = f"{slug}/{stem}{arq.suffix.lower()}"
         copias.append((arq, destino))
         return f"![{alt}](/analises/{destino})"
 
@@ -175,6 +182,8 @@ def converte(md, slug, publicadas, anexos, origem, copias):
         if not alt:
             raise NotaInvalida(f"imagem sem texto alternativo: {src}")
         if src.startswith("https://"):
+            if not URL_IMG_SEGURA.fullmatch(src):
+                raise NotaInvalida(f"URL de imagem inválida: {src}")
             return m.group(0)
         if src.startswith("http://"):
             raise NotaInvalida(f"imagem por http (use https): {src}")
@@ -211,6 +220,8 @@ def monta(f, fm, corpo, publicadas, anexos, origem):
         if str(fm[campo]).strip() not in ESCALAS[campo]:
             raise NotaInvalida(f"`{campo}` deve ser um de: {', '.join(ESCALAS[campo])}")
     slug = slugify(str(fm.get("slug") or fm["title"]))
+    if not slug:
+        raise NotaInvalida("não foi possível gerar um slug válido")
     corpo = limpa_obsidian(corpo)
     blocos, texto = separa_blocos(corpo)
     fatos = [parse_fato(x) for x in itens(blocos.get("fatos", ""))]
@@ -245,7 +256,10 @@ def monta(f, fm, corpo, publicadas, anexos, origem):
     if corr:
         saida["correcoes"] = corr
     if fm.get("imagem"):
-        saida["imagem"] = str(fm["imagem"])
+        img_url = str(fm["imagem"]).strip()
+        if not (URL_IMG_SEGURA.fullmatch(img_url) or CAMINHO_IMG_LOCAL.fullmatch(img_url)):
+            raise NotaInvalida(f"imagem do front matter deve ser https:// válida ou /analises/...: {img_url!r}")
+        saida["imagem"] = img_url
     saida["importado"] = True
     texto = conv(texto)
     avisos = confere_termos(yaml.safe_dump(saida, allow_unicode=True) + texto, f.name)
@@ -328,10 +342,17 @@ def main(argv=None):
               f" ({estado}, {len(saida['fatos'])} fatos, {len(copias)} imagens)")
         if a.gravar and estado != "iguais":
             conteudo.mkdir(parents=True, exist_ok=True)
-            alvo.write_text(novo, encoding="utf-8")
-        if a.gravar:
+            alvo_res = alvo.resolve()
+            if not alvo_res.is_relative_to(conteudo.resolve()):
+                raise NotaInvalida(f"caminho de saída fora da pasta permitida: {slug}")
+            alvo_res.write_text(novo, encoding="utf-8")
+        if a.gravar and copias:
+            estatico.mkdir(parents=True, exist_ok=True)
+            estatico_res = estatico.resolve()
             for arq, destino in copias:
-                d = estatico / destino
+                d = (estatico / destino).resolve()
+                if not d.is_relative_to(estatico_res):
+                    raise NotaInvalida(f"caminho de imagem fora da pasta permitida: {destino}")
                 d.parent.mkdir(parents=True, exist_ok=True)
                 if not d.exists() or d.read_bytes() != arq.read_bytes():
                     shutil.copyfile(arq, d)

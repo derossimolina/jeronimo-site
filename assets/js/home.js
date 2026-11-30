@@ -67,14 +67,17 @@ if (tela && !reduzido && 'IntersectionObserver' in window) {
 /* ---------- Fachadas: o iframe de terceiros só carrega depois do clique ---------- */
 document.querySelectorAll('.video').forEach((v) => {
   const id = v.dataset.id;
-  if (!/^[\w-]{11}$/.test(id)) return;
-  v.querySelector('a').addEventListener('click', (e) => {
+  const link = v.querySelector('a');
+  if (!link || !/^[\w-]{11}$/.test(id)) return;
+  link.addEventListener('click', (e) => {
     e.preventDefault();
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
     f.title = v.dataset.titulo || 'Vídeo';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.loading = 'lazy';
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups');
     f.allowFullscreen = true;
     v.replaceChildren(f);
     f.focus();
@@ -82,14 +85,17 @@ document.querySelectorAll('.video').forEach((v) => {
 });
 document.querySelectorAll('.spotify').forEach((s) => {
   const id = s.dataset.show;
-  if (!/^\w{22}$/.test(id)) return;
-  s.querySelector('a').addEventListener('click', (e) => {
+  const link = s.querySelector('a');
+  if (!link || !/^\w{22}$/.test(id)) return;
+  link.addEventListener('click', (e) => {
     e.preventDefault();
     const f = document.createElement('iframe');
     f.src = `https://open.spotify.com/embed/show/${id}`;
     f.title = s.dataset.titulo || 'Podcast no Spotify';
     f.allow = 'encrypted-media';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.loading = 'lazy';
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
     s.replaceChildren(f);
     f.focus();
   });

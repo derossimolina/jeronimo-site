@@ -1,98 +1,96 @@
 ---
 title: Sobre
 slug: sobre
-description: "Jerônimo de Rossi Molina: analista de risco político, consultor de empresas e doutorando em Administração. Pró-mercado, com lado declarado e fonte em cada fato."
+description: "Jerônimo de Rossi Molina: analista de risco político, consultor em relações governamentais e doutorando em Administração. Análise com documento, fonte e método."
 toc: true
 lede: true
 revelar: true
 aliases: ["/nossa-linha-editorial/"]
-# Une as antigas páginas "Sobre" e "Nossa linha editorial" (24/11/2026). Reescrita em 26/11/2026, em terceira pessoa;
-# "Filiação partidária" mantém o texto aprovado sem mudança.
+# Une as antigas páginas "Sobre" e "Nossa linha editorial" (24/11/2026). Revisada em 30/11/2026:
+# foco funcionalista e compatibilidade com Relações Governamentais; "Filiação partidária" mantém o texto aprovado.
 ---
 
-**Jerônimo de Rossi Molina** lê decisões de governo pelo que elas custam: o tributo que muda, o contrato que trava, o orçamento que atrasa. É analista de risco político, consultor de empresas e doutorando em Administração na Universidade de Caxias do Sul. E diz de que lado está.
+**Jerônimo de Rossi Molina** lê decisões públicas pelo impacto prático que produzem: o tributo que muda, a norma que altera prazos, o contrato que exige revisão, o orçamento que condiciona investimentos. É analista de risco político, consultor de empresas em estratégia institucional e relações governamentais, e doutorando em Administração na Universidade de Caxias do Sul.
 
-> Acadêmico no método, consultor no prazo, pró-mercado na posição. Os três à vista.
+> Rigor acadêmico no método, clareza na análise, transparência nas premissas.
 
-## Três papéis, uma régua
+## Atuação e método
 
-Quem pesquisa, quem presta consultoria e quem escreve coluna costuma esconder pelo menos um desses papéis. Jerônimo publica os três, porque cada um cobra o outro.
+O trabalho se organiza em três frentes complementares, mantidas separadas e à vista do leitor:
 
-- **Pesquisador.** A linha de pesquisa é risco político, antecipação e dependência tecnológica na administração pública. Da academia vem o método: pergunta clara, fonte rastreável e conclusão que aguenta a contraprova.
-- **Consultor.** Analisa risco político, geopolítico e econômico para empresas. O cliente compra a leitura. Não compra a conclusão nem a pauta.
-- **Colunista.** Na [newsletter](/newsletter/), a posição sobre o assunto da semana. Nas [Análises](/analises/), a ficha técnica: o fato com fonte e data, a probabilidade em faixa, o prazo e o que observar.
+- **Pesquisa.** Investiga risco político, antecipação e dependência tecnológica na administração pública. Da academia vem a disciplina do método: pergunta definida, fonte rastreável e hipótese sujeita a contraprova.
+- **Consultoria e relações governamentais.** Apoia empresas e organizações na leitura de risco político, geopolítico e regulatório, no acompanhamento institucional e na interlocução técnica com o poder público — sempre sob normas legais, transparência e independência em relação à linha editorial.
+- **Publicação.** Na [newsletter](/newsletter/), comentários semanais sobre a agenda pública. Nas [Análises](/analises/), ficha técnica estruturada: fato com fonte e data, leitura analítica, probabilidade em faixa, horizonte e sinais observáveis.
 
-O título acadêmico não é selo. O que ele publica se sustenta em documento e dado, não em autoridade.
+A credencial acadêmica não substitui a evidência. Cada texto se sustenta em documento e dado verificáveis.
 
-## O lado declarado
+## Premissas de análise
 
-Jerônimo não vende neutralidade. Diz onde está e entrega o documento para quem quiser conferir.
+Toda análise parte de premissas. Em vez de presumir neutralidade, o site declara o quadro econômico e institucional a partir do qual interpreta decisões públicas.
 
-A posição é **pró-mercado**, dentro de uma lente **liberal-progressista**: Estado menor e previsível, mercado aberto, liberdades individuais e igualdade perante a lei. Não é torcida nem campanha, e a pauta não é de nenhum dos polos.
-
-A pergunta de cada texto é a de quem produz, investe, contrata e responde por decisão sob regra incerta: o que muda em custo, prazo, tributo, contrato, previsibilidade e risco regulatório.
+A referência é **pró-mercado** e institucional: Estado eficiente e previsível, mercado aberto, segurança jurídica, liberdades individuais e igualdade perante a lei. O foco é técnico — não partidário nem de campanha — e orientado à pergunta prática de quem planeja, investe, contrata e opera sob regulação pública: o que muda em custo, prazo, tributo, contrato, previsibilidade e risco regulatório.
 
 <figure class="citacao">
 <blockquote lang="en"><p>“Let me have a go, and I’ll make you rich.”</p></blockquote>
 <figcaption><span lang="pt-BR">“Deixe-me tentar, e eu farei você rico” (tradução livre). É o acordo que, para a economista <strong>Deirdre McCloskey</strong>, explica o enriquecimento moderno: liberdade para empreender em troca de prosperidade para todos.</span> <span class="dado">Palestra em Hay-on-Wye, 2016.</span></figcaption>
 </figure>
 
-- **Economia:** menos Estado, regra fiscal crível, simplificação tributária, abertura comercial, privatizações e concessões, segurança jurídica para contratos e liberdade para empreender.
-- **Liberdades individuais:** liberdade de expressão, Estado laico, autonomia sobre a própria vida, igualdade perante a lei.
-- **Contra privilégios:** supersalários, fundos partidário e eleitoral, emendas sem transparência, benefícios fiscais sem avaliação, corporativismo de qualquer categoria.
-- **Instituições:** defesa do Estado de Direito e da democracia representativa, com transparência e responsabilidade fiscal. Decisão de tribunal, agência ou órgão de controle se critica pelo texto e pelo mérito; a instituição não se deslegitima.
+- **Economia e ambiente de negócios:** Estado eficiente e previsível, responsabilidade fiscal, simplificação tributária, abertura comercial, concessões e parcerias, segurança jurídica para contratos e liberdade para empreender.
+- **Liberdades individuais:** liberdade de expressão, Estado laico, autonomia individual e igualdade perante a lei.
+- **Qualidade do gasto e transparência:** transparência orçamentária, avaliação de impacto regulatório e fiscal de políticas públicas e incentivos, e racionalidade administrativa.
+- **Instituições:** defesa do Estado de Direito e da democracia representativa, com transparência e equilíbrio fiscal. Decisões de tribunais, agências reguladoras ou órgãos de controle são examinadas pelo texto normativo e pelo mérito técnico, preservando a legitimidade das instituições.
 
 <figure class="citacao">
 <blockquote><p>“livre exercício privado de agires e fazeres conforme a inclinação de cada um”</p></blockquote>
 <figcaption>É a liberdade civil, nas palavras do diplomata e ensaísta <strong>José Guilherme Merquior</strong>, um dos nomes centrais do liberalismo brasileiro. <span class="dado">O liberalismo: antigo e moderno. É Realizações, 2014, p. 80.</span></figcaption>
 </figure>
 
-## A mesma régua para todos
+## Critério editorial
 
-A crítica ao governo federal é regra de cobertura, não exceção. Gasto, tributo, regulação, estatais, crédito público, política externa e relação com o Congresso são medidos contra o discurso do próprio governo e contra o resultado.
+O escrutínio técnico aplica a mesma régua ao governo federal, a governos estaduais e municipais, ao Congresso, à oposição e aos demais Poderes. Gasto, tributo, regulação, estatais, crédito público, política externa e entregas são medidos contra documentos, metas anunciadas e resultados observáveis.
 
-Toda crítica tem quatro partes: **o ato, a data, a norma ou o número e o efeito**. Sem intenção atribuída, sem tese de bastidor, sem adjetivo no lugar de dado.
+Toda avaliação crítica tem quatro elementos: **o ato, a data, a norma ou o dado, e o efeito prático**. Sem atribuição de intenções, sem especulação de bastidor e sem adjetivos no lugar de evidência.
 
-Oposição, outros Poderes e governos estaduais e municipais passam pelo mesmo critério. Criticar o governo não vira aval a quem o enfrenta, e acertar num ponto não absolve o resto. Boato, corrente, tese de fraude sem prova e motivo oculto não entram como fonte nem como pergunta retórica.
+Discordar de uma medida não equivale a avalizar adversários, assim como reconhecer um avanço pontual não dispensa a análise do conjunto. Rumores, correntes, alegações sem prova e suposições sobre motivos ocultos ficam fora da apuração.
 
-O tom é combativo contra atos e ideias, nunca contra pessoas. A voz tem três exigências: **direta** (a conclusão está na primeira linha), **seca** (frase curta; quando não se sabe, escreve-se "não sabemos") e **crível** (quem discorda confere o documento e não encontra erro de fato).
+A análise incide sobre atos, normas e efeitos — nunca sobre pessoas. O texto busca três qualidades funcionais: **clareza** (a conclusão aparece logo no início), **concisão** (frases diretas; quando não há dado suficiente, a incerteza é declarada) e **verificabilidade** (quem discorda consegue conferir o documento original).
 
-## Como apura
+## Método de apuração
 
 1. **Fato com fonte.** Toda informação relevante remete a documento, dado oficial ou fonte rastreável, com data.
-2. **Sem documento, sem afirmação.** O que não tem documento vai como pergunta ou fica de fora. Fonte anônima sem confirmação independente não basta.
-3. **Dado antes de adjetivo.** Números, séries e documentos públicos sempre que possível.
-4. **Incerteza em faixa.** Cenário vem com probabilidade em faixa e prazo, nunca com número único.
-5. **Correção rápida.** Erro factual é corrigido em até 24 horas e sinalizado ao leitor.
+2. **Sem documento, sem afirmação.** O que não tem lastro documental entra como pergunta ou fica de fora. Fonte anônima sem confirmação independente não basta.
+3. **Dado antes de adjetivo.** Números, séries históricas e atos públicos têm precedência sobre qualificações.
+4. **Incerteza em faixa.** Cenários trazem probabilidade em faixa e horizonte definido, nunca previsão pontual.
+5. **Correção rápida.** Erro factual é corrigido em até 24 horas e registrado de forma visível ao leitor.
 
 ## Pesquisa e doutorado
 
-A pesquisa informa o método e fica à vista: os artigos publicados estão abaixo, com periódico, ano e link.
+A produção acadêmica informa o método e fica acessível para consulta: os artigos publicados em periódicos aparecem abaixo, com referência completa, DOI e link.
 
 {{< publicacoes >}}
 
-## Consultoria e separação editorial
+## Consultoria, relações governamentais e separação editorial
 
-A consultoria usa o mesmo método e as mesmas fontes abertas da análise publicada. Os clientes não são nomeados, e valem estas regras:
+A atuação em consultoria e relações governamentais emprega rigor metodológico e análise documental, mantendo separação estrita em relação ao conteúdo editorial. Clientes são protegidos por sigilo e valem quatro regras de governança:
 
-1. **A pauta não é do cliente.** Cliente não escolhe, revisa nem veta peça editorial, e não recebe cobertura favorável.
-2. **Conclusão não se encomenda.** A conclusão não muda por quem paga, e nenhum entregável contraria o que foi publicado sobre o mesmo fato.
-3. **Material de cliente não vira peça.** Informação, demanda e identidade de cliente são confidenciais.
-4. **Vínculo declarado.** Quando uma peça trata de tema em que há cliente ativo, o vínculo é dito na própria peça.
+1. **Independência de pauta.** A contratação de consultoria não define, revisa nem veta peças editoriais, e não gera cobertura favorável.
+2. **Coerência técnica.** As avaliações seguem o método e os documentos disponíveis, sem conclusões encomendadas nem contradição factual frente ao que foi publicado.
+3. **Sigilo profissional.** Informações, demandas e identidade de clientes são confidenciais e não são utilizadas como matéria-prima editorial.
+4. **Transparência de vínculos.** Sempre que uma peça editorial tratar de tema em que exista conflito potencial com trabalho ativo, o vínculo é informado ao leitor.
 
-A marca não faz lobby, não intermedia acesso a agentes públicos, não faz campanha eleitoral, não emite parecer jurídico e não recomenda investimento.
+A atuação em consultoria e relações governamentais ocorre estritamente nos limites da lei, com base técnica e transparência institucional — sem intermediação irregular ou opaca de interesses, sem atuação em campanhas eleitorais, sem emissão de parecer jurídico e sem recomendação de investimento.
 
-## Quem paga
+## Financiamento e independência
 
-A marca se financia por **assinantes e anunciantes**. Quando houver outra fonte de receita, ela entra nesta página.
+A operação se sustenta por **consultoria, assinaturas e eventuais inserções patrocinadas**. Qualquer outra fonte de receita será registrada nesta página.
 
-- **Patrocínio identificado.** Toda inserção patrocinada é marcada como publicidade e fica separada do conteúdo editorial.
-- **Pauta livre.** O patrocinador não escolhe, revisa nem veta conteúdo editorial, nem recebe tratamento favorável na cobertura.
-- **Conflito de interesses.** Não há patrocínio de quem seja objeto de cobertura crítica em andamento sem que o vínculo seja declarado ao leitor.
+- **Patrocínio identificado.** Toda inserção patrocinada é sinalizada como publicidade e separada do conteúdo editorial.
+- **Autonomia editorial.** Patrocinadores não escolhem, revisam nem vetam conteúdo editorial.
+- **Gestão de conflitos.** Eventuais vínculos relevantes com temas cobertos são declarados de forma clara ao leitor.
 
 ## Contato e correções
 
-Para entrevista, convite para palestra, pedido de correção ou conversa sobre consultoria: <a href="mailto:contato@jeronimo.caxias.br">contato@jeronimo.caxias.br</a>. Erro factual é corrigido em até 24 horas, com aviso ao leitor.
+Para entrevistas, convites para palestras, pedidos de correção ou conversas sobre consultoria e relações governamentais: [contato@jeronimo.caxias.br](mailto:contato@jeronimo.caxias.br). Erro factual é corrigido em até 24 horas, com aviso ao leitor.
 
 ## Filiação partidária
 

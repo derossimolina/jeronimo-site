@@ -31,6 +31,14 @@ assert limpa_html("<form><div>x<form>y</div>z</form><p>resto</p>").endswith("<p>
 # tags permitidas abertas e nunca fechadas não vazam para o layout
 assert limpa_html("<p>a <a href='https://x.com'>b").count("</") == 2
 assert limpa_html("<div><p>um</div><p>dois</p>") == "<p>um</p><p>dois</p>"
+# sem linhas em branco e sempre em bloco HTML: impede injeção de Markdown no Goldmark
+md_inj = limpa_html("<p>oi</p>\n\n![pixel](http://rastreador.example/p.gif)")
+assert "\n" not in md_inj and md_inj.startswith("<p>"), md_inj
+assert limpa_html("![pixel](http://rastreador.example/p.gif)").startswith("<p>")
+pre_limpo = limpa_html("<pre>linha1\n\nlinha2</pre>")
+assert "\n" not in pre_limpo and "&#10;&#10;" in pre_limpo, pre_limpo
+assert "<img" not in limpa_html('<img src="https://a/p.gif" width="1px" height="1px">')
+assert "segredo" not in limpa_html('<section class="paywall"><p>segredo</p></section><p>fim</p>')
 
 # 2. idempotência e respeito a arquivos do usuário
 tmp = Path(tempfile.mkdtemp())
@@ -48,20 +56,35 @@ s.escreve(tmp, "c.md", {"title": "Outro"}, "x", rel)
 s.escreve(tmp, "d.md", {"title": "Outro"}, "x", rel)
 assert rel["ignorados"] == 3 and "texto meu" in (tmp / "b.md").read_text(encoding="utf-8"), rel
 
-# 3. só https (inclusive em redirects e front matter) e leitura dos feeds de teste, sem tocar em content/
-for url in ("http://x.com/feed", "file:///etc/passwd", "https://x.com/a b"):
+# 3. só https público (inclusive em redirects e front matter), XML sem DTD e leitura dos feeds de teste
+for url in ("http://x.com/feed", "file:///etc/passwd", "https://x.com/a b",
+            "https://127.0.0.1/feed", "https://169.254.169.254/latest", "https://localhost/feed",
+            "https://user:pass@example.com/feed"):
     try:
         s.baixa(url)
     except RuntimeError:
         pass
     else:
         raise AssertionError(f"baixa aceitou {url}")
+for redir in ("http://downgrade.example/feed", "https://127.0.0.1/feed", "https://169.254.169.254/meta"):
+    try:
+        s._SoHttpsRedirect().redirect_request(None, None, 302, "Found", {}, redir)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError(f"redirect inseguro foi aceito: {redir}")
 try:
-    s._SoHttpsRedirect().redirect_request(None, None, 302, "Found", {}, "http://downgrade.example/feed")
+    s._parse_xml(b'<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY x "y">]><rss/>')
 except RuntimeError:
     pass
 else:
-    raise AssertionError("redirect para http foi aceito")
+    raise AssertionError("XML com DOCTYPE/ENTITY foi aceito")
+try:
+    s.escreve(tmp, "../fora.md", {"title": "X"}, "corpo", rel)
+except RuntimeError:
+    pass
+else:
+    raise AssertionError("path traversal em escreve foi aceito")
 _, fm_seg, _ = s.monta_post(
     {"titulo": "Teste", "link": "javascript:alert(1)", "data": None, "descricao": "d", "corpo": "<p>ok</p>",
      "imagem": "http://inseguro.example/i.jpg", "audio": "http://inseguro.example/a.mp3", "duracao": ""},

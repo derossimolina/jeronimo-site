@@ -22,9 +22,11 @@
   caixa.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-chave]');
     if (!b) return;
-    estado[b.dataset.chave] = b.dataset.valor;
-    caixa.querySelectorAll('button[data-chave="' + b.dataset.chave + '"]').forEach(function (x) {
-      x.setAttribute('aria-pressed', String(x === b));
+    var chave = b.dataset.chave;
+    if (chave !== 'secao' && chave !== 'tema') return;
+    estado[chave] = b.dataset.valor || '';
+    caixa.querySelectorAll('button[data-chave]').forEach(function (x) {
+      if (x.dataset.chave === chave) x.setAttribute('aria-pressed', String(x === b));
     });
     aplica();
   });

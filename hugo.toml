@@ -16,15 +16,15 @@ timeZone = "America/Sao_Paulo"
     locale = "pt-BR"
     weight = 1
     [languages.pt.params]
-      description = "Análise política com fato, fonte e posição. Newsletter, podcast e vídeos de Jerônimo de Rossi Molina."
-      tagline = "Análise política com fato, fonte e posição."
+      description = "Análise de risco político com fato, fonte e método. Análises, newsletter, podcast e vídeos de Jerônimo de Rossi Molina."
+      tagline = "Análise política com fato, fonte e método."
   [languages.en]
     label = "English"
     locale = "en"
     weight = 2
     [languages.en.params]
-      description = "Political analysis with fact, source and a declared position. Newsletter, podcast and videos by Jerônimo de Rossi Molina."
-      tagline = "Political analysis with fact, source and position."
+      description = "Political risk analysis with fact, source and method. Analyses, newsletter, podcast and videos by Jerônimo de Rossi Molina."
+      tagline = "Political analysis with fact, source and method."
 
 [params]
   newsletter = "https://jeronimomolina.substack.com"

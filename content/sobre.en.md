@@ -1,96 +1,94 @@
 ---
 title: About
 slug: about
-description: "Jerônimo de Rossi Molina: political risk analyst, business consultant and PhD candidate in Administration. Pro-market, with a declared side and a source for every fact."
+description: "Jerônimo de Rossi Molina: political risk analyst, government relations consultant and PhD candidate in Administration. Analysis grounded in documents, sources and method."
 toc: true
 lede: true
 revelar: true
-# English translation of the 26/11/2026 version: draft for approval.
+# English translation of the 30/11/2026 version.
 ---
 
-**Jerônimo de Rossi Molina** reads government decisions by what they cost: the tax that changes, the contract that stalls, the budget that slips. He is a political risk analyst, a business consultant and a PhD candidate in Administration at the University of Caxias do Sul. And he says which side he is on.
+**Jerônimo de Rossi Molina** reads public decisions by their practical impact: the tax that changes, the rule that shifts timelines, the contract that requires review, the budget that shapes investment. He is a political risk analyst, a consultant in institutional strategy and government relations, and a PhD candidate in Administration at the University of Caxias do Sul.
 
-> Academic in method, consultant on deadlines, pro-market in position. All three in plain sight.
+> Academic rigour in method, clarity in analysis, transparency in premises.
 
-## Three roles, one yardstick
+## Practice and method
 
-Researchers, consultants and columnists usually hide at least one of these roles. Jerônimo publishes all three, because each one holds the others to account.
+The work is structured across three complementary fronts, kept distinct and transparent to readers:
 
-- **Researcher.** His research line is political risk, anticipation and technological dependence in public administration. Academia supplies the method: a clear question, a traceable source and a conclusion that survives the counter-test.
-- **Consultant.** He analyses political, geopolitical and economic risk for companies. Clients buy the reading. They do not buy the conclusion or the agenda.
-- **Columnist.** In the [newsletter](/en/newsletter/), a position on the week's topic. In the [Analyses](/en/analises/), the fact sheet: sourced and dated facts, a probability range, a horizon and what to watch (in Portuguese).
+- **Research.** Investigates political risk, strategic anticipation and technological dependence in public administration. Academia supplies methodological discipline: a clear question, traceable sources and hypotheses open to testing.
+- **Consulting and government relations.** Supports companies and organisations in political, geopolitical and regulatory risk analysis, institutional monitoring and technical engagement with public authorities — always within legal bounds, transparency and clear separation from editorial output.
+- **Publishing.** In the [newsletter](/en/newsletter/), weekly commentary on the public agenda. In [Analyses](/en/analises/), a structured fact sheet: sourced and dated facts, analytical reading, probability range, horizon and observable signals (in Portuguese).
 
-The academic title is not a seal. What he publishes stands on documents and data, not on authority.
+Academic credentials do not substitute for evidence. Every piece stands on verifiable documents and data.
 
-## The declared side
+## Analytical premises
 
-Jerônimo does not sell neutrality. He says where he stands and hands over the document for anyone to check.
+Every analysis starts from premises. Rather than assuming neutrality, this site states the economic and institutional framework from which it interprets public decisions.
 
-The position is **pro-market**, within a **liberal-progressive** lens: a smaller and predictable state, open markets, individual liberties and equality before the law. It is not cheerleading or campaigning, and the agenda belongs to neither pole.
-
-Every piece asks the question of those who produce, invest, hire and answer for decisions under uncertain rules: what changes in cost, time, tax, contract, predictability and regulatory risk.
+The reference is **pro-market** and institutional: an efficient and predictable state, open markets, legal certainty, individual liberties and equality before the law. The focus is technical — neither partisan nor campaign-driven — and guided by the practical question of those who plan, invest, hire and operate under public regulation: what changes in cost, timeline, taxation, contracts, predictability and regulatory risk.
 
 <figure class="citacao">
 <blockquote><p>“Let me have a go, and I’ll make you rich.”</p></blockquote>
 <figcaption>The deal that, for economist <strong>Deirdre McCloskey</strong>, explains modern enrichment: freedom to try in exchange for prosperity for all. <span class="dado">Talk at Hay-on-Wye, 2016.</span></figcaption>
 </figure>
 
-- **Economy:** less state, a credible fiscal rule, tax simplification, trade openness, privatisations and concessions, legal certainty for contracts and freedom to do business.
-- **Individual liberties:** freedom of expression, a secular state, autonomy over one's own life, equality before the law.
-- **Against privilege:** super-salaries, party and electoral funds, opaque budget amendments, unevaluated tax breaks, corporatism of any kind.
-- **Institutions:** defence of the rule of law and representative democracy, with transparency and fiscal responsibility. Decisions by courts, agencies or audit bodies are criticised on their text and merits; the institution is not delegitimised.
+- **Economy and business environment:** an efficient and predictable state, fiscal responsibility, tax simplification, trade openness, concessions and partnerships, legal certainty for contracts and freedom to do business.
+- **Individual liberties:** freedom of expression, a secular state, personal autonomy and equality before the law.
+- **Spending quality and transparency:** budget transparency, regulatory and fiscal impact assessment of public policies and incentives, and administrative rationality.
+- **Institutions:** defence of the rule of law and representative democracy, with transparency and fiscal balance. Decisions by courts, regulatory agencies or audit bodies are examined on their normative text and technical merits, preserving institutional legitimacy.
 
 <figure class="citacao">
 <blockquote lang="pt-BR"><p>“livre exercício privado de agires e fazeres conforme a inclinação de cada um”</p></blockquote>
 <figcaption>Civil liberty as “the free private exercise of acts and deeds according to each one's inclination” (free translation), in the words of diplomat and essayist <strong>José Guilherme Merquior</strong>, one of the central names of Brazilian liberalism. <span class="dado">O liberalismo: antigo e moderno. É Realizações, 2014, p. 80.</span></figcaption>
 </figure>
 
-## The same yardstick for everyone
+## Editorial criteria
 
-Criticism of the federal government is a coverage rule, not an exception. Spending, taxes, regulation, state companies, public credit, foreign policy and relations with Congress are measured against the government's own discourse and against results.
+Technical scrutiny applies the same yardstick to the federal government, state and municipal administrations, Congress, the opposition and the other branches. Spending, taxes, regulation, state-owned enterprises, public credit, foreign policy and delivery are measured against documents, announced goals and observable outcomes.
 
-Every criticism has four parts: **the act, the date, the rule or the number, and the effect**. No attributed intent, no backroom theories, no adjective in place of data.
+Every critical assessment has four elements: **the act, the date, the rule or data point, and the practical effect**. No attributed intent, no backroom speculation and no adjectives in place of evidence.
 
-The opposition, the other branches and state and municipal governments go through the same test. Criticising the government is not an endorsement of those who oppose it, and getting one point right does not absolve the rest. Rumours, chain messages, fraud claims without proof and hidden motives are not used as sources or as rhetorical questions.
+Disagreeing with a measure is not an endorsement of opponents, just as recognising a specific advance does not waive scrutiny of the whole. Rumours, chain messages, unsubstantiated claims and assumptions about hidden motives stay out of reporting.
 
-The tone is combative against acts and ideas, never against people. The voice has three demands: **direct** (the conclusion is in the first line), **dry** (short sentences; when we don't know, we write "we don't know") and **credible** (whoever disagrees checks the document and finds no factual error).
+Analysis addresses acts, rules and effects — never individuals. Writing pursues three functional qualities: **clarity** (the conclusion comes first), **conciseness** (direct sentences; where data is insufficient, uncertainty is stated) and **verifiability** (readers who disagree can check the primary document).
 
-## How he reports
+## Reporting method
 
-1. **Fact with source.** Every relevant piece of information points to a document, official data or a traceable source, with a date.
-2. **No document, no claim.** What has no document goes in as a question or stays out. An anonymous source without independent confirmation is not enough.
-3. **Data before adjectives.** Numbers, series and public documents whenever possible.
-4. **Uncertainty as a range.** Scenarios come with a probability range and a horizon, never a single number.
-5. **Fast correction.** Factual errors are corrected within 24 hours and flagged to readers.
+1. **Sourced facts.** Every relevant piece of information points to a document, official dataset or traceable source, with a date.
+2. **No document, no claim.** Anything lacking documentary backing enters as a question or stays out. An anonymous source without independent corroboration is not enough.
+3. **Data before adjectives.** Numbers, historical series and public records take precedence over qualifiers.
+4. **Uncertainty as a range.** Scenarios carry a probability range and a defined horizon, never a single point estimate.
+5. **Prompt correction.** Factual errors are corrected within 24 hours and visibly flagged to readers.
 
 ## Research and PhD
 
-Research informs the method and stays in plain sight: the published articles are below, with journal, year and link.
+Academic research informs the method and remains open for inspection: peer-reviewed articles appear below, with full reference, DOI and link.
 
 {{< publicacoes >}}
 
-## Consulting and editorial separation
+## Consulting, government relations and editorial separation
 
-Consulting uses the same method and the same open sources as the published analysis. Clients are not named, and these rules apply:
+Consulting and government relations work applies methodological rigour and documentary analysis while maintaining strict separation from editorial publishing. Clients are protected by confidentiality and four governance rules apply:
 
-1. **The agenda is not the client's.** Clients do not choose, review or veto editorial pieces, and get no favourable coverage.
-2. **Conclusions are not for hire.** The conclusion does not change with who pays, and no deliverable contradicts what was published about the same fact.
-3. **Client material never becomes a piece.** Client information, requests and identity are confidential.
-4. **Declared ties.** When a piece covers a topic involving an active client, the tie is disclosed in the piece itself.
+1. **Editorial independence.** Consulting engagements do not set, review or veto editorial pieces, nor generate favourable coverage.
+2. **Technical coherence.** Assessments follow the method and available documents, without commissioned conclusions or factual contradiction of published analyses.
+3. **Professional confidentiality.** Client information, requests and identities are confidential and never serve as editorial material.
+4. **Disclosure of ties.** Whenever an editorial piece addresses a topic with a potential conflict involving active work, the tie is disclosed to readers.
 
-The brand does no lobbying, does not broker access to public officials, does not run election campaigns, issues no legal opinions and makes no investment recommendations.
+Consulting and government relations work takes place strictly within legal bounds, with technical grounding and institutional transparency — with no irregular or opaque brokering of interests, no election campaigning, no legal opinions and no investment recommendations.
 
-## Who pays
+## Funding and independence
 
-The brand is funded by **subscribers and advertisers**. If another source of revenue appears, it will be listed on this page.
+Operations are funded through **consulting, subscriptions and occasional identified sponsorships**. Any additional revenue source will be listed on this page.
 
-- **Identified sponsorship.** Every sponsored insertion is marked as advertising and kept apart from editorial content.
-- **Free agenda.** Sponsors do not choose, review or veto editorial content, nor get favourable treatment in coverage.
-- **Conflict of interest.** There is no sponsorship from anyone under ongoing critical coverage without the tie being disclosed to readers.
+- **Identified sponsorship.** Every sponsored insertion is labelled as advertising and separated from editorial content.
+- **Editorial autonomy.** Sponsors do not select, review or veto editorial content.
+- **Conflict management.** Any material ties to covered subjects are disclosed clearly to readers.
 
 ## Contact and corrections
 
-For interviews, speaking invitations, correction requests or consulting: <a href="mailto:contato@jeronimo.caxias.br">contato@jeronimo.caxias.br</a>. Factual errors are corrected within 24 hours, with a notice to readers.
+For interviews, speaking invitations, correction requests or inquiries regarding consulting and government relations: [contato@jeronimo.caxias.br](mailto:contato@jeronimo.caxias.br). Factual errors are corrected within 24 hours, with a notice to readers.
 
 ## Party membership
 

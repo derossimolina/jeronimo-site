@@ -35,12 +35,12 @@
         <dt>{{ i18n "autoria" }}</dt><dd lang="pt-BR">{{ delimit $a.autores "; " }}</dd>
         <dt>{{ i18n "periodico" }}</dt><dd lang="pt-BR">{{ $a.periodico }}</dd>
         <dt>{{ i18n "ano" }}</dt><dd>{{ $a.ano }}{{ with $a.volume }} · v. {{ . }}{{ end }}{{ with $a.numero }} · n. {{ . }}{{ end }}{{ with $a.paginas }} · p. {{ . }}{{ end }}</dd>
-        {{- with $a.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}" rel="noopener">{{ . }}</a></dd>{{ end }}
+        {{- with $a.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}" rel="noopener noreferrer">{{ . }}</a></dd>{{ end }}
       </dl>
       {{- with $a.palavras_chave }}<p class="artigo-chaves" lang="pt-BR">{{ range . }}<span class="etq">{{ . }}</span>{{ end }}</p>{{ end }}
       <p class="rot">{{ i18n "comoCitar" }}</p>
       <p class="artigo-abnt" lang="pt-BR">{{ delimit $nomes "; " }}. {{ $a.titulo }}. <strong>{{ $a.periodico }}</strong>, {{ delimit $resto ", " }}.{{ with $a.doi }} DOI: {{ . }}.{{ end }}</p>
-      {{- with $a.url }}<p><a class="txt" href="{{ . }}" rel="noopener">{{ i18n "lerArtigo" }}</a></p>{{ end }}
+      {{- with $a.url }}<p><a class="txt" href="{{ . }}" rel="noopener noreferrer">{{ i18n "lerArtigo" }}</a></p>{{ end }}
     </section>
     {{- end }}
   </div>

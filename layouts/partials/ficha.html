@@ -10,7 +10,7 @@
       {{- range . }}
       <li>
         <p>{{ .texto | markdownify }}</p>
-        <p class="dado fonte">{{ i18n "fonte" }}: <a href="{{ .url }}" rel="noopener">{{ .fonte }}</a>, <time datetime="{{ .data }}">{{ time.Format "02/01/2006" .data }}</time></p>
+        <p class="dado fonte">{{ i18n "fonte" }}: <a href="{{ .url }}" rel="noopener noreferrer">{{ .fonte }}</a>, <time datetime="{{ .data }}">{{ time.Format "02/01/2006" .data }}</time></p>
       </li>
       {{- end }}
     </ol>

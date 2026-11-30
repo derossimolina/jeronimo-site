@@ -54,9 +54,9 @@ O handle `@jderossimolina` está configurado em `data/fontes.yaml`; o script des
 
 ## Segurança
 
-- Cada página manda uma Content-Security-Policy por `<meta>` (sem script ou estilo inline; `connect-src 'none'`; `worker-src 'none'`; imagens e áudio só por `https:`; iframes só de `youtube-nocookie.com` e `open.spotify.com`). O GitHub Pages não deixa configurar cabeçalhos HTTP, então a política vai no HTML; para adicionar `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, HSTS e `Permissions-Policy`, recomenda-se colocar o domínio atrás do Cloudflare (proxy DNS + *Response Header Transform Rules*).
-- `markup.goldmark.renderer.unsafe = true` é necessário para o HTML escrito à mão em `content/`. Por isso todo texto replicado passa por `ferramentas/limpeza.py` (somente tags permitidas, imagens exclusivamente `https://`, neutralização de `{{`) e `ferramentas/sincronizar.py` valida URLs `https://` inclusive em redirecionamentos e campos do front matter.
-- Actions e dependências são atualizadas pelo Dependabot (`.github/dependabot.yml`).
+- Cada página manda uma Content-Security-Policy por `<meta>` (sem script ou estilo inline; `img-src 'self' https:` sem `data:`; `connect-src 'none'`; `worker-src 'none'`; `upgrade-insecure-requests`; áudio só por `https:`; iframes com `sandbox` e `referrerpolicy`, restritos a `youtube-nocookie.com` e `open.spotify.com`). O GitHub Pages não deixa configurar cabeçalhos HTTP, então a política vai no HTML; para adicionar `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, HSTS e `Permissions-Policy`, recomenda-se colocar o domínio atrás do Cloudflare (proxy DNS + *Response Header Transform Rules*).
+- `markup.goldmark.renderer.unsafe = true` é necessário para o HTML escrito à mão e replicado em `content/`. Por isso todo texto replicado passa por `ferramentas/limpeza.py` (somente tags permitidas, imagens exclusivamente `https://`, neutralização de `{{`, saída em bloco HTML sem linhas em branco para bloquear injeção de Markdown), e `ferramentas/sincronizar.py` valida URLs `https://` e bloqueia hosts internos/privados (SSRF) e declarações DTD/ENTITY em XML.
+- Actions e dependências são atualizadas pelo Dependabot (`.github/dependabot.yml`). Recomenda-se fixar actions de terceiros (como `peaceiris/actions-hugo`) por SHA de commit.
 
 ## Estrutura
 

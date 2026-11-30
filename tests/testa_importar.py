@@ -81,4 +81,23 @@ except imp.NotaInvalida as e:
     assert "texto alternativo" in str(e)
 else:
     raise AssertionError("imagem sem alt passou")
+try:
+    imp.acha_anexo("*.png", FIX / "92 Anexos", FIX / "Análises")
+except imp.NotaInvalida:
+    pass
+else:
+    raise AssertionError("wildcard glob passou em acha_anexo")
+for bad_img in ("http://inseguro.example/a.png", "javascript:alert(1)", "/etc/passwd"):
+    try:
+        imp.monta(
+            Path("x.md"),
+            {"title": "T", "date": "2026-11-20", "tema": "Fiscal", "secao": "politica",
+             "resumo": "R", "horizonte": "curto", "probabilidade": "media", "imagem": bad_img},
+            "## O que aconteceu\n- Fato [DO](https://example.org), 20/11/2026\n## Minha leitura\nOk",
+            {}, FIX / "92 Anexos", FIX / "Análises",
+        )
+    except imp.NotaInvalida:
+        pass
+    else:
+        raise AssertionError(f"imagem inválida passou no front matter: {bad_img}")
 print("ok")

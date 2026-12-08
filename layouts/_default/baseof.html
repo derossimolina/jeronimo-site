@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}" data-tema="escuro">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; media-src https:; font-src 'self'; frame-src https://www.youtube-nocookie.com https://open.spotify.com; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; font-src 'self'; frame-src 'none'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-{{- /* Tema: escuro é o padrão da marca; a escolha da pessoa fica salva no navegador. Script externo e síncrono
-       (a CSP não aceita script inline) para aplicar o tema antes da primeira pintura. */}}
 {{- $tema := resources.Get "js/tema.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $tema.RelPermalink }}" integrity="{{ $tema.Data.Integrity }}"></script>
 {{- $titulo := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
@@ -20,8 +18,7 @@
 <meta property="og:title" content="{{ $titulo }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
-{{- range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{ end }}
+<meta property="og:locale" content="pt_BR">
 {{- with .Params.imagem }}<meta property="og:image" content="{{ . }}">{{ end }}
 <meta name="twitter:card" content="{{ if .Params.imagem }}summary_large_image{{ else }}summary{{ end }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
@@ -31,8 +28,8 @@
 {{- $css := resources.Get "css/site.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
-<body class="pg-{{ cond .IsHome "home" (or .Section "pagina") }}">
-<a class="pular" href="#conteudo">{{ i18n "pular" }}</a>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {{ partial "cabecalho.html" . }}
 <main id="conteudo" tabindex="-1">
 {{ block "main" . }}{{ end }}

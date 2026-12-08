@@ -1,0 +1,23 @@
+# Dados da trajetória acadêmica exibidos em /academico/ e na página inicial.
+formacao:
+  - titulo: "Doutorado em Administração"
+    instituicao: "Universidade de Caxias do Sul (UCS)"
+    periodo: "Em andamento"
+    descricao: "Pesquisa sobre risco político, antecipação institucional e dependência tecnológica na administração pública."
+
+linhas_pesquisa:
+  - nome: "Administração Pública Municipal"
+    descricao: "Discurso gerencial, racionalidade administrativa, qualidade do gasto público e capacidade institucional nos municípios."
+  - nome: "Geopolítica Crítica e Democracia"
+    descricao: "Democracia radical e plural, agonismo e métodos analíticos aplicados à geopolítica e às instituições."
+  - nome: "Risco Político e Antecipação"
+    descricao: "Leitura documental de decisões públicas, cenários regulatórios e efeitos práticos sobre a sociedade e a economia local."
+
+# Preencha com as URLs reais quando desejar exibi-los em /academico/. Itens sem URL ficam ocultos.
+perfis:
+  - nome: "Currículo Lattes"
+    url: ""
+  - nome: "ORCID"
+    url: ""
+  - nome: "Google Scholar"
+    url: ""

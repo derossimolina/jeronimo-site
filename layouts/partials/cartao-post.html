@@ -1,0 +1,13 @@
+<article class="cartao">
+  <div class="cartao-meta">
+    <time class="dado" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+    {{- range .Params.categorias }}
+    <a class="etq etq-acento" href="{{ printf "/categorias/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+    {{- end }}
+    <span class="dado">{{ .ReadingTime }} min</span>
+  </div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- with or .Description .Summary }}
+  <p class="resumo">{{ . | plainify | truncate 180 }}</p>
+  {{- end }}
+</article>

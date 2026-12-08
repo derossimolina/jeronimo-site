@@ -1,205 +1,83 @@
 {{ define "main" }}
-{{- /* O conteúdo replicado só existe em português; a versão em inglês lista as mesmas páginas. */}}
-{{- $pt := hugo.Sites.Default }}
-{{- $news := (where $pt.RegularPages "Section" "newsletter").ByDate.Reverse }}
-{{- $pod := (where $pt.RegularPages "Section" "podcast").ByDate.Reverse }}
-{{- $vid := (where $pt.RegularPages "Section" "videos").ByDate.Reverse }}
-{{- /* As capas de relatório mostram as análises. */}}
-{{- $rel := (where $pt.RegularPages "Section" "analises").ByDate.Reverse }}
-{{- $emPt := "" }}{{ with i18n "emPortugues" }}{{ $emPt = . }}{{ end }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
 
-{{- /* Cena WebGL (Three.js): fundo fixo que muda de forma conforme a seção. Sem WebGL, sem JS ou com
-       movimento reduzido, fica o símbolo hachurado em SVG da hero e nada se move. */}}
-<canvas class="cena" id="cena" aria-hidden="true"></canvas>
-
-<section class="hero" id="inicio" data-forma="simbolo" aria-labelledby="hero-titulo">
-  <div class="caixa hero-in">
-    <div class="hero-texto">
-      <h1 id="hero-titulo">{{ site.Params.tagline }}</h1>
-      <p class="lede">{{ i18n "heroLede" }}</p>
-    </div>
-    <div class="hero-simbolo">{{ partial "textura.html" . }}</div>
-  </div>
-  <p class="hero-role dado" aria-hidden="true">{{ i18n "role" }} <span>↓</span></p>
-</section>
-
-<section class="secao atuacao" id="atuacao" data-forma="grade" aria-labelledby="atuacao-titulo">
-  <div class="caixa">
-    <div class="secao-topo surgir">
-      <p class="rot">{{ i18n "atuacaoRotulo" }}</p>
-      <h2 id="atuacao-titulo">{{ i18n "atuacaoTitulo" }}</h2>
-      <p class="lede">{{ i18n "atuacaoLede" }}</p>
-    </div>
-    <ol class="pilares" role="list">
-      <li class="pilar surgir">
-        <p class="dado pilar-num" aria-hidden="true">01</p>
-        <h3>{{ i18n "pilar1Titulo" }}</h3>
-        <p>{{ i18n "pilar1Texto" }}</p>
-      </li>
-      <li class="pilar surgir">
-        <p class="dado pilar-num" aria-hidden="true">02</p>
-        <h3>{{ i18n "pilar2Titulo" }}</h3>
-        <p>{{ i18n "pilar2Texto" }}</p>
-      </li>
-      <li class="pilar surgir">
-        <p class="dado pilar-num" aria-hidden="true">03</p>
-        <h3>{{ i18n "pilar3Titulo" }}</h3>
-        <p>{{ i18n "pilar3Texto" }}</p>
-      </li>
-      <li class="pilar surgir">
-        <p class="dado pilar-num" aria-hidden="true">04</p>
-        <h3>{{ i18n "pilar4Titulo" }}</h3>
-        <p>{{ i18n "pilar4Texto" }}</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="secao faco" id="o-que-faco" aria-labelledby="faco-titulo">
-  <div class="caixa">
-    <div class="secao-topo surgir">
-      <p class="rot">{{ i18n "facoRotulo" }}</p>
-      <h2 id="faco-titulo">{{ i18n "facoTitulo" }}</h2>
-      <p class="lede">{{ i18n "facoLede" }}</p>
-    </div>
-    <div class="faco-grade">
-      <div class="capas" data-capas>
-        {{- range $i, $p := first 3 $rel }}
-        <a class="capa-link" href="{{ $p.RelPermalink }}" aria-label="{{ i18n "relatorio" }}: {{ $p.Title }}"{{ with $emPt }} hreflang="pt-BR"{{ end }}>{{ partial "capa-relatorio.html" (dict "p" $p "n" (add $i 1)) }}</a>
-        {{- else }}
-        {{ partial "vazio.html" (dict "texto" (i18n "semRelatorioInst") "link" (i18n "conhecerMetodo") "url" (cond (eq site.Language.Lang "en") "/en/about/" "/sobre/")) }}
-        {{- end }}
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="caixa hero-grade">
+    <div>
+      <div class="hero-meta">
+        <span class="etq etq-acento">Doutorando em Administração · UCS</span>
+        <span class="etq">Política Caxiense</span>
       </div>
-      {{ partial "terminal.html" (dict "posts" (first 3 $rel)) }}
+      <h1 id="hero-titulo">Pesquisa pública e debate sobre Caxias do Sul.</h1>
+      <p class="lede">Sou Jerônimo de Rossi Molina. Estudo administração pública, geopolítica crítica e risco institucional na Universidade de Caxias do Sul — e uso esse método para discutir orçamento, gestão e o futuro da política caxiense com dados abertos.</p>
+      <div class="acoes">
+        <a class="btn btn-prim" href="{{ "/caxias/" | relURL }}">Participar do debate em Caxias</a>
+        <a class="btn btn-sec" href="{{ "/academico/" | relURL }}">Ver produção acadêmica</a>
+      </div>
+    </div>
+    <div class="hero-marca" aria-hidden="true">
+      {{ partial "textura.html" . }}
     </div>
   </div>
 </section>
 
-<section class="secao news" id="newsletter" data-forma="onda" aria-labelledby="news-titulo">
+<section class="secao" aria-labelledby="posts-titulo">
   <div class="caixa">
-    <div class="secao-topo surgir">
-      <p class="rot">{{ i18n "newsletter" }}</p>
-      <h2 id="news-titulo">{{ if $news }}{{ i18n "ultimasEdicoes" }}{{ else }}{{ i18n "paraLer" }}{{ end }}</h2>{{ if $news }}{{ with $emPt }}<p class="dado">{{ . }}</p>{{ end }}{{ end }}
+    <div class="secao-topo">
+      <div>
+        <p class="rot">Publicações</p>
+        <h2 id="posts-titulo">Textos recentes</h2>
+      </div>
+      <a class="dado" href="{{ "/posts/" | relURL }}">Ver todos os posts →</a>
     </div>
-    {{- with $news }}
-    {{- $d := index . 0 }}
-    <article class="news-destaque surgir">
-      <div class="news-midia revelar-img" aria-hidden="true">
-        {{- with $d.Params.imagem }}<img src="{{ . }}" alt="" width="1024" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer">{{ else }}{{ partial "capa-relatorio.html" (dict "p" $d "n" 1 "larga" true) }}{{ end }}
-      </div>
-      <div class="news-texto">
-        <p class="dado"><time datetime="{{ $d.Date.Format "2006-01-02" }}">{{ $d.Date.Format "02/01/2006" }}</time></p>
-        <h3><a class="cartao-link" href="{{ $d.RelPermalink }}"{{ with $emPt }} hreflang="pt-BR" lang="pt-BR"{{ end }}>{{ $d.Title }}</a></h3>
-        {{- with $d.Description }}<p class="resumo"{{ with $emPt }} lang="pt-BR"{{ end }}>{{ . }}</p>{{ end }}
-      </div>
-    </article>
-    {{- with after 1 (first 7 $news) }}
-    <ul class="news-grade" role="list">
+    {{- with first 4 $posts }}
+    <ul class="grade-posts">
       {{- range . }}
-      <li class="surgir">
-        <article class="news-cartao">
-          <div class="news-midia revelar-img" aria-hidden="true">
-            {{- with .Params.imagem }}<img src="{{ . }}" alt="" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer">{{ else }}{{ partial "capa-relatorio.html" (dict "p" . "n" 0 "larga" true) }}{{ end }}
-          </div>
-          <p class="dado"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time></p>
-          <h3><a class="cartao-link" href="{{ .RelPermalink }}"{{ with $emPt }} hreflang="pt-BR" lang="pt-BR"{{ end }}>{{ .Title }}</a></h3>
-        </article>
+      <li>{{ partial "cartao-post.html" . }}</li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="vazio">Novos textos serão publicados aqui em breve.</p>
+    {{- end }}
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="academico-titulo">
+  <div class="caixa">
+    <div class="secao-topo">
+      <div>
+        <p class="rot">Pesquisa e Doutorado · UCS</p>
+        <h2 id="academico-titulo">Produção acadêmica</h2>
+        <p class="lede">Artigos revisados por pares sobre administração pública municipal, geopolítica crítica e democracia, com referência ABNT e acesso ao texto completo.</p>
+      </div>
+      <a class="dado" href="{{ "/academico/" | relURL }}">Ver página acadêmica →</a>
+    </div>
+    <ul class="grade-3">
+      {{- range first 3 hugo.Data.publicacoes }}
+      <li class="cartao">
+        <p class="dado">{{ .periodico_curto }} · {{ .ano }}</p>
+        <h3><a href="{{ .url }}" rel="noopener noreferrer">{{ .titulo }}</a></h3>
+        <p class="peq">{{ delimit .autores "; " }}</p>
+        <p class="dado mt-auto"><a href="{{ .url }}" rel="noopener noreferrer">Ler no periódico →</a></p>
       </li>
       {{- end }}
     </ul>
-    {{- end }}
-    <p class="ver-todas"><a class="txt" href="{{ "/newsletter/" | relLangURL }}">{{ i18n "verTodasEdicoes" }}</a></p>
-    {{- else }}
-    <div class="surgir">
-      <p class="lede">{{ i18n "edicoesSubstack" }}</p>
-      <p><a class="btn btn-sec" href="{{ site.Params.newsletter }}" rel="noopener noreferrer">{{ i18n "lerSubstack" }}</a></p>
-    </div>
-    {{- end }}
   </div>
 </section>
 
-<section class="secao videos" id="videos" data-forma="quadro" aria-labelledby="videos-titulo">
+<section class="secao" aria-labelledby="caxias-titulo">
   <div class="caixa">
-    <div class="secao-topo surgir">
-      <p class="rot">{{ i18n "videos" }}</p>
-      <h2 id="videos-titulo">{{ i18n "analiseVideo" }}</h2>{{ with $emPt }}<p class="dado">{{ . }}</p>{{ end }}
-    </div>
-    {{- with first 4 $vid }}
-    <ul class="videos-grade{{ if eq (len .) 1 }} um{{ end }}" role="list">
-      {{- range . }}
-      <li class="surgir">
-        <article class="video-cartao">
-          {{- with .Params.youtube }}
-          <div class="video" data-id="{{ . }}" data-titulo="{{ i18n "iframeVideo" }}">
-            <a href="https://www.youtube.com/watch?v={{ . }}" rel="noopener noreferrer" class="video-capa">
-              <img src="https://i.ytimg.com/vi/{{ . }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-              <span class="video-play">{{ i18n "assistir" }}<span class="sr">{{ i18n "aoVideo" }}</span></span>
-            </a>
-          </div>
-          {{- end }}
-          <div class="video-texto">
-            <p class="dado"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time></p>
-            <h3><a href="{{ .RelPermalink }}"{{ with $emPt }} hreflang="pt-BR" lang="pt-BR"{{ end }}>{{ .Title }}</a></h3>
-            {{- with .Description }}<p class="resumo"{{ with $emPt }} lang="pt-BR"{{ end }}>{{ . }}</p>{{ end }}
-            <p class="peq texto-3">{{ i18n "avisoYoutube" }}</p>
-          </div>
-        </article>
-      </li>
-      {{- end }}
-    </ul>
-    <p class="ver-todas"><a class="txt" href="{{ "/videos/" | relLangURL }}">{{ i18n "verTodosVideos" }}</a></p>
-    {{- else }}
-    {{ partial "vazio.html" (dict "texto" (i18n "semVideo") "link" (i18n "verCanal") "url" "https://www.youtube.com/@jderossimolina") }}
-    {{- end }}
-  </div>
-</section>
-
-<section class="secao podcast" id="podcast" data-forma="som" aria-labelledby="podcast-titulo">
-  <div class="caixa">
-    <div class="secao-topo surgir">
-      <p class="rot">{{ i18n "podcast" }}</p>
-      <h2 id="podcast-titulo">{{ i18n "paraOuvir" }}</h2>
-    </div>
-    <div class="podcast-grade surgir">
-      <div class="onda" aria-hidden="true">{{ range seq 40 }}<i></i>{{ end }}</div>
-      {{- with first 4 $pod }}
-      <ul class="episodios" role="list">
-        {{- range . }}
-        <li>
-          <p class="dado"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>{{ with .Params.duracao }} · {{ . }}{{ end }}</p>
-          <h3><a href="{{ .RelPermalink }}"{{ with $emPt }} hreflang="pt-BR" lang="pt-BR"{{ end }}>{{ .Title }}</a></h3>
-        </li>
-        {{- end }}
-      </ul>
-      {{- else }}
-      <div class="podcast-show">
-        <p class="lede">{{ i18n "episodiosSpotify" }}</p>
-        <div class="spotify" data-show="{{ site.Params.spotifyShow }}" data-titulo="{{ i18n "iframeSpotify" }}">
-          <a class="btn btn-sec" href="https://open.spotify.com/show/{{ site.Params.spotifyShow }}" rel="noopener noreferrer">{{ i18n "ouvirSpotify" }}</a>
-          <p class="peq texto-3">{{ i18n "avisoSpotify" }}</p>
-        </div>
-      </div>
-      {{- end }}
-    </div>
-  </div>
-</section>
-
-<section class="secao contato-inst" id="contato" aria-labelledby="contato-titulo">
-  <div class="caixa">
-    <div class="contato-caixa surgir">
-      <div class="contato-texto">
-        <p class="rot">{{ i18n "contatoRotulo" }}</p>
-        <h2 id="contato-titulo">{{ i18n "contatoTitulo" }}</h2>
-        <p class="lede">{{ i18n "contatoLede" }}</p>
+    <div class="destaque-box">
+      <div>
+        <p class="rot">Política Caxiense</p>
+        <h2 id="caxias-titulo">Quer discutir os rumos de Caxias do Sul com base em dados?</h2>
+        <p class="lede mt-12 mb-0">Acompanhe análises sobre a Câmara, o orçamento municipal e a gestão pública da cidade, envie sugestões de pauta ou traga um tema do seu bairro para o debate.</p>
       </div>
       <div class="acoes">
-        <a class="btn btn-prim" href="mailto:contato@jeronimo.caxias.br">{{ i18n "falarPorEmail" }}</a>
-        <a class="btn btn-sec" href="{{ cond (eq site.Language.Lang "en") "/en/about/" "/sobre/" }}">{{ i18n "sobreTrajetoria" }}</a>
+        <a class="btn btn-prim" href="{{ "/caxias/" | relURL }}">Ir para Caxias do Sul</a>
+        <a class="btn btn-sec" href="mailto:{{ site.Params.email }}?subject=Pauta%20-%20Pol%C3%ADtica%20Caxiense">Sugerir pauta</a>
       </div>
     </div>
   </div>
 </section>
-
-{{- $js := resources.Get "js/home.js" | js.Build (dict "minify" true "format" "esm" "target" "es2020") | resources.Fingerprint }}
-<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ end }}

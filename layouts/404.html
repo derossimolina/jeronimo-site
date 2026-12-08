@@ -1,8 +1,13 @@
 {{ define "main" }}
-<section class="bloco"><div class="caixa estreita">
-  <p class="rot">{{ i18n "erro404" }}</p>
-  <h1 class="h1-menor">{{ i18n "naoExiste" }}</h1>
-  <p>{{ i18n "naoExisteTexto" }}</p>
-  <p><a href="{{ "/" | relLangURL }}">{{ i18n "voltarInicio" }}</a> · <a href="{{ "/analises/" | relLangURL }}">{{ i18n "verAnalises" }}</a></p>
-</div></section>
+<section class="conteudo-pagina">
+  <div class="caixa estreita">
+    <p class="rot">Erro 404</p>
+    <h1>Esta página não existe</h1>
+    <p class="lede my-16-28">O endereço pode ter mudado na reorganização do site. Volte para a página inicial ou acesse os posts.</p>
+    <div class="acoes">
+      <a class="btn btn-prim" href="{{ "/" | relURL }}">Página inicial</a>
+      <a class="btn btn-sec" href="{{ "/posts/" | relURL }}">Ver posts</a>
+    </div>
+  </div>
+</section>
 {{ end }}

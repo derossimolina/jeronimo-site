@@ -1,55 +1,42 @@
 baseURL = "https://jeronimo.caxias.br/"
 title = "jeronimo molina"
+locale = "pt-BR"
 defaultContentLanguage = "pt"
-defaultContentLanguageInSubdir = false
-copyright = "© 2026 J. de Rossi Molina Ltda"
+copyright = "© 2026 Jerônimo de Rossi Molina"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term"]
 timeZone = "America/Sao_Paulo"
 
 [pagination]
   pagerSize = 12
 
-[languages]
-  [languages.pt]
-    label = "Português"
-    locale = "pt-BR"
-    weight = 1
-    [languages.pt.params]
-      description = "Inteligência política, análise de risco e relações governamentais por Jerônimo de Rossi Molina. Análises, newsletter, podcast e vídeos."
-      tagline = "Risco político e estratégia institucional."
-  [languages.en]
-    label = "English"
-    locale = "en"
-    weight = 2
-    [languages.en.params]
-      description = "Political intelligence, risk analysis and government relations by Jerônimo de Rossi Molina. Analyses, newsletter, podcast and videos."
-      tagline = "Political risk and institutional strategy."
-
 [params]
-  newsletter = "https://jeronimomolina.substack.com"
-  spotifyShow = "0DifYuIonPXjgYYRpenHM8"
+  author = "Jerônimo de Rossi Molina"
+  email = "contato@jeronimo.caxias.br"
+  description = "Pesquisa em Administração Pública, análise institucional e debate sobre a política de Caxias do Sul por Jerônimo de Rossi Molina."
+  tagline = "Pesquisa pública e debate sobre Caxias do Sul."
+
+[taxonomies]
+  categoria = "categorias"
+  tag = "tags"
 
 [markup.goldmark.renderer]
-  unsafe = true
+  unsafe = false
 
 [markup.tableOfContents]
   startLevel = 2
-  endLevel = 2
+  endLevel = 3
 
 [permalinks.page]
-  analises = "/analises/:slug/"
-  newsletter = "/newsletter/:slug/"
-  podcast = "/podcast/:slug/"
-  videos = "/videos/:slug/"
+  posts = "/posts/:slug/"
 
 [outputs]
   home = ["HTML", "RSS"]
   section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
 
 [sitemap]
   changefreq = "weekly"
 
 [minify]
   minifyOutput = true
-

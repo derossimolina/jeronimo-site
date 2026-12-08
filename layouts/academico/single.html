@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{- $ac := hugo.Data.academico -}}
+<section class="cabeca-pagina">
+  <div class="caixa estreita">
+    <p class="rot">Pesquisa e Docência</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{- $perfisValidos := slice }}
+    {{- range $ac.perfis }}{{- if .url }}{{ $perfisValidos = $perfisValidos | append . }}{{ end }}{{ end }}
+    {{- with $perfisValidos }}
+    <div class="perfis-barra">
+      {{- range . }}
+      <a class="btn btn-sec" href="{{ .url }}" rel="me noopener noreferrer">{{ .nome }} →</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="formacao-titulo">
+  <div class="caixa">
+    <p class="rot">Formação</p>
+    <h2 id="formacao-titulo" class="mb-20">Trajetória em curso</h2>
+    <div class="grade-posts">
+      {{- range $ac.formacao }}
+      <article class="cartao">
+        <p class="dado">{{ .periodo }} · {{ .instituicao }}</p>
+        <h3>{{ .titulo }}</h3>
+        <p class="resumo">{{ .descricao }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="linhas-titulo">
+  <div class="caixa">
+    <p class="rot">Agenda de Pesquisa</p>
+    <h2 id="linhas-titulo" class="mb-20">Linhas de investigação</h2>
+    <ul class="grade-3">
+      {{- range $ac.linhas_pesquisa }}
+      <li class="cartao">
+        <h3>{{ .nome }}</h3>
+        <p class="resumo">{{ .descricao }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="pub-titulo">
+  <div class="caixa">
+    <p class="rot">Periódicos revisados por pares</p>
+    <h2 id="pub-titulo" class="mb-20">Artigos publicados</h2>
+    {{ partial "publicacoes-lista.html" . }}
+  </div>
+</section>
+
+{{- with .Content }}
+<section class="secao">
+  <div class="caixa">
+    <div class="prosa">{{ . }}</div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

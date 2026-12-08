@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $caxias := where $posts "Params.categorias" "intersect" (slice "Política Caxiense") -}}
+
+<section class="cabeca-pagina">
+  <div class="caixa estreita">
+    <p class="rot">Debate Público Local</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <div class="acoes mt-24">
+      <a class="btn btn-prim" href="mailto:{{ site.Params.email }}?subject=Pauta%20-%20Pol%C3%ADtica%20Caxiense">Enviar sugestão de pauta</a>
+      <a class="btn btn-sec" href="{{ "/posts/" | relURL }}">Ler todos os posts</a>
+    </div>
+  </div>
+</section>
+
+{{- with .Content }}
+<section class="secao">
+  <div class="caixa">
+    <div class="prosa">{{ . }}</div>
+  </div>
+</section>
+{{- end }}
+
+<section class="secao" aria-labelledby="caxias-posts-titulo">
+  <div class="caixa">
+    <div class="secao-topo">
+      <div>
+        <p class="rot">Textos sobre a cidade</p>
+        <h2 id="caxias-posts-titulo">Artigos em Política Caxiense</h2>
+      </div>
+      <a class="dado" href="{{ "/posts/" | relURL }}">Todos os posts →</a>
+    </div>
+    {{- with $caxias }}
+    <ul class="grade-posts">
+      {{- range . }}
+      <li>{{ partial "cartao-post.html" . }}</li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="vazio">Os próximos textos sobre a política de Caxias do Sul aparecerão automaticamente aqui assim que forem publicados na categoria <strong>Política Caxiense</strong>.</p>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

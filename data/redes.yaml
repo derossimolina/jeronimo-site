@@ -1,20 +1,26 @@
-# Perfis da marca (rodapé, só ícones). `icone` aponta para layouts/partials/icones/<icone>.svg.
-# Ícones de marca: Simple Icons (CC0); RSS: Lucide (ISC).
-- nome: Newsletter no Substack
-  icone: substack
-  url: https://jeronimomolina.substack.com
+# Perfis oficiais exibidos no rodapé e nos metadados da página Sobre.
+# `icone` aponta para layouts/partials/icones/<icone>.svg.
 - nome: YouTube
+  handle: "@jderossimolina"
   icone: youtube
   url: https://www.youtube.com/@jderossimolina
 - nome: Instagram
+  handle: "@jderossimolina"
   icone: instagram
   url: https://www.instagram.com/jderossimolina
+- nome: Facebook
+  handle: "@jderossimolina"
+  icone: facebook
+  url: https://www.facebook.com/jderossimolina
 - nome: X
+  handle: "@jdermolina"
   icone: x
   url: https://x.com/jdermolina
 - nome: TikTok
+  handle: "@jderossimolina"
   icone: tiktok
   url: https://www.tiktok.com/@jderossimolina
 - nome: LinkedIn
+  handle: "molinajeronimo"
   icone: linkedin
   url: https://www.linkedin.com/in/molinajeronimo

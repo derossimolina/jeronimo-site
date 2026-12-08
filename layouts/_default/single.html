@@ -1,13 +1,45 @@
 {{ define "main" }}
-<article class="bloco artigo">
-  <div class="caixa estreita">
-    {{- if .Section }}<p class="rot"><a href="{{ (site.GetPage .Section).RelPermalink }}">{{ (site.GetPage .Section).Title }}</a></p>{{ else }}{{ with .Params.rotulo }}<p class="rot">{{ . }}</p>{{ end }}{{ end }}
-    <h1 class="h1-menor">{{ .Title }}</h1>
-    {{- if .Date }}{{ if not .Date.IsZero }}<p class="dado meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time></p>{{ end }}{{ end }}
-    {{- if .Params.toc }}{{ with .TableOfContents }}<nav class="indice" aria-label="{{ i18n "nestaPagina" }}"><p class="rot">{{ i18n "nestaPagina" }}</p>{{ . }}</nav>{{ end }}{{ end }}
-    <div class="prosa{{ if .Params.lede }} com-lede{{ end }}{{ if .Params.revelar }} prosa-revelar{{ end }}"{{ if .Params.revelar }} data-revelar{{ end }}>{{ .Content }}</div>
-    {{- with .Params.origem }}<p class="origem dado">{{ i18n "publicadoEm" }} <a href="{{ . }}" rel="noopener noreferrer">{{ . | replaceRE "^https?://" "" }}</a></p>{{ end }}
+{{- if eq .Section "posts" }}{{ partial "jsonld-artigo.html" . }}{{ end }}
+{{- if eq .RelPermalink "/sobre/" }}{{ partial "jsonld-pessoa.html" . }}{{ end }}
+
+<article>
+  <header class="cabeca-pagina">
+    <div class="caixa estreita">
+      {{- if eq .Section "posts" }}
+      <div class="cartao-meta mb-14">
+        <time class="dado" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
+        {{- range .Params.categorias }}
+        <a class="etq etq-acento" href="{{ printf "/categorias/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+        {{- end }}
+        <span class="dado">{{ .ReadingTime }} min de leitura</span>
+      </div>
+      {{- else }}
+      <p class="rot">{{ .Params.rotulo | default "Página" }}</p>
+      {{- end }}
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  <div class="conteudo-pagina">
+    <div class="caixa">
+      {{- if and .Params.toc .TableOfContents }}
+      <aside class="toc" aria-label="Índice da página">
+        <p class="rot mb-0">Nesta página</p>
+        {{ .TableOfContents }}
+      </aside>
+      {{- end }}
+      <div class="prosa">
+        {{ .Content }}
+      </div>
+      {{- with .Params.tags }}
+      <div class="perfis-barra mt-32" aria-label="Tags">
+        {{- range . }}
+        <a class="etq" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
   </div>
 </article>
-{{- with .File }}{{ if eq .ContentBaseName "sobre" }}{{ partial "jsonld-pessoa.html" $ }}{{ end }}{{ end }}
 {{ end }}

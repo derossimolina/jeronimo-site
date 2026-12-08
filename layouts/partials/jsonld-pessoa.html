@@ -1,8 +1,14 @@
-{{- /* JSON-LD Person e Organization na página Sobre: dado para buscadores, não é script executável. */ -}}
-{{- $redes := slice }}{{ range hugo.Data.redes }}{{ $redes = $redes | append .url }}{{ end }}
-{{- $en := eq site.Language.Lang "en" }}
-{{- $cargo := cond $en "Political risk analyst and institutional relations consultant" "Analista de risco político e consultor em relações institucionais" }}
-{{- $temas := cond $en (slice "Political risk" "Political analysis" "Government relations" "Fiscal policy" "Public administration") (slice "Risco político" "Análise política" "Relações governamentais" "Política fiscal" "Administração pública") }}
-{{- $pessoa := dict "@type" "Person" "@id" (printf "%s#pessoa" .Permalink) "name" "Jerônimo de Rossi Molina" "jobTitle" $cargo "description" .Description "url" .Permalink "email" "mailto:contato@jeronimo.caxias.br" "sameAs" $redes "knowsAbout" $temas }}
-{{- $org := dict "@type" "Organization" "name" site.Title "legalName" "J. de Rossi Molina Ltda" "url" site.BaseURL "founder" (dict "@id" (index $pessoa "@id")) }}
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $pessoa $org) | jsonify | safeJS }}</script>
+{{- $redes := slice }}{{ range hugo.Data.redes }}{{ $redes = $redes | append .url }}{{ end -}}
+{{- $pessoa := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" "Jerônimo de Rossi Molina"
+  "jobTitle" "Doutorando em Administração (UCS) e pesquisador em gestão pública"
+  "description" .Description
+  "url" site.BaseURL
+  "email" (printf "mailto:%s" site.Params.email)
+  "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Universidade de Caxias do Sul")
+  "sameAs" $redes
+  "knowsAbout" (slice "Administração Pública" "Política Municipal" "Caxias do Sul" "Geopolítica Crítica" "Risco Político")
+-}}
+<script type="application/ld+json">{{ $pessoa | jsonify | safeJS }}</script>

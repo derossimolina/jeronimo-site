@@ -1,24 +1,40 @@
 {{ define "main" }}
-<section class="bloco">
+<section class="cabeca-pagina">
   <div class="caixa">
-    <p class="rot">{{ .Title }}</p>
-    <h1 class="h1-menor">{{ with .Params.titulo_pagina }}{{ . }}{{ else }}{{ .Title }}{{ end }}</h1>
-    {{ with .Content }}<div class="prosa lede">{{ . }}</div>{{ end }}
-    {{- /* Na versão em inglês, a seção lista as páginas em português (o conteúdo só existe nesse idioma). */}}
-{{- $paginas := .Pages }}
-{{- if ne site.Language.Lang "pt" }}{{ with hugo.Sites.Default.GetPage .Path }}{{ $paginas = .Pages }}{{ end }}{{ end }}
-{{- $pag := .Paginate $paginas }}
-    {{- if $pag.Pages }}
-    <div class="coluna">{{ range $pag.Pages }}{{ partial "trabalho.html" (dict "page" . "nivel" 2) }}{{ end }}</div>
-    {{- if gt $pag.TotalPages 1 }}
-    <nav class="paginas" aria-label="{{ i18n "paginas" }}">
-      {{ if $pag.HasPrev }}<a class="txt" href="{{ $pag.Prev.URL }}">{{ i18n "maisRecentes" }}</a>{{ end }}
-      <span class="dado">{{ i18n "paginaDe" (dict "Atual" $pag.PageNumber "Total" $pag.TotalPages) }}</span>
-      {{ if $pag.HasNext }}<a class="txt" href="{{ $pag.Next.URL }}">{{ i18n "maisAntigas" }}</a>{{ end }}
+    <p class="rot">{{ if eq .Kind "term" }}{{ .Data.Singular | title }}{{ else if eq .Kind "taxonomy" }}Taxonomia{{ else }}Publicações{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{- if eq .Section "posts" }}
+    {{- with site.Taxonomies.categorias }}
+    <div class="perfis-barra" aria-label="Categorias">
+      <a class="etq{{ if eq $.Kind "section" }} etq-acento{{ end }}" href="{{ "/posts/" | relURL }}">Todas</a>
+      {{- range $nome, $pag := . }}
+      <a class="etq" href="{{ $pag.Page.RelPermalink }}">{{ $pag.Page.Title }} ({{ len $pag }})</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+
+<section class="conteudo-pagina">
+  <div class="caixa">
+    {{- $pags := .Paginator.Pages }}
+    {{- if $pags }}
+    <ul class="grade-posts">
+      {{- range $pags }}
+      <li>{{ partial "cartao-post.html" . }}</li>
+      {{- end }}
+    </ul>
+    {{- if gt .Paginator.TotalPages 1 }}
+    <nav class="paginacao" aria-label="Paginação">
+      <div>{{- with .Paginator.Prev }}<a class="btn btn-sec" href="{{ .URL }}">← Mais recentes</a>{{ end }}</div>
+      <span class="dado">Página {{ .Paginator.PageNumber }} de {{ .Paginator.TotalPages }}</span>
+      <div>{{- with .Paginator.Next }}<a class="btn btn-sec" href="{{ .URL }}">Mais antigas →</a>{{ end }}</div>
     </nav>
     {{- end }}
-    {{- else if not .Params.externa }}
-    {{ partial "vazio.html" (dict "texto" (.Params.vazio | default (i18n "nadaAqui")) "link" (.Params.vazio_link | default (i18n "verNewsletter")) "url" (.Params.vazio_url | default site.Params.newsletter)) }}
+    {{- else }}
+    <p class="vazio">Nenhum texto publicado nesta seção ainda.</p>
     {{- end }}
   </div>
 </section>

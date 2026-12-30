@@ -1,6 +1,6 @@
 # DESIGN.md — site jeronimo.caxias.br
 
-Brief de design deste site. A fonte de verdade visual é o design system da marca (`derossimolina/design-system`, **DESIGN.md v4.8.0**): tokens, tipografia, componentes, voz e acessibilidade vêm de lá. Este arquivo registra só o que é próprio do site.
+Brief de design deste site. A fonte de verdade visual é o design system da marca (`derossimolina/design-system`, **DESIGN.md v4.9.0**): tokens, tipografia, componentes, voz e acessibilidade vêm de lá. Este arquivo registra só o que é próprio do site.
 
 ## Produto
 
@@ -10,7 +10,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 
 ## Sistema
 
-- Tokens em `assets/css/site.css`, copiados do anexo 7.6. **Tema claro por padrão** (exceção do site à base escura da seção 2.1); o escuro vem do botão do cabeçalho (`data-tema="escuro"`), salvo no navegador.
+- Tokens em `assets/css/site.css`, copiados do anexo 7.6. **Tema claro por padrão** (regra do site desde a v4.9.0, seção 2.1); o escuro vem do botão do cabeçalho (`data-tema="escuro"`), salvo no navegador.
 - **Margem de notas:** todas as páginas usam a mesma grade (`.par`), com coluna de 17rem (título de seção, data, filtros ou sumário) e coluna de conteúdo de até 44rem. Abaixo de 900 px, uma coluna só.
 - **Índice (`.indice`):** textos e artigos em linhas separadas por fio, como sumário de periódico. A linha inteira é o link. Substitui a grade de cartões.
 - Rodapé sempre na base escura da marca (`data-tema="escuro"` no elemento).
@@ -50,11 +50,11 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 30/12/2026 | Margem de notas e índice em linhas no lugar dos cartões; os artigos vêm antes dos textos na home | Pedido de um site mais profissional, acadêmico e leve |
 | 30/12/2026 | Textos de interface revistos ("Textos" no lugar de "Posts", chamadas com verbo); o post, a biografia e a filiação não mudaram, nem os endereços | Escopo aprovado pela pessoa responsável |
 | 30/12/2026 | Texto de abertura (`.lede`) em Inter 400 a 20 px | Usa o tamanho do Título 3 da escala; o design system não define um nível de abertura |
+| 30/12/2026 | Rodapé com os perfis pessoais LinkedIn, YouTube, Instagram, X e TikTok, mais o RSS; sai o Facebook. Vale só para o site: o design system (5.4) não lista LinkedIn e YouTube como canais da marca | Pedido da pessoa responsável |
+| 30/12/2026 | "Posts" vira "Textos" também na página Sobre e no post de 08/12/2026; a lista de redes citada no post e em Caxias do Sul acompanha o rodapé | Pedido da pessoa responsável |
+| 30/12/2026 | O tema claro como padrão do site deixa de ser exceção e entra no design system (v4.9.0) | Pedido da pessoa responsável |
 
 ## Perguntas em aberto
 
-- O design system (3.1 e 5.4) diz que LinkedIn e YouTube não são canais da marca pessoal, mas os dois seguem no rodapé. Tirar?
-- A página Sobre e o post de 08/12/2026 ainda chamam a seção de "Posts". Trocar por "Textos"?
-- O tema claro como padrão e o texto de abertura de 20 px entram no design system ou ficam só aqui?
-
+- O texto de abertura de 20 px entra no design system ou fica só aqui?
 - Outras produções (Libertarianismo no Poder, 2019; Virtual Sensemaking, 2020; preprint no Zenodo, 2026) ficaram fora dos cards; entram se você quiser.

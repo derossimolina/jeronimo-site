@@ -21,9 +21,9 @@ No doutorado em Administração na Universidade de Caxias do Sul (UCS), investig
 
 ## Como acompanhar e participar
 
-- **Textos longos:** publicados diretamente aqui em [Posts](/posts/), com feed [RSS](/index.xml) aberto.
+- **Textos longos:** publicados diretamente aqui em [Textos](/posts/), com feed [RSS](/index.xml) aberto.
 - **Produção científica:** artigos revisados por pares, citações ABNT e linhas de pesquisa em [Acadêmico](/academico/).
 - **Debate da cidade:** pautas, análises locais e canais de participação em [Caxias do Sul](/caxias/).
-- **Dia a dia nas redes:** links diretos para YouTube, Instagram, Facebook, X e TikTok no rodapé do site.
+- **Dia a dia nas redes:** links diretos para LinkedIn, YouTube, Instagram, X e TikTok no rodapé do site.
 
 Se há um tema da cidade, um projeto em tramitação ou um dado público que merece exame rigoroso, o canal está aberto em [contato@jeronimo.caxias.br](mailto:contato@jeronimo.caxias.br).

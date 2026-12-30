@@ -12,7 +12,7 @@ Site pessoal **acadêmico e político** de **Jerônimo de Rossi Molina**, constr
 | `/caxias/` | Hub de engajamento na política caxiense e textos filtrados sobre Caxias do Sul |
 | `/sobre/` | Biografia, método documental, premissas de análise e declaração de filiação partidária |
 
-Os links das redes sociais (YouTube, Instagram, Facebook, X, TikTok e LinkedIn) e do feed RSS ficam no rodapé de todas as páginas, configurados em `data/redes.yaml`.
+Os links das redes sociais (LinkedIn, YouTube, Instagram, X e TikTok) e do feed RSS ficam no rodapé de todas as páginas, configurados em `data/redes.yaml`.
 
 ## Como publicar um post novo
 

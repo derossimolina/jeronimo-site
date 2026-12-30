@@ -1,5 +1,9 @@
 # Perfis oficiais exibidos no rodapé e nos metadados da página Sobre.
 # `icone` aponta para layouts/partials/icones/<icone>.svg.
+- nome: LinkedIn
+  handle: "molinajeronimo"
+  icone: linkedin
+  url: https://www.linkedin.com/in/molinajeronimo
 - nome: YouTube
   handle: "@jderossimolina"
   icone: youtube
@@ -8,10 +12,6 @@
   handle: "@jderossimolina"
   icone: instagram
   url: https://www.instagram.com/jderossimolina
-- nome: Facebook
-  handle: "@jderossimolina"
-  icone: facebook
-  url: https://www.facebook.com/jderossimolina
 - nome: X
   handle: "@jdermolina"
   icone: x
@@ -20,7 +20,3 @@
   handle: "@jderossimolina"
   icone: tiktok
   url: https://www.tiktok.com/@jderossimolina
-- nome: LinkedIn
-  handle: "molinajeronimo"
-  icone: linkedin
-  url: https://www.linkedin.com/in/molinajeronimo

@@ -1,18 +1,15 @@
 // Alternador de tema e menu mobile acessível.
 (function () {
   var raiz = document.documentElement;
-  raiz.classList.add('js');
 
   var botaoTema = document.querySelector('[data-alternar-tema]');
   if (botaoTema) {
     var atualizarTema = function () {
-      var claro = raiz.getAttribute('data-tema') === 'claro';
-      botaoTema.setAttribute('aria-pressed', String(claro));
-      var rot = botaoTema.querySelector('[data-rotulo]');
-      if (rot) rot.textContent = claro ? 'Escuro' : 'Claro';
+      var claro = raiz.getAttribute('data-tema') !== 'escuro';
+      botaoTema.setAttribute('aria-label', claro ? 'Usar tema escuro' : 'Usar tema claro');
     };
     botaoTema.addEventListener('click', function () {
-      var novo = raiz.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro';
+      var novo = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
       raiz.setAttribute('data-tema', novo);
       try { localStorage.setItem('tema', novo); } catch (e) { /* sem persistência */ }
       atualizarTema();

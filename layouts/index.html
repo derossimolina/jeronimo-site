@@ -1,81 +1,83 @@
 {{ define "main" }}
 {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $ac := hugo.Data.academico -}}
 
-<section class="hero" aria-labelledby="hero-titulo">
-  <div class="caixa hero-grade">
-    <div>
-      <div class="hero-meta">
-        <span class="etq etq-acento">Doutorando em Administração · UCS</span>
-        <span class="etq">Política Caxiense</span>
+<section class="abertura abertura-home" aria-labelledby="hero-titulo">
+  <div class="caixa">
+    <h1 id="hero-titulo">Pesquisa em administração pública e debate sobre Caxias do Sul</h1>
+    <div class="par">
+      <div class="principal">
+        <p class="lede">Sou Jerônimo de Rossi Molina, doutorando em Administração na Universidade de Caxias do Sul. Estudo gestão pública municipal, geopolítica crítica e risco político, e aplico o mesmo método documental ao debate sobre a cidade.</p>
+        <div class="acoes">
+          <a class="btn btn-prim" href="{{ "/academico/" | relURL }}">Ver produção acadêmica</a>
+          <a class="btn btn-sec" href="{{ "/posts/" | relURL }}">Ler os textos</a>
+        </div>
       </div>
-      <h1 id="hero-titulo">Pesquisa pública e debate sobre Caxias do Sul.</h1>
-      <p class="lede">Sou Jerônimo de Rossi Molina. Estudo administração pública, geopolítica crítica e risco institucional na Universidade de Caxias do Sul — e uso esse método para discutir orçamento, gestão e o futuro da política caxiense com dados abertos.</p>
-      <div class="acoes">
-        <a class="btn btn-prim" href="{{ "/caxias/" | relURL }}">Participar do debate em Caxias</a>
-        <a class="btn btn-sec" href="{{ "/academico/" | relURL }}">Ver produção acadêmica</a>
-      </div>
+      <dl class="ficha">
+        {{- range $ac.formacao }}
+        <dt>Formação</dt>
+        <dd>{{ .titulo }}, {{ lower .periodo }}</dd>
+        <dt>Instituição</dt>
+        <dd>{{ .instituicao }}</dd>
+        {{- end }}
+        <dt>Linhas de pesquisa</dt>
+        {{- range $ac.linhas_pesquisa }}
+        <dd>{{ .nome }}</dd>
+        {{- end }}
+      </dl>
     </div>
-    <div class="hero-marca" aria-hidden="true">
-      {{ partial "textura.html" . }}
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="academico-titulo">
+  <div class="caixa">
+    <div class="par">
+      <div class="nota">
+        <h2 id="academico-titulo">Artigos em periódicos</h2>
+        <p>Revisados por pares, com acesso ao texto completo.</p>
+        <a class="acao" href="{{ "/academico/" | relURL }}">Ver artigos e como citar</a>
+      </div>
+      <ul class="indice principal">
+        {{- range first 3 hugo.Data.publicacoes }}
+        <li>
+          <p class="dado">{{ .ano }} · {{ .periodico_curto }}</p>
+          <h3><a class="elo" href="{{ .url }}" rel="noopener noreferrer">{{ .titulo }}</a></h3>
+          <p class="peq">{{ delimit .autores "; " }}</p>
+        </li>
+        {{- end }}
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="secao" aria-labelledby="posts-titulo">
   <div class="caixa">
-    <div class="secao-topo">
-      <div>
-        <p class="rot">Publicações</p>
+    <div class="par">
+      <div class="nota">
         <h2 id="posts-titulo">Textos recentes</h2>
+        <p>Notas de pesquisa e análises sobre gestão pública e instituições.</p>
+        <a class="acao" href="{{ "/posts/" | relURL }}">Ver todos os textos</a>
       </div>
-      <a class="dado" href="{{ "/posts/" | relURL }}">Ver todos os posts →</a>
-    </div>
-    {{- with first 4 $posts }}
-    <ul class="grade-posts">
-      {{- range . }}
-      <li>{{ partial "cartao-post.html" . }}</li>
+      {{- with first 4 $posts }}
+      <ul class="indice principal">
+        {{- range . }}{{ partial "linha-post.html" (dict "p" . "nivel" "h3") }}{{ end }}
+      </ul>
+      {{- else }}
+      <p class="vazio principal">Nenhum texto publicado ainda. <a href="{{ "/academico/" | relURL }}">Ver os artigos acadêmicos</a>.</p>
       {{- end }}
-    </ul>
-    {{- else }}
-    <p class="vazio">Novos textos serão publicados aqui em breve.</p>
-    {{- end }}
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="academico-titulo">
-  <div class="caixa">
-    <div class="secao-topo">
-      <div>
-        <p class="rot">Pesquisa e Doutorado · UCS</p>
-        <h2 id="academico-titulo">Produção acadêmica</h2>
-        <p class="lede">Artigos revisados por pares sobre administração pública municipal, geopolítica crítica e democracia, com referência ABNT e acesso ao texto completo.</p>
-      </div>
-      <a class="dado" href="{{ "/academico/" | relURL }}">Ver página acadêmica →</a>
     </div>
-    <ul class="grade-3">
-      {{- range first 3 hugo.Data.publicacoes }}
-      <li class="cartao">
-        <p class="dado">{{ .periodico_curto }} · {{ .ano }}</p>
-        <h3><a href="{{ .url }}" rel="noopener noreferrer">{{ .titulo }}</a></h3>
-        <p class="peq">{{ delimit .autores "; " }}</p>
-        <p class="dado mt-auto"><a href="{{ .url }}" rel="noopener noreferrer">Ler no periódico →</a></p>
-      </li>
-      {{- end }}
-    </ul>
   </div>
 </section>
 
 <section class="secao" aria-labelledby="caxias-titulo">
   <div class="caixa">
-    <div class="destaque-box">
-      <div>
-        <p class="rot">Política Caxiense</p>
-        <h2 id="caxias-titulo">Quer discutir os rumos de Caxias do Sul com base em dados?</h2>
-        <p class="lede mt-12 mb-0">Acompanhe análises sobre a Câmara, o orçamento municipal e a gestão pública da cidade, envie sugestões de pauta ou traga um tema do seu bairro para o debate.</p>
+    <div class="par">
+      <div class="nota">
+        <h2 id="caxias-titulo">Política Caxiense</h2>
       </div>
-      <div class="acoes">
-        <a class="btn btn-prim" href="{{ "/caxias/" | relURL }}">Ir para Caxias do Sul</a>
-        <a class="btn btn-sec" href="mailto:{{ site.Params.email }}?subject=Pauta%20-%20Pol%C3%ADtica%20Caxiense">Sugerir pauta</a>
+      <div class="principal">
+        <p class="lede">Análises sobre a Câmara, o orçamento municipal e a gestão pública de Caxias do Sul. Sugestões de pauta e documentos são bem-vindos.</p>
+        <a class="acao" href="{{ "/caxias/" | relURL }}">Acompanhar o debate e sugerir pauta</a>
       </div>
     </div>
   </div>

@@ -3,12 +3,12 @@
   "@context" "https://schema.org"
   "@type" "Person"
   "name" "Jerônimo de Rossi Molina"
-  "jobTitle" "Doutorando em Administração (UCS) e pesquisador em gestão pública"
-  "description" .Description
+  "jobTitle" "Doutorando em Administração (UCS) e pesquisador em risco político"
+  "description" site.Params.description
   "url" site.BaseURL
   "email" (printf "mailto:%s" site.Params.email)
   "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Universidade de Caxias do Sul")
-  "sameAs" $redes
-  "knowsAbout" (slice "Administração Pública" "Política Municipal" "Caxias do Sul" "Geopolítica Crítica" "Risco Político")
+  "sameAs" ($redes | append "http://lattes.cnpq.br/2010263400694069" "https://orcid.org/0000-0001-6949-2347")
+  "knowsAbout" (slice "Risco Político" "Comércio Internacional" "Geopolítica" "Administração Pública" "Gestão Municipal")
 -}}
 <script type="application/ld+json">{{ $pessoa | jsonify | safeJS }}</script>

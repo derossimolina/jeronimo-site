@@ -1,5 +1,5 @@
 {{- $artigos := hugo.Data.publicacoes -}}
-<ol class="indice">
+<ol class="artigos">
   {{- range $artigos }}
   {{- $titulo := .titulo }}
   {{- $nomes := slice }}
@@ -20,10 +20,10 @@
     {{- with .palavras_chave }}
     <p class="peq">Palavras-chave: {{ delimit . "; " }}.</p>
     {{- end }}
-    <div class="citacao">
-      <p class="rotulo">Como citar (ABNT)</p>
+    <details class="citacao">
+      <summary>Como citar (ABNT)</summary>
       <p>{{ delimit $nomes "; " }}. {{ .titulo }}. <strong>{{ .periodico }}</strong>, {{ delimit $resto ", " }}.{{ with .doi }} DOI: {{ . }}.{{ end }}</p>
-    </div>
+    </details>
     <div class="pub-links">
       {{- with .url }}<a class="btn btn-sec" href="{{ . }}" rel="noopener noreferrer" aria-label="Ler artigo: {{ $titulo }}">Ler artigo</a>{{ end }}
       {{- with .doi }}<a class="dado" href="https://doi.org/{{ . }}" rel="noopener noreferrer">DOI: {{ . }}</a>{{ end }}

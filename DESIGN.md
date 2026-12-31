@@ -4,17 +4,17 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 
 ## Produto
 
-- **O que é:** o site acadêmico e político da marca jeronimo molina. Reúne artigos em periódicos, textos próprios e o debate sobre Caxias do Sul.
+- **O que é:** o site acadêmico da marca jeronimo molina, sobre risco político, comércio internacional e administração pública. A gestão municipal entra como objeto de estudo.
+- **O que não é:** página de candidatura. Sem convite à participação, sugestão de pauta, promessa ou lista de princípios em forma de plataforma.
 - **Para quem:** quem chega pela primeira vez e precisa entender em segundos quem assina e o que é publicado; quem volta para ver o que saiu de novo.
-- **Próxima ação da home:** ver a produção acadêmica.
+- **Próxima ação:** ver os artigos.
 
 ## Sistema
 
-- Tokens em `assets/css/site.css`, copiados do anexo 7.6. **Tema claro por padrão** (regra do site desde a v4.9.0, seção 2.1); o escuro vem do botão do cabeçalho (`data-tema="escuro"`), salvo no navegador.
-- **Margem de notas:** todas as páginas usam a mesma grade (`.par`), com coluna de 17rem (título de seção, data, filtros ou sumário) e coluna de conteúdo de até 44rem. Abaixo de 900 px, uma coluna só.
-- **Índice (`.indice`):** textos e artigos em linhas separadas por fio, como sumário de periódico. A linha inteira é o link. Substitui a grade de cartões.
-- Rodapé sempre na base escura da marca (`data-tema="escuro"` no elemento).
-- Um botão primário por página. Categorias e tags são links, não etiquetas.
+- **Página única**, com coluna de navegação fixa (18rem) e coluna de conteúdo; abaixo de 1000 px, a navegação vira cabeçalho com menu. Ordem: abertura, Sobre e áreas de pesquisa, Experiência, Formação, Artigos, Docência e pareceres, Contato.
+- Tokens em `assets/css/site.css`, copiados do anexo 7.6. **Tema claro por padrão** (seção 2.1); o escuro vem do botão (`data-tema="escuro"`), salvo no navegador.
+- Contato sempre na base escura da marca. Um botão primário na página.
+- **Animações (`assets/js/cenas.js`):** uma cena por ideia, nas cores do tema. O globo e o mapa mostram rotas ilustrativas a partir de Caxias do Sul; o leque, cenários que se abrem do mesmo ponto; os prédios, o município. São decorativas (`aria-hidden`) e só desenham quando visíveis. Há botão de pausa; com movimento reduzido, ficam paradas; sem WebGL, não aparecem.
 - Logo: `layouts/partials/lockup.html` e `static/favicon.svg` vêm de `Marcas/` do design system; só o preenchimento herda o acento do tema.
 - Idioma: só português.
 
@@ -53,6 +53,11 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 30/12/2026 | Rodapé com os perfis pessoais LinkedIn, YouTube, Instagram, X e TikTok, mais o RSS; sai o Facebook. Vale só para o site: o design system (5.4) não lista LinkedIn e YouTube como canais da marca | Pedido da pessoa responsável |
 | 30/12/2026 | "Posts" vira "Textos" também na página Sobre e no post de 08/12/2026; a lista de redes citada no post e em Caxias do Sul acompanha o rodapé | Pedido da pessoa responsável |
 | 30/12/2026 | O tema claro como padrão do site deixa de ser exceção e entra no design system (v4.9.0) | Pedido da pessoa responsável |
+| 31/12/2026 | Site reposicionado de "acadêmico e político" para acadêmico: risco político, comércio internacional e administração pública; menu Pesquisa, Textos e Sobre; `/caxias/` vira `/gestao-municipal/`, fora do menu | A pessoa responsável avaliou que o site parecia o de um candidato |
+| 31/12/2026 | Sobre com formação e experiência; filiação partidária em nota curta de transparência no fim; consultoria não aparece | Escolhas da pessoa responsável; o Guia de Marca pede que a filiação seja declarada nesta página |
+| 31/12/2026 | Página única, sem subpáginas, textos nem RSS; sai o texto de 08/12/2026; os endereços antigos redirecionam | Pedido da pessoa responsável, com andre.panisson.com como referência de organização |
+| 31/12/2026 | Experiência, formação, docência e pareceres vindos dos currículos do Google Drive; entram Lattes e ORCID; saem premissas e método | Pedido da pessoa responsável; foco em credenciais acadêmicas e profissionais |
+| 31/12/2026 | **Exceção à seção 2.5** do design system: animações WebGL contínuas, com pausa e respeito ao movimento reduzido | Pedido da pessoa responsável |
 
 ## Perguntas em aberto
 

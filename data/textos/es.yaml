@@ -108,6 +108,7 @@ docencia:
       - {o: "Proyectos de innovación", q: "Secretaría de Innovación, Ciencia y Tecnología de Rio Grande do Sul (SICT)"}
   - grupo: "Idiomas"
     itens:
+      - {o: "Portugués", q: "nativo"}
       - {o: "Inglés", q: "fluido"}
       - {o: "Español", q: "avanzado"}
 contato:

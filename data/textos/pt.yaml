@@ -109,6 +109,7 @@ docencia:
       - {o: "Projetos de inovação", q: "Secretaria de Inovação, Ciência e Tecnologia do RS (SICT)"}
   - grupo: "Idiomas"
     itens:
+      - {o: "Português", q: "nativo"}
       - {o: "Inglês", q: "fluente"}
       - {o: "Espanhol", q: "avançado"}
 contato:

@@ -108,6 +108,7 @@ docencia:
       - {o: "Projets d’innovation", q: "Secrétariat à l’innovation, à la science et à la technologie du Rio Grande do Sul (SICT)"}
   - grupo: "Langues"
     itens:
+      - {o: "Portugais", q: "langue maternelle"}
       - {o: "Anglais", q: "courant"}
       - {o: "Espagnol", q: "avancé"}
 contato:

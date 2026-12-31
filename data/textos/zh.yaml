@@ -1,0 +1,116 @@
+# 页面简体中文文本。字段与 pt.yaml 相同；修改后请运行 tests/testa_idiomas.py。
+descricao: "Jerônimo de Rossi Molina 的学术主页：政治风险、国际贸易与公共管理研究。"
+cidade: "巴西南卡希亚斯（Caxias do Sul）"
+separador: "："
+fim: "。"
+ui:
+  pular: "跳到正文"
+  idioma: "语言"
+  menu: "页面栏目"
+  abrir_menu: "打开菜单"
+  fechar_menu: "关闭菜单"
+  tema_escuro: "使用深色主题"
+  tema_claro: "使用浅色主题"
+  pausar: "暂停动画"
+  retomar: "继续播放动画"
+  perfis: "个人主页与邮箱"
+  temas: "研究主题"
+  email: "电子邮箱"
+  redes: "社交媒体"
+  lattes: "Lattes 学术简历"
+  ler: "阅读论文"
+  citar: "引用格式（ABNT）"
+papel: "管理学博士研究生"
+universidade: "南卡希亚斯大学（UCS）"
+menu:
+  about: "关于我"
+  experience: "工作经历"
+  education: "教育背景"
+  publications: "学术论文"
+  teaching: "教学与评审"
+  contact: "联系方式"
+titulos:
+  publications: "期刊论文"
+  areas: "研究领域"
+temas: ["政治风险", "市政管理", "国际贸易", "地缘政治", "公共管理"]
+sobre:
+  - "我是 **Jerônimo de Rossi Molina**，巴西南部南卡希亚斯大学的管理学博士研究生。我研究企业等组织和政府如何预判政治与地缘经济风险，并将这种预判转化为决策。"
+  - "我在同一所大学获得管理学硕士学位，本科专业为管理学（对外贸易方向）。博士阶段，我还研究企业与政府及各类机构之间的关系。"
+  - "我曾在制造业从事出口工作，在市政府负责公共采购，并在州政府从事创新工作。这段经历决定了我对问题的选择：出口商要在他国政府可能改变的规则下做决策，公共管理者则要在预算、法规和期限的约束下做决策。"
+areas:
+  - nome: "政治风险"
+    cena: cenarios
+    descricao: "组织和政府如何预判规则变化、估计其发生概率，并在变化转化为成本之前做出决策。"
+  - nome: "国际贸易与地缘政治"
+    cena: rotas
+    descricao: "国家之间的关税、制裁、协定与争端，以及它们对跨国买卖双方的影响。"
+  - nome: "公共管理"
+    cena: municipio
+    descricao: "管理主义话语、政府采购、数字治理与制度能力，重点关注市政管理。"
+experiencia:
+  - cargo: "政治风险分析师"
+    onde: "J. de Rossi Molina Ltda"
+    periodo: "2026 – 至今"
+    itens:
+      - "基于巴西高等选举法院（TSE）、巴西地理统计局（IBGE）和巴西中央银行的官方数据与文件，开展政治、经济和公共政策分析。"
+      - "“选举与收入”项目：将约 91,900 个投票地点的汇总结果（TSE，2022 年和 2026 年）与 2022 年人口普查指标进行匹配分析。"
+  - cargo: "研究人员，CAPES 奖学金获得者"
+    onde: "南卡希亚斯大学管理学研究生项目"
+    periodo: "2026 – 至今；2020 – 2022"
+    itens:
+      - "研究公共管理、数字治理、政府采购以及公共政策的批判性分析。"
+  - cargo: "创新与技术经理"
+    onde: "南里奥格兰德州政府（SICT，InovaRS 计划）"
+    periodo: "2025 – 2026；2021 – 2022"
+    itens:
+      - "在高乔山区（Serra Gaúcha）、大都市区和北部沿海地区，协调州政府、市政府、大学与企业之间的合作。"
+      - "参与智慧城市、数字治理和公共管理创新项目。"
+  - cargo: "地方创新专员"
+    onde: "Sebrae RS（小微企业支持机构）"
+    periodo: "2023 – 2025"
+    itens:
+      - "为小微企业开展创新与指标项目，并分析公共政策对其经营的影响。"
+  - cargo: "采购部行政专员"
+    onde: "弗洛雷斯达库尼亚市政府（Flores da Cunha）"
+    periodo: "2015 – 2016"
+    itens:
+      - "负责公开招标、电子反向竞价、公共合同和供应商登记。"
+  - cargo: "销售与出口分析师"
+    onde: "Randoncorp"
+    periodo: "2006 – 2008"
+    itens:
+      - "负责销售和出口物流，并以英语和西班牙语与拉丁美洲、非洲和欧洲市场进行谈判。"
+formacao:
+  - titulo: "管理学博士"
+    onde: "南卡希亚斯大学（UCS）"
+    periodo: "2026 – 在读"
+    nota: "研究方向：政治与地缘政治风险，以及非市场战略，即企业与政府和各类机构的关系。CAPES 奖学金获得者。"
+  - titulo: "管理学硕士"
+    onde: "南卡希亚斯大学（UCS）"
+    periodo: "2020 – 2022"
+    nota: "学位论文：《公共管理中战略合法化的管理主义批判》（葡萄牙语）。"
+  - {titulo: "市政管理与公共政策 MBA", onde: "UNIASSELVI", periodo: "2017 – 2019"}
+  - {titulo: "高等教育教学专业研修（研究生层次）", onde: "UNIASSELVI", periodo: "2017 – 2018"}
+  - {titulo: "市场营销与销售 MBA", onde: "Anhanguera-Uniderp", periodo: "2015 – 2017"}
+  - {titulo: "管理学学士（对外贸易方向）", onde: "南卡希亚斯大学（UCS）", periodo: "2002 – 2009"}
+  - {titulo: "国际关系学士", onde: "Uninter", periodo: "在读"}
+docencia:
+  - grupo: "教学"
+    itens:
+      - {o: "全球市场研究", q: "UCS 本科教学实习，60 学时"}
+      - {o: "人工智能在商业与生活中的应用", q: "UCS 继续教育课程，负责统筹与授课，2026 年"}
+      - {o: "管理学教师", q: "QI Escolas e Faculdades，2015 – 2019，讲授国际物流、经济学等课程"}
+      - {o: "研究生课程论文指导教师与本科辅导教师", q: "UNIASSELVI，2018 – 2020"}
+  - grupo: "评审"
+    itens:
+      - {o: "Revista Agenda Política", q: "UFSCar 政治学研究生项目（PPGPol）期刊，2026 年"}
+      - {o: "科研项目", q: "阿拉戈斯联邦学院（IFAL），2024 年"}
+      - {o: "创新项目", q: "南里奥格兰德州创新、科学与技术厅（SICT）"}
+  - grupo: "语言"
+    itens:
+      - {o: "英语", q: "流利"}
+      - {o: "西班牙语", q: "高级"}
+contato:
+  texto: "欢迎就学位答辩、学术研讨、合著和科研合作与我联系。"
+  local: "所在地"
+  redes: "社交媒体"

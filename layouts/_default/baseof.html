@@ -1,5 +1,6 @@
+{{- $t := index hugo.Data.textos .Language.Lang -}}
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="claro">
+<html lang="{{ .Language.Locale }}" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,18 +8,29 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $tema := resources.Get "js/tema.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $tema.RelPermalink }}" integrity="{{ $tema.Data.Integrity }}"></script>
+{{- /* Só a raiz (inglês) decide o idioma da primeira visita; os outros endereços são respeitados. */}}
+{{- if and .IsHome (eq .Language.Lang "en") }}
+{{- $idioma := resources.Get "js/idioma.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $idioma.RelPermalink }}" integrity="{{ $idioma.Data.Integrity }}"></script>
+{{- end }}
 {{- $titulo := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 <title>{{ $titulo }}</title>
-{{- $desc := cond (ne .Description "") .Description site.Params.description }}
+{{- $desc := cond (ne .Description "") .Description $t.descricao }}
 <meta name="description" content="{{ $desc }}">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsHome }}
+{{- range hugo.Sites }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Home.Permalink }}">
+{{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ hugo.Sites.Default.Home.Permalink }}">
+{{- end }}
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $titulo }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="{{ index (dict "en" "en_US" "pt" "pt_BR" "es" "es_ES" "fr" "fr_FR" "zh" "zh_CN") .Language.Lang }}">
 {{- with .Params.imagem }}<meta property="og:image" content="{{ . }}">{{ end }}
 <meta name="twitter:card" content="{{ if .Params.imagem }}summary_large_image{{ else }}summary{{ end }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
@@ -28,7 +40,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<a class="pular" href="#conteudo">{{ $t.ui.pular }}</a>
 {{- if .IsHome }}
 <div class="pagina">
 {{ partial "cabecalho.html" . }}
@@ -36,7 +48,7 @@
 <main id="conteudo" tabindex="-1">
 {{ block "main" . }}{{ end }}
 </main>
-<footer class="rodape"><p>{{ site.Copyright }}. Caxias do Sul, RS.</p></footer>
+<footer class="rodape"><p>{{ site.Copyright }}. {{ $t.cidade }}</p></footer>
 </div>
 </div>
 {{- else }}

@@ -1,0 +1,5 @@
+{{- /* Os aliases da home em inglês são endereços antigos em português: vão para /pt/. /en/ é static/en/index.html. */ -}}
+{{- $destino := .Permalink -}}
+{{- with .Page }}{{ with .Translations }}{{ range . }}{{ if eq .Language.Lang "pt" }}{{ $destino = .Permalink }}{{ end }}{{ end }}{{ end }}{{ end -}}
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>{{ $destino }}</title><link rel="canonical" href="{{ $destino }}"><meta http-equiv="refresh" content="0; url={{ $destino }}"></head><body><a href="{{ $destino }}">{{ $destino }}</a></body></html>

@@ -1,44 +1,46 @@
 {{- $ac := hugo.Data.academico -}}
+{{- $t := index hugo.Data.textos .Language.Lang -}}
 {{- /* Coluna sempre na base escura da marca, com o globo ao fundo. */ -}}
 <header class="lateral" data-tema="escuro">
   <canvas class="cena cena-globo" data-cena="globo" aria-hidden="true"></canvas>
   <div class="lateral-in">
     <div class="topo">
-      <h1 class="nome"><a class="marca" href="#sobre" aria-label="Jerônimo de Rossi Molina">{{ partial "lockup.html" . }}</a></h1>
-      <button class="bot-ico menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao aria-label="Abrir menu">
+      <h1 class="nome"><a class="marca" href="#about" aria-label="Jerônimo de Rossi Molina">{{ partial "lockup.html" . }}</a></h1>
+      <div class="topo-dir">
+        {{ partial "idiomas.html" . }}
+      <button class="bot-ico menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao data-abrir="{{ $t.ui.abrir_menu }}" data-fechar="{{ $t.ui.fechar_menu }}" aria-label="{{ $t.ui.abrir_menu }}">
         <svg class="ico ico-abrir" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg class="ico ico-fechar" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
+      </div>
     </div>
     <div class="identidade">
-      <p class="papel">Doutorando em Administração</p>
-      <p class="onde-estou">Universidade de Caxias do Sul<br>Caxias do Sul, RS</p>
-      <ul class="temas" aria-label="Temas de pesquisa">
-        {{- range $ac.temas }}<li>{{ . }}</li>{{ end }}
+      <p class="papel">{{ $t.papel }}</p>
+      <p class="onde-estou">{{ $t.universidade }}<br>{{ $t.cidade }}</p>
+      <ul class="temas" aria-label="{{ $t.ui.temas }}">
+        {{- range $t.temas }}<li>{{ . }}</li>{{ end }}
       </ul>
     </div>
-    <nav class="menu" id="menu-principal" aria-label="Seções da página">
+    <nav class="menu" id="menu-principal" aria-label="{{ $t.ui.menu }}">
       {{- range $ac.menu }}
-      <a href="#{{ .id }}">{{ partial (printf "icones/%s.svg" .icone) $ }}{{ .nome }}</a>
+      <a href="#{{ .id }}">{{ partial (printf "icones/%s.svg" .icone) $ }}{{ index $t.menu .id }}</a>
       {{- end }}
-      {{- range where $ac.perfis "menu" true }}
-      <a href="{{ .url }}" rel="me noopener noreferrer">{{ partial (printf "icones/%s.svg" .icone) $ }}{{ .nome }}</a>
-      {{- end }}
+      <a href="{{ $ac.lattes }}" rel="me noopener noreferrer">{{ partial "icones/lattes.svg" $ }}{{ $t.ui.lattes }}</a>
     </nav>
     <div class="lateral-fim">
-      <ul class="redes" aria-label="Perfis e e-mail">
-        {{- range $ac.perfis }}{{ if not .menu }}
+      <ul class="redes" aria-label="{{ $t.ui.perfis }}">
+        {{- range $ac.perfis }}
         <li><a href="{{ .url }}" rel="me noopener noreferrer" aria-label="{{ .nome }}" title="{{ .nome }}">{{ partial (printf "icones/%s.svg" .icone) $ }}</a></li>
-        {{- end }}{{ end }}
-        <li><a href="mailto:{{ site.Params.email }}" aria-label="E-mail" title="E-mail">{{ partial "icones/email.svg" $ }}</a></li>
+        {{- end }}
+        <li><a href="mailto:{{ site.Params.email }}" aria-label="{{ $t.ui.email }}" title="{{ $t.ui.email }}">{{ partial "icones/email.svg" $ }}</a></li>
       </ul>
       <div class="topo-acoes">
-          <button class="bot-ico" type="button" data-alternar-tema aria-label="Usar tema escuro">
+          <button class="bot-ico" type="button" data-alternar-tema data-escuro="{{ $t.ui.tema_escuro }}" data-claro="{{ $t.ui.tema_claro }}" aria-label="{{ $t.ui.tema_escuro }}">
             <svg class="ico ico-sol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="ico ico-lua" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
           {{- /* Só aparece quando há animação em curso (WebGL disponível e sem movimento reduzido). */}}
-          <button class="bot-ico" type="button" data-pausar hidden aria-label="Pausar animações">
+          <button class="bot-ico" type="button" data-pausar hidden data-parar="{{ $t.ui.pausar }}" data-retomar="{{ $t.ui.retomar }}" aria-label="{{ $t.ui.pausar }}">
             <svg class="ico ico-pausa" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg>
             <svg class="ico ico-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8Z"/></svg>
           </button>

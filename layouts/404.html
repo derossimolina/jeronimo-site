@@ -1,8 +1,12 @@
 {{ define "main" }}
 <section class="erro">
-  <p class="dado">Erro 404</p>
-  <h1>Esta página não existe</h1>
-  <p class="lede">O site agora tem uma página só.</p>
-  <div class="acoes"><a class="btn btn-prim" href="{{ "/" | relURL }}">Ir para o site</a></div>
+  <p class="dado">404</p>
+  <h1>Page not found</h1>
+  <p class="lede">This site is a single page. Choose a language to open it.</p>
+  <ul class="erro-idiomas">
+    {{- range hugo.Sites }}
+    <li><a class="btn btn-sec" href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" data-idioma="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+    {{- end }}
+  </ul>
 </section>
 {{ end }}

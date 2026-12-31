@@ -1,6 +1,9 @@
-<footer class="rodape">
+<footer class="rodape" data-tema="escuro">
   <div class="caixa rodape-in">
-    <p class="peq dado">{{ site.Copyright }} · Caxias do Sul, RS</p>
+    <div>
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      <p class="peq">{{ site.Copyright }}. Caxias do Sul, RS.</p>
+    </div>
     <ul class="redes" aria-label="Redes sociais e RSS">
       {{- range hugo.Data.redes }}
       <li><a href="{{ .url }}" rel="me noopener noreferrer" aria-label="{{ .nome }} ({{ .handle }})" title="{{ .nome }}">{{ partial (printf "icones/%s.svg" .icone) . }}</a></li>

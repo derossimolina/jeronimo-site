@@ -1,18 +1,22 @@
 # DESIGN.md — site jeronimo.caxias.br
 
-Brief de design deste site. A fonte de verdade visual é o design system da marca (`derossimolina/design-system`, **DESIGN.md v4.1.0**): tokens, tipografia, componentes, voz e acessibilidade vêm de lá. Este arquivo registra só o que é próprio do site.
+Brief de design deste site. A fonte de verdade visual é o design system da marca (`derossimolina/design-system`, **DESIGN.md v4.9.0**): tokens, tipografia, componentes, voz e acessibilidade vêm de lá. Este arquivo registra só o que é próprio do site.
 
 ## Produto
 
-- **O que é:** a casa da marca jeronimo molina. Reúne newsletter (Substack), vídeos (YouTube) e podcast (Spotify).
+- **O que é:** o site acadêmico e político da marca jeronimo molina. Reúne artigos em periódicos, textos próprios e o debate sobre Caxias do Sul.
 - **Para quem:** quem chega pela primeira vez e precisa entender em segundos quem assina e o que é publicado; quem volta para ver o que saiu de novo.
-- **Próxima ação da home:** rolar até o conteúdo e abrir uma análise.
+- **Próxima ação da home:** ver a produção acadêmica.
 
 ## Sistema
 
-- Tokens em `assets/css/site.css` (`:root`), copiados do anexo 7.6 do design system. Tema escuro por padrão; o claro vem do botão do cabeçalho (`data-tema="claro"`), salvo no navegador.
-- Idiomas: português na raiz e inglês em `/en/` (textos de interface em `i18n/`). O conteúdo replicado só existe em português e aparece nas listas em inglês com `lang="pt-BR"`.
-- O terminal da home usa os valores do tema escuro da paleta nos dois temas (`--term-*`).
+- Tokens em `assets/css/site.css`, copiados do anexo 7.6. **Tema claro por padrão** (regra do site desde a v4.9.0, seção 2.1); o escuro vem do botão do cabeçalho (`data-tema="escuro"`), salvo no navegador.
+- **Margem de notas:** todas as páginas usam a mesma grade (`.par`), com coluna de 17rem (título de seção, data, filtros ou sumário) e coluna de conteúdo de até 44rem. Abaixo de 900 px, uma coluna só.
+- **Índice (`.indice`):** textos e artigos em linhas separadas por fio, como sumário de periódico. A linha inteira é o link. Substitui a grade de cartões.
+- Rodapé sempre na base escura da marca (`data-tema="escuro"` no elemento).
+- Um botão primário por página. Categorias e tags são links, não etiquetas.
+- Logo: `layouts/partials/lockup.html` e `static/favicon.svg` vêm de `Marcas/` do design system; só o preenchimento herda o acento do tema.
+- Idioma: só português.
 
 ## Decisões
 
@@ -41,11 +45,16 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 26/11/2026 | Sobre reescrita em terceira pessoa: acadêmico, consultor e lado declarado (pró-mercado, lente liberal-progressista); duas citações com autoria e fonte (McCloskey, 2016; Merquior, 2014, p. 80), sem retratos; contato `contato@jeronimo.caxias.br`; a filiação mantém o texto aprovado | Pedido da pessoa responsável; citações conferidas na fonte, sem imagem de licença incerta |
 | 30/11/2026 | Retirada a extração automática da newsletter do Substack para o site (`substack: []` em `data/fontes.yaml` e remoção dos posts replicados); a página `/newsletter/` e o bloco da home direcionam para o Substack | Manter o site mais limpo, funcionalista e organizado para atuação em Relações Governamentais, deixando a coluna na própria newsletter |
 | 30/11/2026 | Home institucionalizada (referências: Metapolítica, Casa Política, Poliarco, Dharma Politics): incluída seção "Atuação" com 4 pilares (risco político, relações governamentais, monitoramento regulatório e formação executiva) e bloco final "Contato institucional", usando apenas os tokens e componentes existentes do design system | Posicionar o site como casa institucional de análise de risco político e relações governamentais sem alterar o design system nem a página Sobre |
+| 30/12/2026 | Identidade atualizada da v4.1.0 para a v4.8.0: paleta Night Fog, Magnolia Petal e Jazz Blue, monograma "J", wordmark em Inter e novo favicon; saem a textura com o símbolo antigo e a grade quadriculada do fundo | O site ainda usava cores e símbolo que hoje são legado |
+| 30/12/2026 | Tema claro como padrão, em vez do escuro de 24/11/2026 | Escolha da pessoa responsável: site mais leve para leitura |
+| 30/12/2026 | Margem de notas e índice em linhas no lugar dos cartões; os artigos vêm antes dos textos na home | Pedido de um site mais profissional, acadêmico e leve |
+| 30/12/2026 | Textos de interface revistos ("Textos" no lugar de "Posts", chamadas com verbo); o post, a biografia e a filiação não mudaram, nem os endereços | Escopo aprovado pela pessoa responsável |
+| 30/12/2026 | Texto de abertura (`.lede`) em Inter 400 a 20 px | Usa o tamanho do Título 3 da escala; o design system não define um nível de abertura |
+| 30/12/2026 | Rodapé com os perfis pessoais LinkedIn, YouTube, Instagram, X e TikTok, mais o RSS; sai o Facebook. Vale só para o site: o design system (5.4) não lista LinkedIn e YouTube como canais da marca | Pedido da pessoa responsável |
+| 30/12/2026 | "Posts" vira "Textos" também na página Sobre e no post de 08/12/2026; a lista de redes citada no post e em Caxias do Sul acompanha o rodapé | Pedido da pessoa responsável |
+| 30/12/2026 | O tema claro como padrão do site deixa de ser exceção e entra no design system (v4.9.0) | Pedido da pessoa responsável |
 
 ## Perguntas em aberto
 
-- A exceção ao 2.5 (cena WebGL e terminal) entra no design system como regra para o site ou fica só aqui?
-- Revisar a tradução para o inglês (`content/*.en.md`, `i18n/en.yaml`) e os blocos novos da página Sobre ("Análise" e "Pesquisa e doutorado").
+- O texto de abertura de 20 px entra no design system ou fica só aqui?
 - Outras produções (Libertarianismo no Poder, 2019; Virtual Sensemaking, 2020; preprint no Zenodo, 2026) ficaram fora dos cards; entram se você quiser.
-- RSS do podcast no host, para listar os episódios na home em vez do player do show.
-- Peso do Three.js: o pacote da home tem cerca de 136 KB (gzip). Aceitável, ou trocar por WebGL puro depois?

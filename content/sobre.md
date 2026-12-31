@@ -17,7 +17,7 @@ aliases:
 O trabalho publicado aqui se apoia em duas frentes complementares:
 
 - **Academia e pesquisa.** Investiga risco político, antecipação institucional, discurso gerencial e dependência tecnológica na administração pública. Os artigos publicados em periódicos ficam reunidos em [Acadêmico](/academico/), com referência ABNT e acesso direto.
-- **Política caxiense.** Aplica o mesmo rigor documental ao debate municipal em [Caxias do Sul](/caxias/) e nos [Posts](/posts/): acompanhar orçamento, projetos de lei, gestão de serviços e decisões públicas pelo efeito concreto na vida da cidade.
+- **Política caxiense.** Aplica o mesmo rigor documental ao debate municipal em [Caxias do Sul](/caxias/) e nos [Textos](/posts/): acompanhar orçamento, projetos de lei, gestão de serviços e decisões públicas pelo efeito concreto na vida da cidade.
 
 A credencial acadêmica não substitui a evidência. Cada texto busca se sustentar em documento e dado verificáveis.
 

@@ -1,44 +1,51 @@
 {{ define "main" }}
-{{- if eq .Section "posts" }}{{ partial "jsonld-artigo.html" . }}{{ end }}
+{{- $post := eq .Section "posts" }}
+{{- if $post }}{{ partial "jsonld-artigo.html" . }}{{ end }}
 {{- if eq .RelPermalink "/sobre/" }}{{ partial "jsonld-pessoa.html" . }}{{ end }}
 
 <article>
-  <header class="cabeca-pagina">
-    <div class="caixa estreita">
-      {{- if eq .Section "posts" }}
-      <div class="cartao-meta mb-14">
-        <time class="dado" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time>
-        {{- range .Params.categorias }}
-        <a class="etq etq-acento" href="{{ printf "/categorias/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+  <header class="abertura">
+    <div class="caixa">
+      <div class="par">
+        {{- if $post }}
+        <div class="meta">
+          <p class="dado"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02/01/2006" }}</time></p>
+          <p class="dado">{{ .ReadingTime }} min de leitura</p>
+          {{- range .Params.categorias }}
+          <a href="{{ printf "/categorias/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+          {{- end }}
+        </div>
         {{- end }}
-        <span class="dado">{{ .ReadingTime }} min de leitura</span>
+        <div class="principal">
+          <h1>{{ .Title }}</h1>
+          {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+        </div>
       </div>
-      {{- else }}
-      <p class="rot">{{ .Params.rotulo | default "Página" }}</p>
-      {{- end }}
-      <h1>{{ .Title }}</h1>
-      {{- with .Description }}<p class="lede">{{ . }}</p>{{ end }}
     </div>
   </header>
 
-  <div class="conteudo-pagina">
+  <div class="secao">
     <div class="caixa">
-      {{- if and .Params.toc .TableOfContents }}
-      <aside class="toc" aria-label="Índice da página">
-        <p class="rot mb-0">Nesta página</p>
-        {{ .TableOfContents }}
-      </aside>
-      {{- end }}
-      <div class="prosa">
-        {{ .Content }}
-      </div>
-      {{- with .Params.tags }}
-      <div class="perfis-barra mt-32" aria-label="Tags">
-        {{- range . }}
-        <a class="etq" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>
+      <div class="par">
+        {{- if and .Params.toc .TableOfContents }}
+        <nav class="toc" aria-labelledby="toc-titulo">
+          <h2 id="toc-titulo">Nesta página</h2>
+          {{ .TableOfContents | replaceRE `</?nav[^>]*>` "" | safeHTML }}
+        </nav>
         {{- end }}
+        <div class="principal">
+          <div class="prosa">
+            {{ .Content }}
+          </div>
+          {{- with .Params.tags }}
+          <nav class="tags" aria-label="Tags">
+            {{- range . }}
+            <a class="acao" href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . }}</a>
+            {{- end }}
+          </nav>
+          {{- end }}
+        </div>
       </div>
-      {{- end }}
     </div>
   </div>
 </article>

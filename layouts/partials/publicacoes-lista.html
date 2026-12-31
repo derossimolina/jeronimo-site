@@ -1,6 +1,7 @@
 {{- $artigos := hugo.Data.publicacoes -}}
-<ol class="lista-pub">
+<ol class="indice">
   {{- range $artigos }}
+  {{- $titulo := .titulo }}
   {{- $nomes := slice }}
   {{- range .autores }}
     {{- $p := split (trim . " ") " " }}
@@ -8,23 +9,23 @@
   {{- end }}
   {{- $resto := slice }}
   {{- with .local }}{{ $resto = $resto | append . }}{{ end }}
-  {{- with .volume }}{{ $resto = $resto | append (printf "v. %s" .) }}{{ end }}
-  {{- with .numero }}{{ $resto = $resto | append (printf "n. %s" .) }}{{ end }}
-  {{- with .paginas }}{{ $resto = $resto | append (printf "p. %s" .) }}{{ end }}
+  {{- with .volume }}{{ $resto = $resto | append (printf "v. %s" .) }}{{ end }}
+  {{- with .numero }}{{ $resto = $resto | append (printf "n. %s" .) }}{{ end }}
+  {{- with .paginas }}{{ $resto = $resto | append (printf "p. %s" .) }}{{ end }}
   {{- $resto = $resto | append (printf "%v" .ano) }}
-  <li class="pub-item">
-    <p class="dado">{{ .periodico_curto }} · {{ .ano }}{{ with .volume }} · v. {{ . }}{{ end }}{{ with .numero }} · n. {{ . }}{{ end }}</p>
+  <li>
+    <p class="dado">{{ .ano }} · {{ .periodico_curto }}{{ with .volume }} · v. {{ . }}{{ end }}{{ with .numero }} · n. {{ . }}{{ end }}</p>
     <h3>{{ .titulo }}</h3>
     <p class="peq">{{ delimit .autores "; " }}</p>
     {{- with .palavras_chave }}
-    <p class="cartao-meta">{{ range . }}<span class="etq">{{ . }}</span>{{ end }}</p>
+    <p class="peq">Palavras-chave: {{ delimit . "; " }}.</p>
     {{- end }}
-    <div class="pub-abnt">
-      <p class="rot">Como citar (ABNT)</p>
+    <div class="citacao">
+      <p class="rotulo">Como citar (ABNT)</p>
       <p>{{ delimit $nomes "; " }}. {{ .titulo }}. <strong>{{ .periodico }}</strong>, {{ delimit $resto ", " }}.{{ with .doi }} DOI: {{ . }}.{{ end }}</p>
     </div>
     <div class="pub-links">
-      {{- with .url }}<a class="btn btn-sec" href="{{ . }}" rel="noopener noreferrer">Ler artigo</a>{{ end }}
+      {{- with .url }}<a class="btn btn-sec" href="{{ . }}" rel="noopener noreferrer" aria-label="Ler artigo: {{ $titulo }}">Ler artigo</a>{{ end }}
       {{- with .doi }}<a class="dado" href="https://doi.org/{{ . }}" rel="noopener noreferrer">DOI: {{ . }}</a>{{ end }}
     </div>
   </li>

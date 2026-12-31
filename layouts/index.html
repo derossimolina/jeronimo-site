@@ -1,23 +1,10 @@
 {{ define "main" }}
 {{- $ac := hugo.Data.academico -}}
-<section class="abertura" id="inicio" aria-labelledby="titulo">
-  <div class="abertura-texto">
-    <h1 id="titulo">Risco político, comércio internacional e administração pública</h1>
-    <p class="lede">Sou Jerônimo de Rossi Molina. Pesquiso como organizações e governos antecipam o risco político e geoeconômico e transformam essa antecipação em decisão.</p>
-    <div class="acoes">
-      <a class="btn btn-prim" href="#artigos">Ver os artigos</a>
-      {{- range $ac.perfis }}
-      <a class="btn btn-sec" href="{{ .url }}" rel="me noopener noreferrer">{{ .nome }}</a>
-      {{- end }}
-    </div>
-  </div>
-  <canvas class="cena cena-globo" data-cena="globo" aria-hidden="true"></canvas>
-</section>
-
 <section class="secao" id="sobre" aria-labelledby="t-sobre">
   <h2 id="t-sobre">Sobre</h2>
   <div class="texto">
-    <p>Sou doutorando e mestre em Administração pela Universidade de Caxias do Sul, com graduação em Administração e habilitação em Comércio Exterior. No doutorado, estudo risco político e geopolítico e a relação das empresas com governos e instituições.</p>
+    <p>Sou <strong>Jerônimo de Rossi Molina</strong>, doutorando em Administração na Universidade de Caxias do Sul. Pesquiso como organizações e governos antecipam o risco político e geoeconômico e transformam essa antecipação em decisão.</p>
+    <p>Sou mestre em Administração pela mesma universidade, com graduação em Administração e habilitação em Comércio Exterior. No doutorado, estudo também a relação das empresas com governos e instituições.</p>
     <p>Trabalhei com exportação na indústria, com compras públicas em prefeitura e com inovação no governo do Estado. Essa passagem orienta a escolha dos problemas: quem exporta decide sob regras que outros governos podem mudar, e quem administra um órgão público decide sob orçamento, norma e prazo.</p>
   </div>
   <h3 class="sub">Áreas de pesquisa</h3>
@@ -53,12 +40,10 @@
   <ul class="indice">
     {{- range $ac.formacao }}
     <li>
+      <h3>{{ .titulo }}</h3>
+      <p>{{ .onde }}</p>
       <p class="dado">{{ .periodo }}</p>
-      <div>
-        <h3>{{ .titulo }}</h3>
-        <p>{{ .onde }}</p>
-        {{- with .nota }}<p class="peq">{{ . }}</p>{{ end }}
-      </div>
+      {{- with .nota }}<p class="peq">{{ . }}</p>{{ end }}
     </li>
     {{- end }}
   </ul>
@@ -77,5 +62,21 @@
     {{- range .itens }}<li><strong>{{ .o }}</strong>: {{ .q }}.</li>{{ end }}
   </ul>
   {{- end }}
+</section>
+
+<section class="secao" id="contato" aria-labelledby="t-contato">
+  <h2 id="t-contato">Contato</h2>
+  <p>Para bancas, seminários, coautorias e colaboração em pesquisa.</p>
+  <dl class="contatos">
+    <div>{{ partial "icones/local.svg" . }}<dt>Localização</dt><dd>Caxias do Sul, RS</dd></div>
+    <div>{{ partial "icones/email.svg" . }}<dt>E-mail</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
+    <div>{{ partial "icones/web.svg" . }}<dt>Redes</dt><dd>
+      <ul class="redes" aria-label="Redes sociais">
+        {{- range hugo.Data.redes }}
+        <li><a href="{{ .url }}" rel="me noopener noreferrer" aria-label="{{ .nome }} ({{ .handle }})" title="{{ .nome }}">{{ partial (printf "icones/%s.svg" .icone) . }}</a></li>
+        {{- end }}
+      </ul>
+    </dd></div>
+  </dl>
 </section>
 {{ end }}

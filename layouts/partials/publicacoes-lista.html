@@ -1,33 +1,33 @@
-{{- $artigos := hugo.Data.publicacoes -}}
-<ol class="artigos">
-  {{- range $artigos }}
+{{- /* Artigos agrupados por ano, do mais recente ao mais antigo. A citação ABNT é montada a partir dos campos. */ -}}
+{{- $todos := sort hugo.Data.publicacoes "ano" "desc" -}}
+{{- $anos := slice }}{{ range $todos }}{{ $anos = $anos | append .ano }}{{ end -}}
+{{- range uniq $anos }}
+<h3 class="sub">{{ . }}</h3>
+<ul class="artigos">
+  {{- range where $todos "ano" . }}
   {{- $titulo := .titulo }}
   {{- $nomes := slice }}
   {{- range .autores }}
     {{- $p := split (trim . " ") " " }}
     {{- $nomes = $nomes | append (printf "%s, %s" (upper (index $p (sub (len $p) 1))) (delimit (first (sub (len $p) 1) $p) " ")) }}
   {{- end }}
-  {{- $resto := slice }}
-  {{- with .local }}{{ $resto = $resto | append . }}{{ end }}
-  {{- with .volume }}{{ $resto = $resto | append (printf "v. %s" .) }}{{ end }}
-  {{- with .numero }}{{ $resto = $resto | append (printf "n. %s" .) }}{{ end }}
-  {{- with .paginas }}{{ $resto = $resto | append (printf "p. %s" .) }}{{ end }}
-  {{- $resto = $resto | append (printf "%v" .ano) }}
+  {{- $nums := slice }}
+  {{- with .volume }}{{ $nums = $nums | append (printf "v. %s" .) }}{{ end }}
+  {{- with .numero }}{{ $nums = $nums | append (printf "n. %s" .) }}{{ end }}
+  {{- with .paginas }}{{ $nums = $nums | append (printf "p. %s" .) }}{{ end }}
+  {{- $resto := slice }}{{ with .local }}{{ $resto = $resto | append . }}{{ end }}
+  {{- $resto = $resto | append $nums | append (printf "%v" .ano) }}
   <li>
-    <p class="dado">{{ .ano }} · {{ .periodico_curto }}{{ with .volume }} · v. {{ . }}{{ end }}{{ with .numero }} · n. {{ . }}{{ end }}</p>
-    <h3>{{ .titulo }}</h3>
-    <p class="peq">{{ delimit .autores "; " }}</p>
-    {{- with .palavras_chave }}
-    <p class="peq">Palavras-chave: {{ delimit . "; " }}.</p>
-    {{- end }}
-    <details class="citacao">
-      <summary>Como citar (ABNT)</summary>
-      <p>{{ delimit $nomes "; " }}. {{ .titulo }}. <strong>{{ .periodico }}</strong>, {{ delimit $resto ", " }}.{{ with .doi }} DOI: {{ . }}.{{ end }}</p>
-    </details>
+    <p>{{ delimit .autores "; " }}. <strong>{{ .titulo }}.</strong> {{ .periodico }}, {{ delimit $nums ", " }}.</p>
     <div class="pub-links">
-      {{- with .url }}<a class="btn btn-sec" href="{{ . }}" rel="noopener noreferrer" aria-label="Ler artigo: {{ $titulo }}">Ler artigo</a>{{ end }}
-      {{- with .doi }}<a class="dado" href="https://doi.org/{{ . }}" rel="noopener noreferrer">DOI: {{ . }}</a>{{ end }}
+      {{- with .url }}<a class="etiqueta" href="{{ . }}" rel="noopener noreferrer" aria-label="Ler artigo: {{ $titulo }}">Ler artigo</a>{{ end }}
+      {{- with .doi }}<a class="etiqueta" href="https://doi.org/{{ . }}" rel="noopener noreferrer" aria-label="DOI {{ . }}">DOI</a>{{ end }}
+      <details class="citacao">
+        <summary class="etiqueta">Como citar</summary>
+        <p>{{ delimit $nomes "; " }}. {{ .titulo }}. <strong>{{ .periodico }}</strong>, {{ delimit $resto ", " }}.{{ with .doi }} DOI: {{ . }}.{{ end }}</p>
+      </details>
     </div>
   </li>
   {{- end }}
-</ol>
+</ul>
+{{- end }}

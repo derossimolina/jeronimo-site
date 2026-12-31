@@ -41,7 +41,7 @@
   }
 
   // Marca no menu a seção que está no topo da tela.
-  var links = menu ? [].slice.call(menu.querySelectorAll('a')) : [];
+  var links = menu ? [].slice.call(menu.querySelectorAll('a[href^="#"]')) : [];
   if (links.length) {
     var secoes = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
     var marcar = function () {

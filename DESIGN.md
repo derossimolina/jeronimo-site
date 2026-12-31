@@ -11,9 +11,9 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 
 ## Sistema
 
-- **Página única**, com coluna de navegação fixa (18rem) e coluna de conteúdo; abaixo de 1000 px, a navegação vira cabeçalho com menu. Ordem: abertura, Sobre e áreas de pesquisa, Experiência, Formação, Artigos, Docência e pareceres, Contato.
+- **Página única**, com coluna de navegação fixa (19rem), sempre na base escura da marca, e coluna de conteúdo; abaixo de 1000 px, a navegação vira cabeçalho com menu. Ordem: Sobre e áreas de pesquisa, Experiência, Formação, Artigos, Docência e pareceres, Contato.
 - Tokens em `assets/css/site.css`, copiados do anexo 7.6. **Tema claro por padrão** (seção 2.1); o escuro vem do botão (`data-tema="escuro"`), salvo no navegador.
-- Contato sempre na base escura da marca. Um botão primário na página.
+- Sem botão primário na página: o menu e as etiquetas dos artigos levam às ações.
 - **Animações (`assets/js/cenas.js`):** uma cena por ideia, nas cores do tema. O globo e o mapa mostram rotas ilustrativas a partir de Caxias do Sul; o leque, cenários que se abrem do mesmo ponto; os prédios, o município. São decorativas (`aria-hidden`) e só desenham quando visíveis. Há botão de pausa; com movimento reduzido, ficam paradas; sem WebGL, não aparecem.
 - Logo: `layouts/partials/lockup.html` e `static/favicon.svg` vêm de `Marcas/` do design system; só o preenchimento herda o acento do tema.
 - Idioma: só português.
@@ -58,9 +58,10 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 31/12/2026 | Página única, sem subpáginas, textos nem RSS; sai o texto de 08/12/2026; os endereços antigos redirecionam | Pedido da pessoa responsável, com andre.panisson.com como referência de organização |
 | 31/12/2026 | Experiência, formação, docência e pareceres vindos dos currículos do Google Drive; entram Lattes e ORCID; saem premissas e método | Pedido da pessoa responsável; foco em credenciais acadêmicas e profissionais |
 | 31/12/2026 | **Exceção à seção 2.5** do design system: animações WebGL contínuas, com pausa e respeito ao movimento reduzido | Pedido da pessoa responsável |
-| 31/12/2026 | Sai do rodapé a nota de transparência sobre filiação partidária; o site deixa de mencioná-la | Pedido da pessoa responsável. O Guia de Marca ainda pede a declaração na página pública |
+| 31/12/2026 | Sai do rodapé a nota de transparência sobre filiação partidária; o site deixa de mencioná-la | Pedido da pessoa responsável. O Guia de Marca foi ajustado na v4.9.1 |
+| 31/12/2026 | Sai a abertura (título grande, texto e botões); a página começa em Sobre. A coluna passa a trazer cargo, instituição, temas, menu com ícones, Lattes e perfis em botões redondos, com o globo ao fundo. Rótulos de seção pequenos seguidos de um fio, artigos por ano e contato com ícones | Pedido da pessoa responsável: ficar mais parecido com andre.panisson.com. Cores, fontes e contraste continuam os do design system |
+| 31/12/2026 | Coluna escura também no tema claro; etiquetas de 32 px com área de toque de 44 px | A coluna escura é a marca da referência; a etiqueta pequena não compete com o título do artigo |
 
 ## Perguntas em aberto
 
-- O texto de abertura de 20 px entra no design system ou fica só aqui?
 - Outras produções (Libertarianismo no Poder, 2019; Virtual Sensemaking, 2020; preprint no Zenodo, 2026) ficaram fora dos cards; entram se você quiser.

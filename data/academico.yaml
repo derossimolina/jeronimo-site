@@ -1,10 +1,25 @@
 # Conteúdo da página única. Fonte: currículos do Google Drive (dez/2026), conferidos entre si.
 # Não publicar aqui telefone, e-mail pessoal nem documentos.
+# `icone` aponta para layouts/partials/icones/<icone>.svg. `menu: true` põe o perfil no fim do menu.
 perfis:
-  - nome: "Currículo Lattes"
-    url: "http://lattes.cnpq.br/2010263400694069"
-  - nome: "ORCID"
-    url: "https://orcid.org/0000-0001-6949-2347"
+  - {nome: "Currículo Lattes", icone: lattes, menu: true, url: "http://lattes.cnpq.br/2010263400694069"}
+  - {nome: "ORCID", icone: orcid, menu: false, url: "https://orcid.org/0000-0001-6949-2347"}
+  - {nome: "LinkedIn", icone: linkedin, menu: false, url: "https://www.linkedin.com/in/molinajeronimo"}
+
+menu:
+  - {id: sobre, nome: "Sobre", icone: sobre}
+  - {id: experiencia, nome: "Experiência", icone: experiencia}
+  - {id: formacao, nome: "Formação", icone: formacao}
+  - {id: artigos, nome: "Artigos", icone: artigos}
+  - {id: docencia, nome: "Docência e pareceres", icone: docencia}
+  - {id: contato, nome: "Contato", icone: email}
+
+temas:
+  - "Risco político"
+  - "Gestão municipal"
+  - "Comércio internacional"
+  - "Geopolítica"
+  - "Administração pública"
 
 areas:
   - nome: "Risco político"

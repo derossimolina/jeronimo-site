@@ -189,7 +189,7 @@
         if (e.isIntersecting && !c.pronto) { c.pronto = true; c.inicio = relogio; }
       });
       quadro();
-    }, { threshold: 0.15 });
+    }, { threshold: 0.01 });
     cenas.forEach(function (c) { olho.observe(c.tela); });
   } else cenas.forEach(function (c) { c.visivel = true; });
   cenas.forEach(function (c) { c.cores(); });

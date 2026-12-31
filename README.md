@@ -10,7 +10,7 @@ Página única **acadêmica** de **Jerônimo de Rossi Molina**: risco político,
 | `data/publicacoes.yaml` | Artigos em periódicos, com citação ABNT gerada na página |
 | `data/redes.yaml` | Redes sociais do contato |
 | `layouts/index.html` | Título, apresentação e ordem das seções |
-| `layouts/partials/contato.html` | Contato e redes sociais |
+| `layouts/partials/icones/` | Ícones Lucide (menu e contato) e Simple Icons (redes e ORCID) |
 | `assets/js/cenas.js` | Animações: globo, cenários, rotas e município |
 | `content/_index.md` | Endereços antigos que levam para a página |
 

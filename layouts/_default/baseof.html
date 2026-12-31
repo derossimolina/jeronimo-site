@@ -22,7 +22,6 @@
 {{- with .Params.imagem }}<meta property="og:image" content="{{ . }}">{{ end }}
 <meta name="twitter:card" content="{{ if .Params.imagem }}summary_large_image{{ else }}summary{{ end }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-{{- range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
 <link rel="preload" href="{{ "fonts/manrope-700.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/inter-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- $css := resources.Get "css/site.css" | resources.Minify | resources.Fingerprint }}
@@ -30,12 +29,25 @@
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{{- if .IsHome }}
+<div class="pagina">
 {{ partial "cabecalho.html" . }}
+<div class="coluna">
 <main id="conteudo" tabindex="-1">
 {{ block "main" . }}{{ end }}
 </main>
-{{ partial "rodape.html" . }}
+{{ partial "contato.html" . }}
+</div>
+</div>
+{{- else }}
+<main id="conteudo" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+{{- end }}
 {{- $ui := resources.Get "js/interface.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ $ui.RelPermalink }}" integrity="{{ $ui.Data.Integrity }}" defer></script>
+{{- if .IsHome }}
+{{- $cenas := slice (resources.Get "js/terra.js") (resources.Get "js/cenas.js") | resources.Concat "js/cenas.pacote.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $cenas.RelPermalink }}" integrity="{{ $cenas.Data.Integrity }}" defer></script>
+{{ partial "jsonld-pessoa.html" . }}
+{{- end }}
 </body>
 </html>

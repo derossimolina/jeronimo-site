@@ -1,31 +1,94 @@
-# Trajetória e áreas exibidas em /academico/ e na página inicial.
-formacao:
-  - titulo: "Doutorado em Administração"
-    resumo: "Doutorado em Administração (UCS), em andamento"
-    periodo: "Em andamento"
-    descricao: "Universidade de Caxias do Sul (UCS). Pesquisa sobre risco político, antecipação institucional e dependência tecnológica na administração pública."
-  - titulo: "Administração, com habilitação em Comércio Exterior"
-    resumo: "Administração, com habilitação em Comércio Exterior"
-    periodo: ""
-    descricao: ""
-
-experiencia: "Exportação industrial e gestão pública"
+# Conteúdo da página única. Fonte: currículos do Google Drive (dez/2026), conferidos entre si.
+# Não publicar aqui telefone, e-mail pessoal nem documentos.
+perfis:
+  - nome: "Currículo Lattes"
+    url: "http://lattes.cnpq.br/2010263400694069"
+  - nome: "ORCID"
+    url: "https://orcid.org/0000-0001-6949-2347"
 
 areas:
   - nome: "Risco político"
+    cena: cenarios
     descricao: "Como organizações e governos antecipam mudanças de regra, estimam sua probabilidade e decidem antes que elas virem custo."
   - nome: "Comércio internacional e geopolítica"
+    cena: rotas
     descricao: "Tarifas, sanções, acordos e disputas entre países, e seus efeitos sobre quem compra e vende no exterior."
   - nome: "Administração pública"
-    descricao: "Discurso gerencial, capacidade institucional e qualidade do gasto, com atenção à gestão local."
-    link: "/gestao-municipal/"
-    link_texto: "Ver estudos de gestão municipal"
+    cena: municipio
+    descricao: "Discurso gerencial, compras governamentais, governança digital e capacidade institucional, com atenção à gestão municipal."
 
-# Preencha com as URLs reais quando desejar exibi-los em /academico/. Itens sem URL ficam ocultos.
-perfis:
-  - nome: "Currículo Lattes"
-    url: ""
-  - nome: "ORCID"
-    url: ""
-  - nome: "Google Scholar"
-    url: ""
+experiencia:
+  - cargo: "Analista de risco político"
+    onde: "J. de Rossi Molina Ltda"
+    periodo: "2026 – atual"
+    itens:
+      - "Análise política, econômica e de políticas públicas a partir de dados e documentos oficiais (TSE, IBGE e Banco Central)."
+      - "Projeto Eleições e Renda: cruza o resultado agregado de cerca de 91,9 mil locais de votação (TSE, 2022 e 2026) com indicadores do Censo 2022."
+  - cargo: "Pesquisador, bolsista CAPES"
+    onde: "Programa de Pós-Graduação em Administração, UCS"
+    periodo: "2026 – atual e 2020 – 2022"
+    itens:
+      - "Pesquisa em administração pública, governança digital, compras governamentais e análise crítica de políticas públicas."
+  - cargo: "Gestor de Inovação e Tecnologia"
+    onde: "Governo do Estado do Rio Grande do Sul (SICT, programa InovaRS)"
+    periodo: "2025 – 2026 e 2021 – 2022"
+    itens:
+      - "Articulação entre governo estadual, prefeituras, universidades e empresas na Serra Gaúcha, na Região Metropolitana e no Litoral Norte."
+      - "Projetos de cidades inteligentes, governança digital e inovação na gestão pública."
+  - cargo: "Agente Local de Inovação"
+    onde: "Sebrae RS"
+    periodo: "2023 – 2025"
+    itens:
+      - "Projetos de inovação e indicadores em micro e pequenas empresas, com leitura do efeito de políticas públicas sobre o negócio."
+  - cargo: "Agente administrativo, Departamento de Compras"
+    onde: "Prefeitura Municipal de Flores da Cunha"
+    periodo: "2015 – 2016"
+    itens:
+      - "Processos licitatórios, pregões eletrônicos, contratos públicos e cadastro de fornecedores."
+  - cargo: "Analista de vendas e exportação"
+    onde: "Randoncorp"
+    periodo: "2006 – 2008"
+    itens:
+      - "Vendas, logística de exportação e negociação em inglês e espanhol com mercados da América Latina, da África e da Europa."
+
+formacao:
+  - titulo: "Doutorado em Administração"
+    onde: "Universidade de Caxias do Sul (UCS)"
+    periodo: "2026 – em andamento"
+    nota: "Risco político e geopolítico e estratégias de não mercado, isto é, a relação das empresas com governos e instituições. Bolsista CAPES."
+  - titulo: "Mestrado em Administração"
+    onde: "Universidade de Caxias do Sul (UCS)"
+    periodo: "2020 – 2022"
+    nota: "Dissertação: Crítica ao gerencialismo na legitimação da estratégia na administração pública."
+  - titulo: "MBA em Gestão e Políticas Públicas Municipais"
+    onde: "UNIASSELVI"
+    periodo: "2017 – 2019"
+  - titulo: "Especialização em Docência no Ensino Superior"
+    onde: "UNIASSELVI"
+    periodo: "2017 – 2018"
+  - titulo: "MBA em Marketing e Vendas"
+    onde: "Anhanguera-Uniderp"
+    periodo: "2015 – 2017"
+  - titulo: "Graduação em Administração, com habilitação em Comércio Exterior"
+    onde: "Universidade de Caxias do Sul (UCS)"
+    periodo: "2002 – 2009"
+  - titulo: "Graduação em Relações Internacionais"
+    onde: "Uninter"
+    periodo: "Em andamento"
+
+docencia:
+  - grupo: "Ensino"
+    itens:
+      - {o: "Pesquisa em Mercados Globais", q: "estágio de docência na graduação da UCS, 60 horas"}
+      - {o: "Inteligência Artificial Aplicada aos Negócios e à Vida", q: "curso de extensão da UCS, coordenação e docência, 2026"}
+      - {o: "Professor de Administração", q: "QI Escolas e Faculdades, 2015 – 2019, com disciplinas como Logística Internacional e Economia"}
+      - {o: "Orientador de pós-graduação e tutor de graduação", q: "UNIASSELVI, 2018 – 2020"}
+  - grupo: "Pareceres"
+    itens:
+      - {o: "Revista Agenda Política", q: "PPGPol, UFSCar, 2026"}
+      - {o: "Projetos de pesquisa", q: "Instituto Federal de Alagoas (IFAL), 2024"}
+      - {o: "Projetos de inovação", q: "Secretaria de Inovação, Ciência e Tecnologia do RS (SICT)"}
+  - grupo: "Idiomas"
+    itens:
+      - {o: "Inglês", q: "fluente"}
+      - {o: "Espanhol", q: "avançado"}

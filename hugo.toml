@@ -5,9 +5,8 @@ defaultContentLanguage = "pt"
 copyright = "© 2026 Jerônimo de Rossi Molina"
 enableRobotsTXT = true
 timeZone = "America/Sao_Paulo"
-
-[pagination]
-  pagerSize = 12
+# Página única: só a home e a 404.
+disableKinds = ["taxonomy", "term", "section", "RSS"]
 
 [params]
   author = "Jerônimo de Rossi Molina"
@@ -15,25 +14,8 @@ timeZone = "America/Sao_Paulo"
   description = "Pesquisa em risco político, comércio internacional e administração pública, por Jerônimo de Rossi Molina."
   tagline = "Risco político, comércio internacional e administração pública."
 
-[taxonomies]
-  categoria = "categorias"
-  tag = "tags"
-
 [markup.goldmark.renderer]
   unsafe = false
-
-[markup.tableOfContents]
-  startLevel = 2
-  endLevel = 3
-
-[permalinks.page]
-  posts = "/posts/:slug/"
-
-[outputs]
-  home = ["HTML", "RSS"]
-  section = ["HTML", "RSS"]
-  taxonomy = ["HTML", "RSS"]
-  term = ["HTML", "RSS"]
 
 [sitemap]
   changefreq = "weekly"

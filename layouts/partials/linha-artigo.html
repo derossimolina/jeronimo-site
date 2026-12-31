@@ -1,6 +1,0 @@
-{{- /* Linha do índice de artigos em periódico. Recebe um item de data/publicacoes.yaml. */ -}}
-<li>
-  <p class="dado">{{ .ano }} · {{ .periodico_curto }}</p>
-  <h3><a class="elo" href="{{ .url }}" rel="noopener noreferrer">{{ .titulo }}</a></h3>
-  <p class="peq">{{ delimit .autores "; " }}</p>
-</li>

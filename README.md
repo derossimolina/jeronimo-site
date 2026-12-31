@@ -1,37 +1,22 @@
 # Site jeronimo.caxias.br
 
-Site **acadêmico**, sobre risco político, comércio internacional e administração pública, de **Jerônimo de Rossi Molina**, construído em Hugo com o design system `derossimolina/design-system` (v4.8.0; tema claro por padrão, tema escuro opcional, fontes locais Manrope, Inter e JetBrains Mono, sem WebGL/Three.js, sem iframes e sem scripts de terceiros).
+Página única **acadêmica** de **Jerônimo de Rossi Molina**: risco político, comércio internacional e administração pública. Feita em Hugo com o design system `derossimolina/design-system` (v4.9.0): tema claro por padrão, escuro por botão, fontes locais, animações em WebGL puro, sem biblioteca, iframe ou script de terceiros.
 
-## Estrutura do site
+## Onde editar
 
-| Rota | O que reúne |
+| Arquivo | O que controla |
 | --- | --- |
-| `/` | Apresentação, áreas de pesquisa, artigos em periódicos e textos recentes |
-| `/posts/` | Blog Hugo nativo em Markdown, com categorias (`Risco Político`, `Comércio Internacional`, `Administração Pública`, `Gestão Municipal`, etc.), tags e feed RSS |
-| `/academico/` | Doutorado em Administração (UCS), áreas de pesquisa e artigos publicados (`data/publicacoes.yaml`) com citação ABNT e DOI |
-| `/gestao-municipal/` | Estudos de administração pública local, com Caxias do Sul como caso (fora do menu; `/caxias/` redireciona) |
-| `/sobre/` | Biografia, áreas, premissas, método e nota de transparência |
+| `data/academico.yaml` | Áreas de pesquisa, experiência, formação, docência, pareceres, idiomas e links do Lattes e do ORCID |
+| `data/publicacoes.yaml` | Artigos em periódicos, com citação ABNT gerada na página |
+| `data/redes.yaml` | Redes sociais do contato |
+| `layouts/index.html` | Título, apresentação e ordem das seções |
+| `layouts/partials/contato.html` | Contato e nota de transparência |
+| `assets/js/cenas.js` | Animações: globo, cenários, rotas e município |
+| `content/_index.md` | Endereços antigos que levam para a página |
 
-Os links das redes sociais (LinkedIn, YouTube, Instagram, X e TikTok) e do feed RSS ficam no rodapé de todas as páginas, configurados em `data/redes.yaml`.
+Para testar: `hugo server`. O envio para `main` publica o site pelo GitHub Actions.
 
-## Como publicar um post novo
-
-1. Crie o arquivo do post:
-   ```bash
-   hugo new content posts/2026-12-10-titulo-do-post.md
-   ```
-2. Abra o arquivo em `content/posts/`, escreva o texto em Markdown, ajuste `title`, `description`, `categorias` e `tags`, e mude `draft: true` para `draft: false`.
-3. Teste localmente (opcional):
-   ```bash
-   hugo server -D
-   ```
-4. Envie para o GitHub:
-   ```bash
-   git add content/posts/
-   git commit -m "Novo post: título do post"
-   git push
-   ```
-   O GitHub Actions gera e publica o site automaticamente em cerca de 1 minuto.
+`ferramentas/importar_analises.py` é de uma fase anterior: a página única não exibe as análises que ele importa.
 
 ## Segurança
 

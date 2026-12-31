@@ -1,71 +1,81 @@
 {{ define "main" }}
-{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
 {{- $ac := hugo.Data.academico -}}
-
-<section class="abertura abertura-home" aria-labelledby="hero-titulo">
-  <div class="caixa">
-    <h1 id="hero-titulo">Risco político, comércio internacional e administração pública</h1>
-    <div class="par">
-      <div class="principal">
-        <p class="lede">Sou Jerônimo de Rossi Molina, doutorando em Administração na Universidade de Caxias do Sul. Pesquiso como organizações e governos antecipam o risco político e geoeconômico e transformam essa antecipação em decisão.</p>
-        <div class="acoes">
-          <a class="btn btn-prim" href="{{ "/academico/" | relURL }}">Ver a pesquisa</a>
-          <a class="btn btn-sec" href="{{ "/posts/" | relURL }}">Ler os textos</a>
-        </div>
-      </div>
-      <dl class="ficha">
-        <dt>Formação</dt>
-        {{- range $ac.formacao }}
-        <dd>{{ .resumo }}</dd>
-        {{- end }}
-        <dt>Experiência</dt>
-        <dd>{{ $ac.experiencia }}</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="areas-titulo">
-  <div class="caixa">
-    <div class="par">
-      <div class="nota"><h2 id="areas-titulo">Áreas de pesquisa</h2></div>
-      {{ partial "areas.html" $ac.areas }}
-    </div>
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="academico-titulo">
-  <div class="caixa">
-    <div class="par">
-      <div class="nota">
-        <h2 id="academico-titulo">Artigos em periódicos</h2>
-        <p>Revisados por pares, com acesso ao texto completo.</p>
-        <a class="acao" href="{{ "/academico/" | relURL }}">Ver artigos e como citar</a>
-      </div>
-      <ul class="indice principal">
-        {{- range first 3 hugo.Data.publicacoes }}{{ partial "linha-artigo.html" . }}
-        {{- end }}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="posts-titulo">
-  <div class="caixa">
-    <div class="par">
-      <div class="nota">
-        <h2 id="posts-titulo">Textos recentes</h2>
-        <p>Notas de pesquisa e análises, com fonte e data.</p>
-        <a class="acao" href="{{ "/posts/" | relURL }}">Ver todos os textos</a>
-      </div>
-      {{- with first 4 $posts }}
-      <ul class="indice principal">
-        {{- range . }}{{ partial "linha-post.html" (dict "p" . "nivel" "h3") }}{{ end }}
-      </ul>
-      {{- else }}
-      <p class="vazio principal">Nenhum texto publicado ainda. <a href="{{ "/academico/" | relURL }}">Ver os artigos acadêmicos</a>.</p>
+<section class="abertura" id="inicio" aria-labelledby="titulo">
+  <div class="abertura-texto">
+    <h1 id="titulo">Risco político, comércio internacional e administração pública</h1>
+    <p class="lede">Sou Jerônimo de Rossi Molina. Pesquiso como organizações e governos antecipam o risco político e geoeconômico e transformam essa antecipação em decisão.</p>
+    <div class="acoes">
+      <a class="btn btn-prim" href="#artigos">Ver os artigos</a>
+      {{- range $ac.perfis }}
+      <a class="btn btn-sec" href="{{ .url }}" rel="me noopener noreferrer">{{ .nome }}</a>
       {{- end }}
     </div>
   </div>
+  <canvas class="cena cena-globo" data-cena="globo" aria-hidden="true"></canvas>
+</section>
+
+<section class="secao" id="sobre" aria-labelledby="t-sobre">
+  <h2 id="t-sobre">Sobre</h2>
+  <div class="texto">
+    <p>Sou doutorando e mestre em Administração pela Universidade de Caxias do Sul, com graduação em Administração e habilitação em Comércio Exterior. No doutorado, estudo risco político e geopolítico e a relação das empresas com governos e instituições.</p>
+    <p>Trabalhei com exportação na indústria, com compras públicas em prefeitura e com inovação no governo do Estado. Essa passagem orienta a escolha dos problemas: quem exporta decide sob regras que outros governos podem mudar, e quem administra um órgão público decide sob orçamento, norma e prazo.</p>
+  </div>
+  <h3 class="sub">Áreas de pesquisa</h3>
+  <ul class="areas">
+    {{- range $ac.areas }}
+    <li>
+      <div>
+        <h4>{{ .nome }}</h4>
+        <p>{{ .descricao }}</p>
+      </div>
+      <canvas class="cena" data-cena="{{ .cena }}" aria-hidden="true"></canvas>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="secao" id="experiencia" aria-labelledby="t-experiencia">
+  <h2 id="t-experiencia">Experiência</h2>
+  <ol class="linha-tempo">
+    {{- range $ac.experiencia }}
+    <li>
+      <h3>{{ .cargo }}</h3>
+      <p class="onde">{{ .onde }}</p>
+      <p class="dado">{{ .periodo }}</p>
+      <ul>{{ range .itens }}<li>{{ . }}</li>{{ end }}</ul>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+
+<section class="secao" id="formacao" aria-labelledby="t-formacao">
+  <h2 id="t-formacao">Formação</h2>
+  <ul class="indice">
+    {{- range $ac.formacao }}
+    <li>
+      <p class="dado">{{ .periodo }}</p>
+      <div>
+        <h3>{{ .titulo }}</h3>
+        <p>{{ .onde }}</p>
+        {{- with .nota }}<p class="peq">{{ . }}</p>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<section class="secao" id="artigos" aria-labelledby="t-artigos">
+  <h2 id="t-artigos">Artigos em periódicos</h2>
+  {{ partial "publicacoes-lista.html" . }}
+</section>
+
+<section class="secao" id="docencia" aria-labelledby="t-docencia">
+  <h2 id="t-docencia">Docência e pareceres</h2>
+  {{- range $ac.docencia }}
+  <h3 class="sub">{{ .grupo }}</h3>
+  <ul class="fichas">
+    {{- range .itens }}<li><strong>{{ .o }}</strong>: {{ .q }}.</li>{{ end }}
+  </ul>
+  {{- end }}
 </section>
 {{ end }}

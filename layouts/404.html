@@ -1,17 +1,8 @@
 {{ define "main" }}
-<section class="abertura">
-  <div class="caixa">
-    <div class="par">
-      <div class="meta"><p class="dado">Erro 404</p></div>
-      <div class="principal">
-        <h1>Esta página não existe</h1>
-        <p class="lede">O endereço pode ter mudado na reorganização do site.</p>
-        <div class="acoes">
-          <a class="btn btn-prim" href="{{ "/" | relURL }}">Ir para a página inicial</a>
-          <a class="btn btn-sec" href="{{ "/posts/" | relURL }}">Ver todos os textos</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="erro">
+  <p class="dado">Erro 404</p>
+  <h1>Esta página não existe</h1>
+  <p class="lede">O site agora tem uma página só.</p>
+  <div class="acoes"><a class="btn btn-prim" href="{{ "/" | relURL }}">Ir para o site</a></div>
 </section>
 {{ end }}

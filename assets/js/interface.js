@@ -1,4 +1,4 @@
-// Alternador de tema e menu mobile acessível.
+// Alternador de tema, menu no celular e seção atual no menu.
 (function () {
   var raiz = document.documentElement;
 
@@ -38,5 +38,22 @@
     document.addEventListener('keydown', function (e) {
       if (aberto && e.key === 'Escape') { e.preventDefault(); definirMenu(false, true); }
     });
+  }
+
+  // Marca no menu a seção que está no topo da tela.
+  var links = menu ? [].slice.call(menu.querySelectorAll('a')) : [];
+  if (links.length) {
+    var secoes = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+    var marcar = function () {
+      var atual = -1;
+      secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= innerHeight * 0.35) atual = i; });
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) atual = links.length - 1;
+      links.forEach(function (a, i) {
+        if (i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    addEventListener('scroll', marcar, { passive: true });
+    addEventListener('resize', marcar);
+    marcar();
   }
 })();

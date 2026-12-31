@@ -58,6 +58,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 31/12/2026 | Página única, sem subpáginas, textos nem RSS; sai o texto de 08/12/2026; os endereços antigos redirecionam | Pedido da pessoa responsável, com andre.panisson.com como referência de organização |
 | 31/12/2026 | Experiência, formação, docência e pareceres vindos dos currículos do Google Drive; entram Lattes e ORCID; saem premissas e método | Pedido da pessoa responsável; foco em credenciais acadêmicas e profissionais |
 | 31/12/2026 | **Exceção à seção 2.5** do design system: animações WebGL contínuas, com pausa e respeito ao movimento reduzido | Pedido da pessoa responsável |
+| 31/12/2026 | Sai do rodapé a nota de transparência sobre filiação partidária; o site deixa de mencioná-la | Pedido da pessoa responsável. O Guia de Marca ainda pede a declaração na página pública |
 
 ## Perguntas em aberto
 

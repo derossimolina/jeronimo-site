@@ -4,27 +4,32 @@
 
 <section class="abertura abertura-home" aria-labelledby="hero-titulo">
   <div class="caixa">
-    <h1 id="hero-titulo">Pesquisa em administração pública e debate sobre Caxias do Sul</h1>
+    <h1 id="hero-titulo">Risco político, comércio internacional e administração pública</h1>
     <div class="par">
       <div class="principal">
-        <p class="lede">Sou Jerônimo de Rossi Molina, doutorando em Administração na Universidade de Caxias do Sul. Estudo gestão pública municipal, geopolítica crítica e risco político, e aplico o mesmo método documental ao debate sobre a cidade.</p>
+        <p class="lede">Sou Jerônimo de Rossi Molina, doutorando em Administração na Universidade de Caxias do Sul. Pesquiso como organizações e governos antecipam o risco político e geoeconômico e transformam essa antecipação em decisão.</p>
         <div class="acoes">
-          <a class="btn btn-prim" href="{{ "/academico/" | relURL }}">Ver produção acadêmica</a>
+          <a class="btn btn-prim" href="{{ "/academico/" | relURL }}">Ver a pesquisa</a>
           <a class="btn btn-sec" href="{{ "/posts/" | relURL }}">Ler os textos</a>
         </div>
       </div>
       <dl class="ficha">
-        {{- range $ac.formacao }}
         <dt>Formação</dt>
-        <dd>{{ .titulo }}, {{ lower .periodo }}</dd>
-        <dt>Instituição</dt>
-        <dd>{{ .instituicao }}</dd>
+        {{- range $ac.formacao }}
+        <dd>{{ .resumo }}</dd>
         {{- end }}
-        <dt>Linhas de pesquisa</dt>
-        {{- range $ac.linhas_pesquisa }}
-        <dd>{{ .nome }}</dd>
-        {{- end }}
+        <dt>Experiência</dt>
+        <dd>{{ $ac.experiencia }}</dd>
       </dl>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="areas-titulo">
+  <div class="caixa">
+    <div class="par">
+      <div class="nota"><h2 id="areas-titulo">Áreas de pesquisa</h2></div>
+      {{ partial "areas.html" $ac.areas }}
     </div>
   </div>
 </section>
@@ -38,12 +43,7 @@
         <a class="acao" href="{{ "/academico/" | relURL }}">Ver artigos e como citar</a>
       </div>
       <ul class="indice principal">
-        {{- range first 3 hugo.Data.publicacoes }}
-        <li>
-          <p class="dado">{{ .ano }} · {{ .periodico_curto }}</p>
-          <h3><a class="elo" href="{{ .url }}" rel="noopener noreferrer">{{ .titulo }}</a></h3>
-          <p class="peq">{{ delimit .autores "; " }}</p>
-        </li>
+        {{- range first 3 hugo.Data.publicacoes }}{{ partial "linha-artigo.html" . }}
         {{- end }}
       </ul>
     </div>
@@ -55,7 +55,7 @@
     <div class="par">
       <div class="nota">
         <h2 id="posts-titulo">Textos recentes</h2>
-        <p>Notas de pesquisa e análises sobre gestão pública e instituições.</p>
+        <p>Notas de pesquisa e análises, com fonte e data.</p>
         <a class="acao" href="{{ "/posts/" | relURL }}">Ver todos os textos</a>
       </div>
       {{- with first 4 $posts }}
@@ -65,20 +65,6 @@
       {{- else }}
       <p class="vazio principal">Nenhum texto publicado ainda. <a href="{{ "/academico/" | relURL }}">Ver os artigos acadêmicos</a>.</p>
       {{- end }}
-    </div>
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="caxias-titulo">
-  <div class="caixa">
-    <div class="par">
-      <div class="nota">
-        <h2 id="caxias-titulo">Política Caxiense</h2>
-      </div>
-      <div class="principal">
-        <p class="lede">Análises sobre a Câmara, o orçamento municipal e a gestão pública de Caxias do Sul. Sugestões de pauta e documentos são bem-vindos.</p>
-        <a class="acao" href="{{ "/caxias/" | relURL }}">Acompanhar o debate e sugerir pauta</a>
-      </div>
     </div>
   </div>
 </section>

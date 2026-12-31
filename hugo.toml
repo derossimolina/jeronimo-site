@@ -12,8 +12,8 @@ timeZone = "America/Sao_Paulo"
 [params]
   author = "Jerônimo de Rossi Molina"
   email = "contato@jeronimo.caxias.br"
-  description = "Pesquisa em Administração Pública, análise institucional e debate sobre a política de Caxias do Sul por Jerônimo de Rossi Molina."
-  tagline = "Pesquisa pública e debate sobre Caxias do Sul."
+  description = "Pesquisa em risco político, comércio internacional e administração pública, por Jerônimo de Rossi Molina."
+  tagline = "Risco político, comércio internacional e administração pública."
 
 [taxonomies]
   categoria = "categorias"

@@ -4,9 +4,8 @@
     <nav class="menu" id="menu-principal" aria-label="Navegação principal">
       {{- $atual := . }}
       {{- $itens := slice
+        (dict "t" "Pesquisa" "u" "/academico/" "s" "gestao-municipal")
         (dict "t" "Textos" "u" "/posts/" "s" "posts")
-        (dict "t" "Acadêmico" "u" "/academico/" "s" "academico")
-        (dict "t" "Caxias do Sul" "u" "/caxias/" "s" "caxias")
         (dict "t" "Sobre" "u" "/sobre/" "s" "sobre")
       }}
       {{- range $itens }}

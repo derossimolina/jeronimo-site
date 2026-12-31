@@ -25,9 +25,9 @@
       <ul class="indice principal">
         {{- range $ac.formacao }}
         <li>
-          <p class="dado">{{ .periodo }}</p>
+          {{- with .periodo }}<p class="dado">{{ . }}</p>{{ end }}
           <h3>{{ .titulo }}</h3>
-          <p>{{ .instituicao }}. {{ .descricao }}</p>
+          {{- with .descricao }}<p>{{ . }}</p>{{ end }}
         </li>
         {{- end }}
       </ul>
@@ -38,15 +38,8 @@
 <section class="secao" aria-labelledby="linhas-titulo">
   <div class="caixa">
     <div class="par">
-      <div class="nota"><h2 id="linhas-titulo">Linhas de pesquisa</h2></div>
-      <ul class="indice principal">
-        {{- range $ac.linhas_pesquisa }}
-        <li>
-          <h3>{{ .nome }}</h3>
-          <p>{{ .descricao }}</p>
-        </li>
-        {{- end }}
-      </ul>
+      <div class="nota"><h2 id="linhas-titulo">Áreas de pesquisa</h2></div>
+      {{ partial "areas.html" $ac.areas }}
     </div>
   </div>
 </section>

@@ -4,7 +4,7 @@ date: {{ .Date }}
 draft: true
 description: ""
 categorias:
-  - "Política Caxiense"
+  - "Risco Político" # ou "Comércio Internacional", "Administração Pública", "Gestão Municipal"
 tags: []
 ---
 

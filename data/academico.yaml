@@ -1,17 +1,25 @@
-# Dados da trajetória acadêmica exibidos em /academico/ e na página inicial.
+# Trajetória e áreas exibidas em /academico/ e na página inicial.
 formacao:
   - titulo: "Doutorado em Administração"
-    instituicao: "Universidade de Caxias do Sul (UCS)"
+    resumo: "Doutorado em Administração (UCS), em andamento"
     periodo: "Em andamento"
-    descricao: "Pesquisa sobre risco político, antecipação institucional e dependência tecnológica na administração pública."
+    descricao: "Universidade de Caxias do Sul (UCS). Pesquisa sobre risco político, antecipação institucional e dependência tecnológica na administração pública."
+  - titulo: "Administração, com habilitação em Comércio Exterior"
+    resumo: "Administração, com habilitação em Comércio Exterior"
+    periodo: ""
+    descricao: ""
 
-linhas_pesquisa:
-  - nome: "Administração Pública Municipal"
-    descricao: "Discurso gerencial, racionalidade administrativa, qualidade do gasto público e capacidade institucional nos municípios."
-  - nome: "Geopolítica Crítica e Democracia"
-    descricao: "Democracia radical e plural, agonismo e métodos analíticos aplicados à geopolítica e às instituições."
-  - nome: "Risco Político e Antecipação"
-    descricao: "Leitura documental de decisões públicas, cenários regulatórios e efeitos práticos sobre a sociedade e a economia local."
+experiencia: "Exportação industrial e gestão pública"
+
+areas:
+  - nome: "Risco político"
+    descricao: "Como organizações e governos antecipam mudanças de regra, estimam sua probabilidade e decidem antes que elas virem custo."
+  - nome: "Comércio internacional e geopolítica"
+    descricao: "Tarifas, sanções, acordos e disputas entre países, e seus efeitos sobre quem compra e vende no exterior."
+  - nome: "Administração pública"
+    descricao: "Discurso gerencial, capacidade institucional e qualidade do gasto, com atenção à gestão local."
+    link: "/gestao-municipal/"
+    link_texto: "Ver estudos de gestão municipal"
 
 # Preencha com as URLs reais quando desejar exibi-los em /academico/. Itens sem URL ficam ocultos.
 perfis:

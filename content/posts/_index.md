@@ -1,6 +1,6 @@
 ---
 title: Textos
-description: "Notas de pesquisa e análises sobre administração pública, política caxiense e instituições."
+description: "Notas de pesquisa e análises sobre risco político, comércio internacional e administração pública."
 aliases:
   - /newsletter/
   - /analises/

@@ -1,16 +1,16 @@
 # Site jeronimo.caxias.br
 
-Site pessoal **acadêmico e político** de **Jerônimo de Rossi Molina**, construído em Hugo com o design system `derossimolina/design-system` (v4.8.0; tema claro por padrão, tema escuro opcional, fontes locais Manrope, Inter e JetBrains Mono, sem WebGL/Three.js, sem iframes e sem scripts de terceiros).
+Site **acadêmico**, sobre risco político, comércio internacional e administração pública, de **Jerônimo de Rossi Molina**, construído em Hugo com o design system `derossimolina/design-system` (v4.8.0; tema claro por padrão, tema escuro opcional, fontes locais Manrope, Inter e JetBrains Mono, sem WebGL/Three.js, sem iframes e sem scripts de terceiros).
 
 ## Estrutura do site
 
 | Rota | O que reúne |
 | --- | --- |
-| `/` | Apresentação, produção acadêmica, textos recentes e convite para o debate em Caxias do Sul |
-| `/posts/` | Blog Hugo nativo em Markdown, com categorias (`Política Caxiense`, `Academia`, `Gestão Pública`, etc.), tags e feed RSS |
-| `/academico/` | Doutorado em Administração (UCS), linhas de pesquisa e artigos publicados (`data/publicacoes.yaml`) com citação ABNT e DOI |
-| `/caxias/` | Hub de engajamento na política caxiense e textos filtrados sobre Caxias do Sul |
-| `/sobre/` | Biografia, método documental, premissas de análise e declaração de filiação partidária |
+| `/` | Apresentação, áreas de pesquisa, artigos em periódicos e textos recentes |
+| `/posts/` | Blog Hugo nativo em Markdown, com categorias (`Risco Político`, `Comércio Internacional`, `Administração Pública`, `Gestão Municipal`, etc.), tags e feed RSS |
+| `/academico/` | Doutorado em Administração (UCS), áreas de pesquisa e artigos publicados (`data/publicacoes.yaml`) com citação ABNT e DOI |
+| `/gestao-municipal/` | Estudos de administração pública local, com Caxias do Sul como caso (fora do menu; `/caxias/` redireciona) |
+| `/sobre/` | Biografia, áreas, premissas, método e nota de transparência |
 
 Os links das redes sociais (LinkedIn, YouTube, Instagram, X e TikTok) e do feed RSS ficam no rodapé de todas as páginas, configurados em `data/redes.yaml`.
 

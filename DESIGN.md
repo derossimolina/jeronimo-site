@@ -4,7 +4,8 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 
 ## Produto
 
-- **O que é:** o site acadêmico e político da marca jeronimo molina. Reúne artigos em periódicos, textos próprios e o debate sobre Caxias do Sul.
+- **O que é:** o site acadêmico da marca jeronimo molina, sobre risco político, comércio internacional e administração pública. A gestão municipal entra como objeto de estudo.
+- **O que não é:** página de candidatura. Sem convite à participação, sugestão de pauta, promessa ou lista de princípios em forma de plataforma.
 - **Para quem:** quem chega pela primeira vez e precisa entender em segundos quem assina e o que é publicado; quem volta para ver o que saiu de novo.
 - **Próxima ação da home:** ver a produção acadêmica.
 
@@ -53,6 +54,8 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 30/12/2026 | Rodapé com os perfis pessoais LinkedIn, YouTube, Instagram, X e TikTok, mais o RSS; sai o Facebook. Vale só para o site: o design system (5.4) não lista LinkedIn e YouTube como canais da marca | Pedido da pessoa responsável |
 | 30/12/2026 | "Posts" vira "Textos" também na página Sobre e no post de 08/12/2026; a lista de redes citada no post e em Caxias do Sul acompanha o rodapé | Pedido da pessoa responsável |
 | 30/12/2026 | O tema claro como padrão do site deixa de ser exceção e entra no design system (v4.9.0) | Pedido da pessoa responsável |
+| 31/12/2026 | Site reposicionado de "acadêmico e político" para acadêmico: risco político, comércio internacional e administração pública; menu Pesquisa, Textos e Sobre; `/caxias/` vira `/gestao-municipal/`, fora do menu | A pessoa responsável avaliou que o site parecia o de um candidato |
+| 31/12/2026 | Sobre com formação e experiência; filiação partidária em nota curta de transparência no fim; consultoria não aparece | Escolhas da pessoa responsável; o Guia de Marca pede que a filiação seja declarada nesta página |
 
 ## Perguntas em aberto
 

@@ -168,7 +168,7 @@
   }
   function estado() {
     raiz.classList.toggle('pausado', pausado);
-    if (botao) { botao.hidden = reduz.matches; botao.setAttribute('aria-label', pausado ? 'Retomar animações' : 'Pausar animações'); }
+    if (botao) { botao.hidden = reduz.matches; botao.setAttribute('aria-label', pausado ? botao.dataset.retomar : botao.dataset.parar); }
     quadro();
   }
   if (botao) botao.addEventListener('click', function () {

@@ -1,20 +1,26 @@
 # Site jeronimo.caxias.br
 
-Página única **acadêmica** de **Jerônimo de Rossi Molina**: risco político, comércio internacional e administração pública. Feita em Hugo com o design system `derossimolina/design-system` (v4.9.0): tema claro por padrão, escuro por botão, fontes locais, animações em WebGL puro, sem biblioteca, iframe ou script de terceiros.
+Página única **acadêmica**, em cinco idiomas, de **Jerônimo de Rossi Molina**: risco político, comércio internacional e administração pública. Feita em Hugo com o design system `derossimolina/design-system` (v4.9.0): tema claro por padrão, escuro por botão, fontes locais, animações em WebGL puro, sem biblioteca, iframe ou script de terceiros.
 
 ## Onde editar
 
 | Arquivo | O que controla |
 | --- | --- |
-| `data/academico.yaml` | Áreas de pesquisa, experiência, formação, docência, pareceres, idiomas e links do Lattes e do ORCID |
-| `data/publicacoes.yaml` | Artigos em periódicos, com citação ABNT gerada na página |
+| `data/textos/<idioma>.yaml` | Todos os textos da página: `en` (padrão), `pt`, `es`, `fr` e `zh`. Ao mudar um, mude os outros |
+| `data/academico.yaml` | Links do Lattes, do ORCID e do LinkedIn e ícones do menu |
+| `data/publicacoes.yaml` | Artigos em periódicos, tradução dos títulos e citação ABNT gerada na página |
 | `data/redes.yaml` | Redes sociais do contato |
-| `layouts/index.html` | Título, apresentação e ordem das seções |
+| `layouts/index.html` | Ordem das seções |
 | `layouts/partials/icones/` | Ícones Lucide (menu e contato) e Simple Icons (redes e ORCID) |
 | `assets/js/cenas.js` | Animações: globo, cenários, rotas e município |
-| `content/_index.md` | Endereços antigos que levam para a página |
+| `content/_index.en.md` | Endereços antigos que levam para `/pt/` |
+| `assets/js/idioma.js` | Escolha do idioma na primeira visita |
 
-Para testar: `hugo server`. O envio para `main` publica o site pelo GitHub Actions.
+## Idiomas
+
+O inglês fica em `/`; os outros, em `/pt/`, `/es/`, `/fr/` e `/zh/`. Na primeira visita a `/`, o site abre no idioma do navegador; sem correspondência, em inglês. O seletor guarda a escolha, e um link direto para um idioma é sempre respeitado. O GitHub Pages já entrega o site por CDN, mas não permite regra por país; para isso seria preciso pôr o domínio atrás de um serviço como o Cloudflare.
+
+Para testar: `hugo server` e `python3 tests/testa_idiomas.py`, que confere se os cinco arquivos têm os mesmos campos. O envio para `main` publica o site pelo GitHub Actions.
 
 `ferramentas/importar_analises.py` é de uma fase anterior: a página única não exibe as análises que ele importa.
 

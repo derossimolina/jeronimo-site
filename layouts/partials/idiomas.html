@@ -1,0 +1,11 @@
+{{- /* Seletor de idioma. Funciona sem JavaScript; com ele, guarda a escolha (interface.js). */ -}}
+{{- $t := index hugo.Data.textos .Language.Lang -}}
+{{- $atual := .Language.Lang -}}
+<details class="idiomas" data-idiomas>
+  <summary aria-label="{{ $t.ui.idioma }}{{ $t.separador }}{{ .Language.Label }}">{{ partial "icones/idiomas.svg" . }}<span aria-hidden="true">{{ cond (eq $atual "zh") "中" (upper $atual) }}</span></summary>
+  <ul>
+    {{- range hugo.Sites }}
+    <li><a href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" data-idioma="{{ .Language.Lang }}"{{ if eq .Language.Lang $atual }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+    {{- end }}
+  </ul>
+</details>

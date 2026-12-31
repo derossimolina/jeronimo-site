@@ -1,5 +1,6 @@
 # Artigos em periódico de Jerônimo de Rossi Molina (conferidos em 24/11/2026 no Crossref, no OpenAlex e no site das revistas; ano da Hoplos corrigido para 2025 em 31/12/2026 pelo autor).
 # Ordem: mais recente primeiro. Os campos vazios ficam ocultos no card.
+# `traducao` é tradução livre do título, mostrada entre colchetes nos outros idiomas; a citação usa o título original.
 - titulo: "A Democracia radical e plural como método de análise em Geopolítica Crítica"
   autores: ["Jerônimo de Rossi Molina"]
   periodico: "Hoplos – Revista de Estudos Estratégicos e Relações Internacionais (UFF)"
@@ -12,6 +13,11 @@
   doi: ""
   url: "https://periodicos.uff.br/hoplos/article/view/63796"
   palavras_chave: ["Geopolítica crítica", "Democracia radical", "Agonismo"]
+  traducao:
+    en: "Radical and plural democracy as a method of analysis in critical geopolitics"
+    es: "La democracia radical y plural como método de análisis en geopolítica crítica"
+    fr: "La démocratie radicale et plurielle comme méthode d’analyse en géopolitique critique"
+    zh: "激进多元民主作为批判地缘政治学的分析方法"
 - titulo: "O discurso gerencialista como prática estratégica em uma administração pública municipal"
   autores: ["Jerônimo de Rossi Molina"]
   periodico: "Gestão.org (UFPE)"
@@ -24,6 +30,11 @@
   paginas: ""
   doi: "10.51359/1679-1827.2024.261614"
   url: "https://periodicos.ufpe.br/revistas/index.php/gestaoorg/article/view/261614"
+  traducao:
+    en: "Managerialist discourse as a strategic practice in a municipal government"
+    es: "El discurso gerencialista como práctica estratégica en una administración pública municipal"
+    fr: "Le discours managérialiste comme pratique stratégique dans une administration municipale"
+    zh: "管理主义话语作为市政公共管理中的战略实践"
 - titulo: "Relação de empregos perante a Covid-19 no RS: uma análise de efeito causal e regressão"
   autores: ["Catiane Borsatto", "Jerônimo de Rossi Molina", "Renan Isoton", "Rodrigo Bado", "Cíntia Paese Giacomello", "Fernanda Lazzari"]
   periodico: "Revista Brasileira de Gestão e Inovação (UCS)"
@@ -35,3 +46,8 @@
   paginas: "101-123"
   doi: "10.18226/23190639.v9n3.05"
   url: "https://sou.ucs.br/etc/revistas/index.php/RBGI/article/view/9554"
+  traducao:
+    en: "Employment in the face of Covid-19 in Rio Grande do Sul: a causal effect and regression analysis"
+    es: "La relación de empleos ante la Covid-19 en Rio Grande do Sul: un análisis de efecto causal y regresión"
+    fr: "L’emploi face à la Covid-19 dans le Rio Grande do Sul : une analyse d’effet causal et de régression"
+    zh: "新冠疫情下南里奥格兰德州的就业：因果效应与回归分析"

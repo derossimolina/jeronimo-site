@@ -1,0 +1,117 @@
+# Textes de la page en français. Mêmes champs que pt.yaml ; lancer tests/testa_idiomas.py après modification.
+descricao: "Recherche sur le risque politique, le commerce international et l’administration publique, par Jerônimo de Rossi Molina."
+cidade: "Caxias do Sul, Brésil"
+separador: " : "
+fim: "."
+ui:
+  pular: "Aller au contenu"
+  idioma: "Langue"
+  menu: "Sections de la page"
+  abrir_menu: "Ouvrir le menu"
+  fechar_menu: "Fermer le menu"
+  tema_escuro: "Utiliser le thème sombre"
+  tema_claro: "Utiliser le thème clair"
+  pausar: "Mettre les animations en pause"
+  retomar: "Reprendre les animations"
+  perfis: "Profils et e-mail"
+  temas: "Thèmes de recherche"
+  email: "E-mail"
+  redes: "Réseaux sociaux"
+  lattes: "CV Lattes"
+  ler: "Lire l’article"
+  citar: "Citer (ABNT)"
+papel: "Doctorant en administration"
+universidade: "Université de Caxias do Sul"
+menu:
+  about: "À propos"
+  experience: "Expérience"
+  education: "Formation"
+  publications: "Articles"
+  teaching: "Enseignement et expertise"
+  contact: "Contact"
+titulos:
+  publications: "Articles de revues"
+  areas: "Domaines de recherche"
+temas: ["Risque politique", "Gestion municipale", "Commerce international", "Géopolitique", "Administration publique"]
+sobre:
+  - "Je suis **Jerônimo de Rossi Molina**, doctorant en administration à l’Université de Caxias do Sul, dans le sud du Brésil. J’étudie comment les organisations et les gouvernements anticipent le risque politique et géoéconomique et transforment cette anticipation en décision."
+  - "Je suis titulaire d’un master en administration de la même université et d’une licence en administration, option commerce extérieur. Ma thèse porte aussi sur les relations des entreprises avec les gouvernements et les institutions."
+  - "J’ai travaillé à l’exportation dans l’industrie, aux achats publics dans une mairie et à l’innovation au gouvernement de l’État. Ce parcours oriente le choix de mes sujets : l’exportateur décide selon des règles que d’autres gouvernements peuvent changer, et le gestionnaire public décide sous contrainte de budget, de norme et de délai."
+areas:
+  - nome: "Risque politique"
+    cena: cenarios
+    descricao: "Comment les organisations et les gouvernements anticipent les changements de règles, en estiment la probabilité et décident avant qu’ils ne deviennent un coût."
+  - nome: "Commerce international et géopolitique"
+    cena: rotas
+    descricao: "Droits de douane, sanctions, accords et différends entre pays, et leurs effets sur ceux qui achètent et vendent à l’étranger."
+  - nome: "Administration publique"
+    cena: municipio
+    descricao: "Discours managérial, achats publics, gouvernance numérique et capacité institutionnelle, avec une attention particulière à la gestion municipale."
+experiencia:
+  - cargo: "Analyste du risque politique"
+    onde: "J. de Rossi Molina Ltda"
+    periodo: "2026 – aujourd’hui"
+    itens:
+      - "Analyse politique, économique et des politiques publiques à partir de données et de documents officiels du tribunal électoral (TSE), de l’institut de statistique (IBGE) et de la banque centrale du Brésil."
+      - "Projet Élections et revenus : croise les résultats agrégés d’environ 91 900 lieux de vote (TSE, 2022 et 2026) avec des indicateurs du recensement de 2022."
+  - cargo: "Chercheur, boursier CAPES"
+    onde: "Programme d’études supérieures en administration, UCS"
+    periodo: "2026 – aujourd’hui et 2020 – 2022"
+    itens:
+      - "Recherche en administration publique, gouvernance numérique, achats publics et analyse critique des politiques publiques."
+  - cargo: "Responsable innovation et technologie"
+    onde: "Gouvernement de l’État du Rio Grande do Sul (SICT, programme InovaRS)"
+    periodo: "2025 – 2026 et 2021 – 2022"
+    itens:
+      - "Coordination entre le gouvernement de l’État, les mairies, les universités et les entreprises dans la Serra Gaúcha, la région métropolitaine et le littoral nord."
+      - "Projets de villes intelligentes, de gouvernance numérique et d’innovation dans la gestion publique."
+  - cargo: "Agent local d’innovation"
+    onde: "Sebrae RS (service d’appui aux petites entreprises)"
+    periodo: "2023 – 2025"
+    itens:
+      - "Projets d’innovation et d’indicateurs dans des micro et petites entreprises, avec une lecture de l’effet des politiques publiques sur l’activité."
+  - cargo: "Agent administratif, service des achats"
+    onde: "Mairie de Flores da Cunha"
+    periodo: "2015 – 2016"
+    itens:
+      - "Appels d’offres, enchères électroniques inversées, contrats publics et référencement des fournisseurs."
+  - cargo: "Analyste ventes et exportation"
+    onde: "Randoncorp"
+    periodo: "2006 – 2008"
+    itens:
+      - "Ventes, logistique d’exportation et négociation en anglais et en espagnol avec des marchés d’Amérique latine, d’Afrique et d’Europe."
+formacao:
+  - titulo: "Doctorat en administration"
+    onde: "Université de Caxias do Sul (UCS)"
+    periodo: "2026 – en cours"
+    nota: "Risque politique et géopolitique et stratégies hors marché, c’est-à-dire les relations des entreprises avec les gouvernements et les institutions. Boursier CAPES."
+  - titulo: "Master en administration"
+    onde: "Université de Caxias do Sul (UCS)"
+    periodo: "2020 – 2022"
+    nota: "Mémoire : Critique du managérialisme dans la légitimation de la stratégie dans l’administration publique (en portugais)."
+  - {titulo: "MBA en gestion et politiques publiques municipales", onde: "UNIASSELVI", periodo: "2017 – 2019"}
+  - {titulo: "Spécialisation en enseignement supérieur", onde: "UNIASSELVI", periodo: "2017 – 2018"}
+  - {titulo: "MBA en marketing et ventes", onde: "Anhanguera-Uniderp", periodo: "2015 – 2017"}
+  - {titulo: "Licence en administration, option commerce extérieur", onde: "Université de Caxias do Sul (UCS)", periodo: "2002 – 2009"}
+  - {titulo: "Licence en relations internationales", onde: "Uninter", periodo: "En cours"}
+docencia:
+  - grupo: "Enseignement"
+    itens:
+      - {o: "Recherche sur les marchés mondiaux", q: "stage d’enseignement en licence à l’UCS, 60 heures"}
+      - {o: "Intelligence artificielle appliquée aux affaires et à la vie", q: "cours de formation continue de l’UCS, coordination et enseignement, 2026"}
+      - {o: "Enseignant en administration", q: "QI Escolas e Faculdades, 2015 – 2019, avec des cours comme logistique internationale et économie"}
+      - {o: "Directeur de travaux de spécialisation et tuteur en licence", q: "UNIASSELVI, 2018 – 2020"}
+  - grupo: "Expertise"
+    itens:
+      - {o: "Revista Agenda Política", q: "revue du programme de science politique (PPGPol), UFSCar, 2026"}
+      - {o: "Projets de recherche", q: "Institut fédéral d’Alagoas (IFAL), 2024"}
+      - {o: "Projets d’innovation", q: "Secrétariat à l’innovation, à la science et à la technologie du Rio Grande do Sul (SICT)"}
+  - grupo: "Langues"
+    itens:
+      - {o: "Portugais", q: "langue maternelle"}
+      - {o: "Anglais", q: "courant"}
+      - {o: "Espagnol", q: "avancé"}
+contato:
+  texto: "Pour des jurys, des séminaires, des articles en commun et des collaborations de recherche."
+  local: "Lieu"
+  redes: "Réseaux"

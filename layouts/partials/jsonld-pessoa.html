@@ -1,14 +1,15 @@
+{{- $t := index hugo.Data.textos .Language.Lang }}
 {{- $redes := slice }}{{ range hugo.Data.redes }}{{ $redes = $redes | append .url }}{{ end -}}
 {{- $pessoa := dict
   "@context" "https://schema.org"
   "@type" "Person"
   "name" "Jerônimo de Rossi Molina"
-  "jobTitle" "Doutorando em Administração (UCS) e pesquisador em risco político"
-  "description" site.Params.description
+  "jobTitle" $t.papel
+  "description" $t.descricao
   "url" site.BaseURL
   "email" (printf "mailto:%s" site.Params.email)
-  "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Universidade de Caxias do Sul")
-  "sameAs" ($redes | append "http://lattes.cnpq.br/2010263400694069" "https://orcid.org/0000-0001-6949-2347")
-  "knowsAbout" (slice "Risco Político" "Comércio Internacional" "Geopolítica" "Administração Pública" "Gestão Municipal")
+  "affiliation" (dict "@type" "CollegeOrUniversity" "name" $t.universidade)
+  "sameAs" ($redes | append hugo.Data.academico.lattes "https://orcid.org/0000-0001-6949-2347")
+  "knowsAbout" $t.temas
 -}}
 <script type="application/ld+json">{{ $pessoa | jsonify | safeJS }}</script>

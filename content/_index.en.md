@@ -1,6 +1,7 @@
 ---
 title: jeronimo molina
-# Página única. Os endereços das antigas subpáginas levam para cá.
+# Endereços das antigas subpáginas, todas em português. Ficam aqui para continuarem na raiz;
+# layouts/alias.html os leva para /pt/.
 aliases:
   - /sobre/
   - /nossa-linha-editorial/

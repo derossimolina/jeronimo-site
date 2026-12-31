@@ -1,15 +1,15 @@
 {{ define "main" }}
-{{- $ac := hugo.Data.academico -}}
-<section class="secao" id="sobre" aria-labelledby="t-sobre">
-  <h2 id="t-sobre">Sobre</h2>
+{{- $t := index hugo.Data.textos .Language.Lang -}}
+<section class="secao" id="about" aria-labelledby="t-about">
+  <h2 id="t-about">{{ $t.menu.about }}</h2>
   <div class="texto">
-    <p>Sou <strong>Jerônimo de Rossi Molina</strong>, doutorando em Administração na Universidade de Caxias do Sul. Pesquiso como organizações e governos antecipam o risco político e geoeconômico e transformam essa antecipação em decisão.</p>
-    <p>Sou mestre em Administração pela mesma universidade, com graduação em Administração e habilitação em Comércio Exterior. No doutorado, estudo também a relação das empresas com governos e instituições.</p>
-    <p>Trabalhei com exportação na indústria, com compras públicas em prefeitura e com inovação no governo do Estado. Essa passagem orienta a escolha dos problemas: quem exporta decide sob regras que outros governos podem mudar, e quem administra um órgão público decide sob orçamento, norma e prazo.</p>
+    {{- range $t.sobre }}
+    <p>{{ . | markdownify }}</p>
+    {{- end }}
   </div>
-  <h3 class="sub">Áreas de pesquisa</h3>
+  <h3 class="sub">{{ $t.titulos.areas }}</h3>
   <ul class="areas">
-    {{- range $ac.areas }}
+    {{- range $t.areas }}
     <li>
       <div>
         <h4>{{ .nome }}</h4>
@@ -21,10 +21,10 @@
   </ul>
 </section>
 
-<section class="secao" id="experiencia" aria-labelledby="t-experiencia">
-  <h2 id="t-experiencia">Experiência</h2>
+<section class="secao" id="experience" aria-labelledby="t-experience">
+  <h2 id="t-experience">{{ $t.menu.experience }}</h2>
   <ol class="linha-tempo">
-    {{- range $ac.experiencia }}
+    {{- range $t.experiencia }}
     <li>
       <h3>{{ .cargo }}</h3>
       <p class="onde">{{ .onde }}</p>
@@ -35,10 +35,10 @@
   </ol>
 </section>
 
-<section class="secao" id="formacao" aria-labelledby="t-formacao">
-  <h2 id="t-formacao">Formação</h2>
+<section class="secao" id="education" aria-labelledby="t-education">
+  <h2 id="t-education">{{ $t.menu.education }}</h2>
   <ul class="indice">
-    {{- range $ac.formacao }}
+    {{- range $t.formacao }}
     <li>
       <h3>{{ .titulo }}</h3>
       <p>{{ .onde }}</p>
@@ -49,29 +49,29 @@
   </ul>
 </section>
 
-<section class="secao" id="artigos" aria-labelledby="t-artigos">
-  <h2 id="t-artigos">Artigos em periódicos</h2>
+<section class="secao" id="publications" aria-labelledby="t-publications">
+  <h2 id="t-publications">{{ $t.titulos.publications }}</h2>
   {{ partial "publicacoes-lista.html" . }}
 </section>
 
-<section class="secao" id="docencia" aria-labelledby="t-docencia">
-  <h2 id="t-docencia">Docência e pareceres</h2>
-  {{- range $ac.docencia }}
+<section class="secao" id="teaching" aria-labelledby="t-teaching">
+  <h2 id="t-teaching">{{ $t.menu.teaching }}</h2>
+  {{- range $t.docencia }}
   <h3 class="sub">{{ .grupo }}</h3>
   <ul class="fichas">
-    {{- range .itens }}<li><strong>{{ .o }}</strong>: {{ .q }}.</li>{{ end }}
+    {{- range .itens }}<li><strong>{{ .o }}</strong>{{ $t.separador }}{{ .q }}{{ $t.fim }}</li>{{ end }}
   </ul>
   {{- end }}
 </section>
 
-<section class="secao" id="contato" aria-labelledby="t-contato">
-  <h2 id="t-contato">Contato</h2>
-  <p>Para bancas, seminários, coautorias e colaboração em pesquisa.</p>
+<section class="secao" id="contact" aria-labelledby="t-contact">
+  <h2 id="t-contact">{{ $t.menu.contact }}</h2>
+  <p>{{ $t.contato.texto }}</p>
   <dl class="contatos">
-    <div>{{ partial "icones/local.svg" . }}<dt>Localização</dt><dd>Caxias do Sul, RS</dd></div>
-    <div>{{ partial "icones/email.svg" . }}<dt>E-mail</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
-    <div>{{ partial "icones/web.svg" . }}<dt>Redes</dt><dd>
-      <ul class="redes" aria-label="Redes sociais">
+    <div>{{ partial "icones/local.svg" . }}<dt>{{ $t.contato.local }}</dt><dd>{{ $t.cidade }}</dd></div>
+    <div>{{ partial "icones/email.svg" . }}<dt>{{ $t.ui.email }}</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
+    <div>{{ partial "icones/web.svg" . }}<dt>{{ $t.contato.redes }}</dt><dd>
+      <ul class="redes" aria-label="{{ $t.ui.redes }}">
         {{- range hugo.Data.redes }}
         <li><a href="{{ .url }}" rel="me noopener noreferrer" aria-label="{{ .nome }} ({{ .handle }})" title="{{ .nome }}">{{ partial (printf "icones/%s.svg" .icone) . }}</a></li>
         {{- end }}

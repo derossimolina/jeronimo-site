@@ -1,0 +1,117 @@
+# Page text in English (default language). Same fields as pt.yaml; run tests/testa_idiomas.py after editing.
+descricao: "Research on political risk, international trade and public administration, by Jerônimo de Rossi Molina."
+cidade: "Caxias do Sul, Brazil"
+separador: ": "
+fim: "."
+ui:
+  pular: "Skip to content"
+  idioma: "Language"
+  menu: "Page sections"
+  abrir_menu: "Open menu"
+  fechar_menu: "Close menu"
+  tema_escuro: "Use dark theme"
+  tema_claro: "Use light theme"
+  pausar: "Pause animations"
+  retomar: "Resume animations"
+  perfis: "Profiles and email"
+  temas: "Research topics"
+  email: "Email"
+  redes: "Social media"
+  lattes: "Lattes CV"
+  ler: "Read article"
+  citar: "Cite (ABNT)"
+papel: "PhD student in Administration"
+universidade: "University of Caxias do Sul"
+menu:
+  about: "About"
+  experience: "Experience"
+  education: "Education"
+  publications: "Publications"
+  teaching: "Teaching and reviewing"
+  contact: "Contact"
+titulos:
+  publications: "Journal articles"
+  areas: "Research areas"
+temas: ["Political risk", "Local government", "International trade", "Geopolitics", "Public administration"]
+sobre:
+  - "I am **Jerônimo de Rossi Molina**, a PhD student in Administration at the University of Caxias do Sul, in southern Brazil. I study how organizations and governments anticipate political and geoeconomic risk and turn that anticipation into decisions."
+  - "I hold a master's degree in Administration from the same university and a bachelor's degree in Administration with a concentration in Foreign Trade. My doctoral work also covers how companies deal with governments and institutions."
+  - "I have worked in manufacturing exports, in public procurement for a city government and in innovation for the state government. That path shapes the problems I choose: exporters decide under rules that other governments can change, and public managers decide under budgets, regulations and deadlines."
+areas:
+  - nome: "Political risk"
+    cena: cenarios
+    descricao: "How organizations and governments anticipate rule changes, estimate their probability and decide before those changes become costs."
+  - nome: "International trade and geopolitics"
+    cena: rotas
+    descricao: "Tariffs, sanctions, agreements and disputes between countries, and their effects on those who buy and sell abroad."
+  - nome: "Public administration"
+    cena: municipio
+    descricao: "Managerial discourse, government procurement, digital governance and institutional capacity, with a focus on local government."
+experiencia:
+  - cargo: "Political risk analyst"
+    onde: "J. de Rossi Molina Ltda"
+    periodo: "2026 – present"
+    itens:
+      - "Political, economic and public policy analysis based on official data and documents from Brazil's electoral court (TSE), statistics office (IBGE) and central bank."
+      - "Elections and Income project: matches aggregate results from about 91,900 polling places (TSE, 2022 and 2026) with indicators from the 2022 Census."
+  - cargo: "Researcher, CAPES scholarship holder"
+    onde: "Graduate Program in Administration, UCS"
+    periodo: "2026 – present and 2020 – 2022"
+    itens:
+      - "Research on public administration, digital governance, government procurement and critical policy analysis."
+  - cargo: "Innovation and Technology Manager"
+    onde: "State Government of Rio Grande do Sul (SICT, InovaRS program)"
+    periodo: "2025 – 2026 and 2021 – 2022"
+    itens:
+      - "Coordination among the state government, city governments, universities and companies in the Serra Gaúcha, Metropolitan and North Coast regions."
+      - "Projects on smart cities, digital governance and innovation in public management."
+  - cargo: "Local Innovation Agent"
+    onde: "Sebrae RS (small business support service)"
+    periodo: "2023 – 2025"
+    itens:
+      - "Innovation and performance projects in micro and small businesses, including how public policy affects each business."
+  - cargo: "Administrative officer, Procurement Department"
+    onde: "City Government of Flores da Cunha"
+    periodo: "2015 – 2016"
+    itens:
+      - "Public tenders, electronic reverse auctions, public contracts and supplier registration."
+  - cargo: "Sales and export analyst"
+    onde: "Randoncorp"
+    periodo: "2006 – 2008"
+    itens:
+      - "Sales, export logistics and negotiation in English and Spanish with markets in Latin America, Africa and Europe."
+formacao:
+  - titulo: "PhD in Administration"
+    onde: "University of Caxias do Sul (UCS)"
+    periodo: "2026 – in progress"
+    nota: "Political and geopolitical risk and nonmarket strategy, that is, how companies deal with governments and institutions. CAPES scholarship holder."
+  - titulo: "Master's degree in Administration"
+    onde: "University of Caxias do Sul (UCS)"
+    periodo: "2020 – 2022"
+    nota: "Thesis: A critique of managerialism in the legitimation of strategy in public administration (in Portuguese)."
+  - {titulo: "MBA in Municipal Management and Public Policy", onde: "UNIASSELVI", periodo: "2017 – 2019"}
+  - {titulo: "Postgraduate certificate in Higher Education Teaching", onde: "UNIASSELVI", periodo: "2017 – 2018"}
+  - {titulo: "MBA in Marketing and Sales", onde: "Anhanguera-Uniderp", periodo: "2015 – 2017"}
+  - {titulo: "Bachelor's degree in Administration, concentration in Foreign Trade", onde: "University of Caxias do Sul (UCS)", periodo: "2002 – 2009"}
+  - {titulo: "Bachelor's degree in International Relations", onde: "Uninter", periodo: "In progress"}
+docencia:
+  - grupo: "Teaching"
+    itens:
+      - {o: "Global Markets Research", q: "teaching internship in the UCS undergraduate program, 60 hours"}
+      - {o: "Artificial Intelligence Applied to Business and Life", q: "UCS extension course, coordinator and instructor, 2026"}
+      - {o: "Lecturer in Administration", q: "QI Escolas e Faculdades, 2015 – 2019, with courses such as International Logistics and Economics"}
+      - {o: "Postgraduate advisor and undergraduate tutor", q: "UNIASSELVI, 2018 – 2020"}
+  - grupo: "Reviewing"
+    itens:
+      - {o: "Revista Agenda Política", q: "journal of the Graduate Program in Political Science (PPGPol), UFSCar, 2026"}
+      - {o: "Research projects", q: "Federal Institute of Alagoas (IFAL), 2024"}
+      - {o: "Innovation projects", q: "Rio Grande do Sul Department of Innovation, Science and Technology (SICT)"}
+  - grupo: "Languages"
+    itens:
+      - {o: "Portuguese", q: "native"}
+      - {o: "English", q: "fluent"}
+      - {o: "Spanish", q: "advanced"}
+contato:
+  texto: "For examination committees, seminars, co-authorship and research collaboration."
+  local: "Location"
+  redes: "Social media"

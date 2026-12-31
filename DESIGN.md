@@ -16,7 +16,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 - Sem botão primário na página: o menu e as etiquetas dos artigos levam às ações.
 - **Animações (`assets/js/cenas.js`):** uma cena por ideia, nas cores do tema. O globo e o mapa mostram rotas ilustrativas a partir de Caxias do Sul; o leque, cenários que se abrem do mesmo ponto; os prédios, o município. São decorativas (`aria-hidden`) e só desenham quando visíveis. Há botão de pausa; com movimento reduzido, ficam paradas; sem WebGL, não aparecem.
 - Logo: `layouts/partials/lockup.html` e `static/favicon.svg` vêm de `Marcas/` do design system; só o preenchimento herda o acento do tema.
-- Idioma: só português.
+- Idiomas: inglês (padrão, em `/`), português, espanhol, francês e chinês simplificado. Títulos de artigos e citações ficam no original, com tradução do título entre colchetes. O chinês usa as fontes do aparelho.
 
 ## Decisões
 
@@ -61,6 +61,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 31/12/2026 | Sai do rodapé a nota de transparência sobre filiação partidária; o site deixa de mencioná-la | Pedido da pessoa responsável. O Guia de Marca foi ajustado na v4.9.1 |
 | 31/12/2026 | Sai a abertura (título grande, texto e botões); a página começa em Sobre. A coluna passa a trazer cargo, instituição, temas, menu com ícones, Lattes e perfis em botões redondos, com o globo ao fundo. Rótulos de seção pequenos seguidos de um fio, artigos por ano e contato com ícones | Pedido da pessoa responsável: ficar mais parecido com andre.panisson.com. Cores, fontes e contraste continuam os do design system |
 | 31/12/2026 | Coluna escura também no tema claro; etiquetas de 32 px com área de toque de 44 px | A coluna escura é a marca da referência; a etiqueta pequena não compete com o título do artigo |
+| 31/12/2026 | Site em cinco idiomas, com inglês como padrão; a primeira visita segue o idioma do navegador, não o país; seletor ao lado do logo | Pedido da pessoa responsável. O GitHub Pages não informa o país, e o idioma do navegador acerta mais (viajantes, países com mais de um idioma) |
 
 ## Perguntas em aberto
 

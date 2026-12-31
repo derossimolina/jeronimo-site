@@ -1,18 +1,39 @@
 baseURL = "https://jeronimo.caxias.br/"
 title = "jeronimo molina"
-locale = "pt-BR"
-defaultContentLanguage = "pt"
+# Inglês na raiz; os demais em /pt/, /es/, /fr/ e /zh/. Textos em data/textos/.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableDefaultLanguageRedirect = true # /en/ é tratado em static/en/index.html
 copyright = "© 2026 Jerônimo de Rossi Molina"
 enableRobotsTXT = true
 timeZone = "America/Sao_Paulo"
 # Página única: só a home e a 404.
 disableKinds = ["taxonomy", "term", "section", "RSS"]
 
+[languages.en]
+  locale = "en"
+  label = "English"
+  weight = 1
+[languages.pt]
+  locale = "pt-BR"
+  label = "Português"
+  weight = 2
+[languages.es]
+  locale = "es"
+  label = "Español"
+  weight = 3
+[languages.fr]
+  locale = "fr"
+  label = "Français"
+  weight = 4
+[languages.zh]
+  locale = "zh-Hans"
+  label = "简体中文"
+  weight = 5
+
 [params]
   author = "Jerônimo de Rossi Molina"
   email = "contato@jeronimo.caxias.br"
-  description = "Pesquisa em risco político, comércio internacional e administração pública, por Jerônimo de Rossi Molina."
-  tagline = "Risco político, comércio internacional e administração pública."
 
 [markup.goldmark.renderer]
   unsafe = false

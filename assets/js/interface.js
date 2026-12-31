@@ -1,4 +1,4 @@
-// Alternador de tema, menu no celular e seção atual no menu.
+// Alternador de tema, seletor de idioma, menu no celular e seção atual no menu.
 (function () {
   var raiz = document.documentElement;
 
@@ -6,7 +6,7 @@
   if (botaoTema) {
     var atualizarTema = function () {
       var claro = raiz.getAttribute('data-tema') !== 'escuro';
-      botaoTema.setAttribute('aria-label', claro ? 'Usar tema escuro' : 'Usar tema claro');
+      botaoTema.setAttribute('aria-label', claro ? botaoTema.dataset.escuro : botaoTema.dataset.claro);
     };
     botaoTema.addEventListener('click', function () {
       var novo = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
@@ -17,6 +17,22 @@
     atualizarTema();
   }
 
+  // Guarda o idioma escolhido e mantém a seção em que a pessoa estava.
+  [].forEach.call(document.querySelectorAll('[data-idioma]'), function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('idioma', a.dataset.idioma); } catch (e) { /* sem persistência */ }
+      if (location.hash) a.hash = location.hash;
+    });
+  });
+  var idiomas = document.querySelector('[data-idiomas]');
+  if (idiomas) {
+    document.addEventListener('click', function (e) { if (!idiomas.contains(e.target)) idiomas.open = false; });
+    idiomas.addEventListener('focusout', function (e) { if (e.relatedTarget && !idiomas.contains(e.relatedTarget)) idiomas.open = false; });
+    idiomas.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && idiomas.open) { idiomas.open = false; idiomas.querySelector('summary').focus(); }
+    });
+  }
+
   var botaoMenu = document.querySelector('[data-menu-botao]');
   var menu = document.getElementById('menu-principal');
   if (botaoMenu && menu) {
@@ -25,7 +41,7 @@
       aberto = abrir;
       menu.classList.toggle('aberto', abrir);
       botaoMenu.setAttribute('aria-expanded', String(abrir));
-      botaoMenu.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+      botaoMenu.setAttribute('aria-label', abrir ? botaoMenu.dataset.fechar : botaoMenu.dataset.abrir);
       if (abrir) {
         var primeiro = menu.querySelector('a');
         if (primeiro) primeiro.focus();

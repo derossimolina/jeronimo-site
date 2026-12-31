@@ -1,4 +1,6 @@
 {{- /* Artigos agrupados por ano, do mais recente ao mais antigo. A citação ABNT é montada a partir dos campos. */ -}}
+{{- $t := index hugo.Data.textos .Language.Lang -}}
+{{- $lang := .Language.Lang -}}
 {{- $todos := sort hugo.Data.publicacoes "ano" "desc" -}}
 {{- $anos := slice }}{{ range $todos }}{{ $anos = $anos | append .ano }}{{ end -}}
 {{- range uniq $anos }}
@@ -18,13 +20,16 @@
   {{- $resto := slice }}{{ with .local }}{{ $resto = $resto | append . }}{{ end }}
   {{- $resto = $resto | append $nums | append (printf "%v" .ano) }}
   <li>
-    <p>{{ delimit .autores "; " }}. <strong>{{ .titulo }}.</strong> {{ .periodico }}, {{ delimit $nums ", " }}.</p>
+    <p lang="pt-BR">{{ delimit .autores "; " }}. <strong>{{ .titulo }}.</strong> {{ .periodico }}, {{ delimit $nums ", " }}.</p>
+    {{- with index .traducao $lang }}
+    <p class="traducao">[{{ . }}]</p>
+    {{- end }}
     <div class="pub-links">
-      {{- with .url }}<a class="etiqueta" href="{{ . }}" rel="noopener noreferrer" aria-label="Ler artigo: {{ $titulo }}">Ler artigo</a>{{ end }}
+      {{- with .url }}<a class="etiqueta" href="{{ . }}" rel="noopener noreferrer" aria-label="{{ $t.ui.ler }}{{ $t.separador }}{{ $titulo }}">{{ $t.ui.ler }}</a>{{ end }}
       {{- with .doi }}<a class="etiqueta" href="https://doi.org/{{ . }}" rel="noopener noreferrer" aria-label="DOI {{ . }}">DOI</a>{{ end }}
       <details class="citacao">
-        <summary class="etiqueta">Como citar</summary>
-        <p>{{ delimit $nomes "; " }}. {{ .titulo }}. <strong>{{ .periodico }}</strong>, {{ delimit $resto ", " }}.{{ with .doi }} DOI: {{ . }}.{{ end }}</p>
+        <summary class="etiqueta">{{ $t.ui.citar }}</summary>
+        <p lang="pt-BR">{{ delimit $nomes "; " }}. {{ .titulo }}. <strong>{{ .periodico }}</strong>, {{ delimit $resto ", " }}.{{ with .doi }} DOI: {{ . }}.{{ end }}</p>
       </details>
     </div>
   </li>

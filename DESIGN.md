@@ -62,6 +62,7 @@ Brief de design deste site. A fonte de verdade visual é o design system da marc
 | 31/12/2026 | Sai a abertura (título grande, texto e botões); a página começa em Sobre. A coluna passa a trazer cargo, instituição, temas, menu com ícones, Lattes e perfis em botões redondos, com o globo ao fundo. Rótulos de seção pequenos seguidos de um fio, artigos por ano e contato com ícones | Pedido da pessoa responsável: ficar mais parecido com andre.panisson.com. Cores, fontes e contraste continuam os do design system |
 | 31/12/2026 | Coluna escura também no tema claro; etiquetas de 32 px com área de toque de 44 px | A coluna escura é a marca da referência; a etiqueta pequena não compete com o título do artigo |
 | 31/12/2026 | Site em cinco idiomas, com inglês como padrão; a primeira visita segue o idioma do navegador, não o país; seletor ao lado do logo | Pedido da pessoa responsável. O GitHub Pages não informa o país, e o idioma do navegador acerta mais (viajantes, países com mais de um idioma) |
+| 31/12/2026 | A coluna acompanha a rolagem no computador; abaixo de 1000 px, a barra com logo, idioma e menu fica fixa no topo | Pedido da pessoa responsável: o menu precisa estar sempre à mão |
 
 ## Perguntas em aberto
 
